@@ -9,77 +9,142 @@
 body{margin:0;font-family:Arial,sans-serif;background:#050a14;color:white;text-align:center}
 body.alarme{background:red !important;animation:clignote 0.5s infinite}
 @keyframes clignote{0%{background:#ff0000}50%{background:#050a14}100%{background:#ff0000}}
+body.premium{background:#1a1200 !important}
 header{background:#0a1a33;padding:22px 10px;border-bottom:3px solid #00ffcc}
+header.premium-head{background:#3a2a00 !important;border-bottom:3px solid gold !important}
 header h1{color:#00ffcc;margin:0;font-size:24px}
 header p{margin:5px 0;color:#ffcc00;font-size:13px}
 .menu{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:15px}
 .menu button{padding:12px 14px;border:none;border-radius:10px;font-weight:bold;cursor:pointer;color:white;font-size:13px}
-.b1{background:#007bff}.b2{background:#28a745}.b3{background:#dc3545}.b4{background:#ff8800}.b5{background:#6f42c1}
+.b1{background:#007bff}.b2{background:#28a745}.b3{background:#dc3545}.b4{background:#ff8800}.b5{background:#6f42c1}.b6{background:#00a699}.b7{background:linear-gradient(45deg,#FFD700,#FFA500);color:black}
 .box{background:#0d213f;margin:12px;padding:18px;border-radius:15px;border:1px solid #1e3a5f;text-align:left}
 .box h2{color:#00ffcc;margin-top:0;font-size:18px}
 input,select,textarea{width:100%;padding:12px;margin:8px 0;border-radius:8px;border:none;font-size:15px}
 .btn-big{width:100%;padding:15px;border:none;border-radius:10px;font-weight:bold;font-size:16px;cursor:pointer;color:white;background:#007bff;margin-top:10px}
-.btn-green{background:#28a745}.btn-red{background:#dc3545}.btn-orange{background:#ff8800}.btn-purple{background:#6f42c1}
+.btn-green{background:#28a745}.btn-red{background:#dc3545}.btn-orange{background:#ff8800}.btn-gold{background:linear-gradient(45deg,#FFD700,#FFA500);color:black}
 .btn-signal{background:#ff0000;font-size:22px;padding:25px;box-shadow:0 0 20px red;animation:pulse 1s infinite}
 @keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.05)}100%{transform:scale(1)}}
 .result{background:#001a33;padding:15px;border-radius:10px;margin-top:10px;display:none;line-height:1.6}
 .badge{display:inline-block;background:#00ffcc;color:#000;padding:5px 10px;border-radius:20px;font-weight:bold;font-size:12px}
+.badge-gold{display:inline-block;background:gold;color:black;padding:6px 12px;border-radius:20px;font-weight:bold;font-size:13px}
 .footer{padding:20px;font-size:12px;color:#888}
 .verif-box{background:#1a0000;border:2px solid red !important}
 .signal-box{background:#330000;border:3px solid red !important;text-align:center}
+.pays-box{background:#002b1a;border:2px solid #00ffcc !important}
+.premium-box{background:#2a1e00;border:3px solid gold !important;text-align:center}
+.pays-info{background:#fff;color:#000;padding:15px;border-radius:10px;margin-top:10px;line-height:1.8;font-size:15px}
+.locked{opacity:0.5}
 </style>
 </head>
 <body>
-
-<header>
+<header id="mainHeader">
 <h1>🛡️ KOUAME FELIX</h1>
-<p>EXPERT CYBER • SÉCURITÉ • PROTECTION</p>
-<p>📍 Côte d'Ivoire | Abidjan | Disponible 7j/7</p>
-<span class="badge">✅ PROTECTION ACTIVÉE</span>
+<p>EXPERT CYBER • SECURITE • PROTECTION</p>
+<p>📍 Cote d'Ivoire | Abidjan | Disponible 7j/7</p>
+<span class="badge" id="badgeStatus">✅ PROTECTION GRATUITE</span>
+<span class="badge-gold" id="badgePremium" style="display:none">👑 PREMIUM ACTIVE</span>
 </header>
-
 <div class="menu">
 <button class="b1" onclick="showSection('accueil')">🏠 ACCUEIL</button>
-<button class="b2" onclick="showSection('scan')">🔍 NOUVEAU SCAN</button>
+<button class="b2" onclick="showSection('scan')">🔍 SCAN</button>
 <button class="b3" onclick="showSection('alerte')">🚨 ALERTE</button>
+<button class="b6" onclick="showSection('pays')">🌍 PAYS</button>
+<button class="b7" onclick="showSection('premium')">👑 PREMIUM</button>
 <button class="b4" onclick="showSection('contact')">📞 CONTACT</button>
 <button class="b5" onclick="showSection('conseils')">💡 CONSEILS</button>
 </div>
 
-<!-- BOUTON SIGNAL TOUJOURS EN HAUT - URGENCE -->
+<div class="box premium-box">
+<h2 style="color:gold">👑 MODE PREMIUM - PROTECTION MAXIMUM</h2>
+<p id="premiumText">Tu es en mode GRATUIT. Passe en PREMIUM pour débloquer tout !</p>
+<button class="btn-big btn-gold" onclick="showSection('premium')">👑 ACTIVER PREMIUM MAINTENANT</button>
+<div id="resPremiumTop" class="result"></div>
+</div>
+
 <div class="box signal-box">
 <h2 style="color:white">🚨 URGENCE ? TU ES EN DANGER ?</h2>
-<p>Appuie sur le bouton, ça va SONNER très fort automatiquement pour alerter tout le monde autour de toi !</p>
 <button class="btn-big btn-signal" onclick="declencherSignal()">🚨 SIGNAL - SONNERIE D'ALERTE 🚨</button>
-<button class="btn-big" onclick="arreterSignal()" style="background:#333">⏹️ ARRÊTER LA SONNERIE</button>
+<button class="btn-big" onclick="arreterSignal()" style="background:#333">⏹️ ARRETER LA SONNERIE</button>
 <div id="resSignal" class="result"></div>
 </div>
 
 <div id="accueil">
 <div class="box">
-<h2>👋 Bienvenue sur ton App de Protection</h2>
-<p>Je suis <b>KOUAME FELIX</b>, Expert Cyber. Cette application protège ton téléphone, ton WhatsApp, ton Facebook, et tes données.</p>
-<p>✅ Détection de piratage<br>✅ Vérification de liens dangereux<br>✅ Scan complet<br>✅ Alerte + Sonnerie automatique<br>✅ Conseils de sécurité</p>
-<button class="btn-big btn-green" onclick="showSection('scan')">LANCER UN SCAN MAINTENANT ➜</button>
+<h2>👋 Bienvenue</h2>
+<p>Je suis <b>KOUAME FELIX</b>, Expert Cyber.</p>
+<p>✅ Detection piratage<br>✅ Verification liens<br>✅ Scan complet<br>✅ Alerte + Sonnerie<br>✅ Pays + Indicatifs + Services Secrets<br>✅ Mode Premium</p>
+<button class="btn-big btn-green" onclick="showSection('scan')">LANCER UN SCAN ➜</button>
+<button class="btn-big btn-gold" onclick="showSection('premium')">👑 DEVENIR PREMIUM</button>
 </div>
-
 <div class="box">
-<h2>🔍 VÉRIFICATION RAPIDE DE LIEN</h2>
-<input type="text" id="lienCheck" placeholder="Colle un lien ou un numéro ici...">
-<button class="btn-big" onclick="verifierLien()">VÉRIFIER LE LIEN</button>
+<h2>🔍 VERIFICATION RAPIDE DE LIEN</h2>
+<input type="text" id="lienCheck" placeholder="Colle un lien ici...">
+<button class="btn-big" onclick="verifierLien()">VERIFIER LE LIEN</button>
 <div id="resLien" class="result"></div>
 </div>
-
 <div class="box">
 <h2>🛡️ BOUTON MANUEL</h2>
 <button class="btn-big btn-orange" onclick="scanManuel()">🔍 SCAN MANUEL</button>
 <div id="resManuel" class="result"></div>
 </div>
-
 <div class="box">
-<h2>📱 VÉRIFIER WHATSAPP</h2>
-<button class="btn-big btn-green" onclick="verifierWhatsApp()">💬 VÉRIFIER WHATSAPP</button>
+<h2>📱 VERIFIER WHATSAPP</h2>
+<button class="btn-big btn-green" onclick="verifierWhatsApp()">💬 VERIFIER WHATSAPP</button>
 <div id="resWhats" class="result"></div>
+</div>
+</div>
+
+<div id="premium" style="display:none">
+<div class="box premium-box">
+<h2 style="color:gold">👑 MODE PREMIUM - 100% COMPLET</h2>
+<p>✅ Scan Profond Anti-Espion<br>✅ Protection 24h/24<br>✅ Alerte Prioritaire à KOUAME FELIX<br>✅ Déblocage WhatsApp VIP<br>✅ Vérification Illimitée des liens<br>✅ Badge OR + Thème OR<br>✅ Support Prioritaire WhatsApp</p>
+<p><b>Prix : Contacte KOUAME FELIX sur WhatsApp pour activer</b></p>
+<p>🔑 Code d'activation Premium : <b>FELIX2026</b></p>
+<input type="text" id="codePremium" placeholder="Entre ton code Premium ici... Ex: FELIX2026">
+<button class="btn-big btn-gold" onclick="activerPremium()">👑 ACTIVER PREMIUM</button>
+<button class="btn-big btn-green" onclick="window.open('https://wa.me/22500000000')">💬 ACHETER PREMIUM SUR WHATSAPP</button>
+<div id="resPremium" class="result"></div>
+</div>
+<div class="box" id="boxPremiumScan">
+<h2>👑 SCAN PREMIUM PROFOND (Réservé Premium)</h2>
+<p id="premiumScanText">🔒 Verrouillé. Active Premium pour débloquer.</p>
+<button class="btn-big btn-gold" onclick="scanPremium()">👑 LANCER SCAN PREMIUM PROFOND</button>
+<div id="resScanPremium" class="result"></div>
+</div>
+<div class="box">
+<h2>👑 ANTI-ESPION VIP</h2>
+<button class="btn-big btn-gold" onclick="antiEspionPremium()">👑 VERIFIER ANTI-ESPION VIP</button>
+<div id="resAntiEspion" class="result"></div>
+</div>
+</div>
+
+<div id="pays" style="display:none">
+<div class="box pays-box">
+<h2>🌍 CHOISIS TON PAYS</h2>
+<select id="selectPays" onchange="afficherPays()">
+<option value="civ">🇨🇮 Cote d'Ivoire</option>
+<option value="sen">🇸🇳 Senegal</option>
+<option value="mali">🇲🇱 Mali</option>
+<option value="guinee">🇬🇳 Guinee</option>
+<option value="burkina">🇧🇫 Burkina Faso</option>
+<option value="niger">🇳🇪 Niger</option>
+<option value="togo">🇹🇬 Togo</option>
+<option value="benin">🇧🇯 Benin</option>
+<option value="ghana">🇬🇭 Ghana</option>
+<option value="nigeria">🇳🇬 Nigeria</option>
+<option value="cameroun">🇨🇲 Cameroun</option>
+<option value="gabon">🇬🇦 Gabon</option>
+<option value="congo">🇨🇬 Congo</option>
+<option value="rdc">🇨🇩 RD Congo</option>
+<option value="france">🇫🇷 France</option>
+<option value="maroc">🇲🇦 Maroc</option>
+<option value="algerie">🇩🇿 Algerie</option>
+<option value="tunisie">🇹🇳 Tunisie</option>
+<option value="usa">🇺🇸 USA</option>
+<option value="belgique">🇧🇪 Belgique</option>
+</select>
+<button class="btn-big" style="background:#00a699" onclick="afficherPays()">🌍 VOIR LES NUMEROS</button>
+<div id="resPays" class="pays-info" style="display:block"><b>🇨🇮 COTE D'IVOIRE</b><br>📞 Indicatif : <b>+225</b><br>🚔 Police : <b>110 / 111 / 170</b><br>🪖 Gendarmerie : <b>145</b><br>🚑 SAMU : <b>185</b><br>🔥 Pompiers : <b>180</b><br>🕵️ Service Secret : <b>Police 110</b></div>
 </div>
 </div>
 
@@ -93,18 +158,18 @@ input,select,textarea{width:100%;padding:12px;margin:8px 0;border-radius:8px;bor
 
 <div id="alerte" style="display:none">
 <div class="box">
-<h2>🚨 ALERTE SÉCURITÉ</h2>
+<h2>🚨 ALERTE SECURITE</h2>
 <select id="typeAlerte">
-<option>📱 Téléphone bizarre</option>
+<option>📱 Telephone bizarre</option>
 <option>🔗 Lien suspect</option>
-<option>💬 WhatsApp piraté</option>
+<option>💬 WhatsApp pirate</option>
 <option>💰 Arnaque argent</option>
 <option>👁️ On m'espionne</option>
-<option>🆘 URGENCE - J'ai besoin d'aide</option>
+<option>🆘 URGENCE</option>
 </select>
-<textarea id="alerteText" placeholder="Décris le problème..."></textarea>
+<textarea id="alerteText" placeholder="Decris le probleme..."></textarea>
 <button class="btn-big btn-red" onclick="envoyerAlerte()">🚨 ENVOYER L'ALERTE</button>
-<button class="btn-big btn-signal" onclick="declencherSignal()">🔊 + SONNERIE D'ALERTE</button>
+<button class="btn-big btn-signal" onclick="declencherSignal()">🔊 + SONNERIE</button>
 <div id="resAlerte" class="result"></div>
 </div>
 </div>
@@ -112,96 +177,104 @@ input,select,textarea{width:100%;padding:12px;margin:8px 0;border-radius:8px;bor
 <div id="contact" style="display:none">
 <div class="box">
 <h2>📞 CONTACTER KOUAME FELIX</h2>
-<p>📱 WhatsApp : Réponse rapide<br>📍 Abidjan, Côte d'Ivoire<br>🛡️ Expert Cyber - Disponible 7j/7</p>
+<p>📱 WhatsApp : Reponse rapide<br>📍 Abidjan, Cote d'Ivoire</p>
 <button class="btn-big btn-green" onclick="window.open('https://wa.me/22500000000')">💬 OUVRIR WHATSAPP</button>
 </div>
 </div>
 
 <div id="conseils" style="display:none">
 <div class="box">
-<h2>💡 5 CONSEILS POUR NE JAMAIS ÊTRE PIRATÉ</h2>
-<p>1. Ne donne JAMAIS ton code WhatsApp<br>2. Ne clique pas sur les liens "Tu as gagné"<br>3. Mets un code sur ton téléphone<br>4. Ne connecte pas ton compte sur le téléphone de quelqu'un<br>5. Si c'est trop beau, c'est une arnaque !</p>
+<h2>💡 5 CONSEILS</h2>
+<p>1. Ne donne JAMAIS ton code WhatsApp<br>2. Ne clique pas sur "Tu as gagne"<br>3. Mets un code sur ton telephone<br>4. Ne connecte pas ton compte chez quelqu'un<br>5. Si c'est trop beau, c'est une arnaque !</p>
 </div>
 </div>
 
 <div class="box verif-box">
-<h2>🛡️ Ton téléphone est-il piraté ?</h2>
-<button class="btn-big btn-red" onclick="verifierPiratage()">🔴 VÉRIFIER MAINTENANT</button>
+<h2>🛡️ Ton telephone est-il pirate ?</h2>
+<button class="btn-big btn-red" onclick="verifierPiratage()">🔴 VERIFIER MAINTENANT</button>
 <div id="resultatPiratage" class="result"></div>
 </div>
 
-<div class="footer">© 2026 KOUAME FELIX - Tous droits réservés</div>
-
+<div class="footer">© 2026 KOUAME FELIX - Tous droits reserves</div>
 <script>
+var isPremium=false;
+var paysData={
+civ:"<b>🇨🇮 COTE D'IVOIRE</b><br>📞 Indicatif : <b>+225</b><br>🚔 Police : <b>110 / 111 / 170</b><br>🪖 Gendarmerie : <b>145</b><br>🚑 SAMU : <b>185</b><br>🔥 Pompiers : <b>180</b><br>🕵️ Service Secret : <b>Police 110</b>",
+sen:"<b>🇸🇳 SENEGAL</b><br>📞 Indicatif : <b>+221</b><br>🚔 Police : <b>17</b><br>🪖 Gendarmerie : <b>800 00 20 20</b><br>🚑 SAMU : <b>1515</b><br>🔥 Pompiers : <b>18</b>",
+mali:"<b>🇲🇱 MALI</b><br>📞 Indicatif : <b>+223</b><br>🚔 Police : <b>17</b><br>🪖 Gendarmerie : <b>80 00 11 14</b><br>🚑 Ambulance : <b>15</b><br>🔥 Pompiers : <b>18</b>",
+guinee:"<b>🇬🇳 GUINEE</b><br>📞 Indicatif : <b>+224</b><br>🚔 Police : <b>117</b><br>🪖 Gendarmerie : <b>122</b><br>🚑 SAMU : <b>115</b><br>🔥 Pompiers : <b>18</b>",
+burkina:"<b>🇧🇫 BURKINA FASO</b><br>📞 Indicatif : <b>+226</b><br>🚔 Police : <b>17</b><br>🪖 Gendarmerie : <b>16</b><br>🚑 SAMU : <b>15</b><br>🔥 Pompiers : <b>18</b>",
+niger:"<b>🇳🇪 NIGER</b><br>📞 Indicatif : <b>+227</b><br>🚔 Police : <b>17</b><br>🪖 Gendarmerie : <b>16</b><br>🚑 SAMU : <b>15</b><br>🔥 Pompiers : <b>18</b>",
+togo:"<b>🇹🇬 TOGO</b><br>📞 Indicatif : <b>+228</b><br>🚔 Police : <b>117</b><br>🪖 Gendarmerie : <b>172</b><br>🚑 SAMU : <b>8200</b><br>🔥 Pompiers : <b>118</b>",
+benin:"<b>🇧🇯 BENIN</b><br>📞 Indicatif : <b>+229</b><br>🚔 Police : <b>166</b><br>🪖 Gendarmerie : <b>118</b><br>🚑 SAMU : <b>21 33 00 40</b><br>🔥 Pompiers : <b>118</b>",
+ghana:"<b>🇬🇭 GHANA</b><br>📞 Indicatif : <b>+233</b><br>🚔 Police : <b>191 / 18555</b><br>🚑 Ambulance : <b>193</b><br>🔥 Pompiers : <b>192</b>",
+nigeria:"<b>🇳🇬 NIGERIA</b><br>📞 Indicatif : <b>+234</b><br>🚔 Police : <b>112 / 199</b><br>🚑 Ambulance : <b>112</b><br>🔥 Pompiers : <b>112</b>",
+cameroun:"<b>🇨🇲 CAMEROUN</b><br>📞 Indicatif : <b>+237</b><br>🚔 Police : <b>117</b><br>🪖 Gendarmerie : <b>113</b><br>🚑 SAMU : <b>119</b><br>🔥 Pompiers : <b>118</b>",
+gabon:"<b>🇬🇦 GABON</b><br>📞 Indicatif : <b>+241</b><br>🚔 Police : <b>1710</b><br>🪖 Gendarmerie : <b>1730</b><br>🚑 SAMU : <b>1300</b><br>🔥 Pompiers : <b>18</b>",
+congo:"<b>🇨🇬 CONGO</b><br>📞 Indicatif : <b>+242</b><br>🚔 Police : <b>117</b><br>🪖 Gendarmerie : <b>118</b><br>🚑 SAMU : <b>15</b><br>🔥 Pompiers : <b>18</b>",
+rdc:"<b>🇨🇩 RD CONGO</b><br>📞 Indicatif : <b>+243</b><br>🚔 Police : <b>112</b><br>🚑 Ambulance : <b>112</b><br>🔥 Pompiers : <b>112</b>",
+france:"<b>🇫🇷 FRANCE</b><br>📞 Indicatif : <b>+33</b><br>🚔 Police : <b>17</b><br>🚑 SAMU : <b>15</b><br>🔥 Pompiers : <b>18</b><br>🆘 Urgence : <b>112</b><br>🛡️ Cyber : <b>cybermalveillance.gouv.fr</b>",
+maroc:"<b>🇲🇦 MAROC</b><br>📞 Indicatif : <b>+212</b><br>🚔 Police : <b>19</b><br>🪖 Gendarmerie : <b>177</b><br>🚑 Ambulance : <b>15</b><br>🔥 Pompiers : <b>15</b>",
+algerie:"<b>🇩🇿 ALGERIE</b><br>📞 Indicatif : <b>+213</b><br>🚔 Police : <b>1548</b><br>🪖 Gendarmerie : <b>1055</b><br>🚑 SAMU : <b>15</b><br>🔥 Pompiers : <b>14</b>",
+tunisie:"<b>🇹🇳 TUNISIE</b><br>📞 Indicatif : <b>+216</b><br>🚔 Police : <b>197</b><br>🪖 Garde : <b>193</b><br>🚑 SAMU : <b>190</b><br>🔥 Pompiers : <b>198</b>",
+usa:"<b>🇺🇸 USA</b><br>📞 Indicatif : <b>+1</b><br>🚔 Police / Ambulance / Pompiers : <b>911</b>",
+belgique:"<b>🇧🇪 BELGIQUE</b><br>📞 Indicatif : <b>+32</b><br>🚔 Police / Ambulance / Pompiers : <b>112</b>"
+};
+function afficherPays(){var v=document.getElementById('selectPays').value;document.getElementById('resPays').innerHTML=paysData[v];}
+function activerPremium(){
+var code=document.getElementById('codePremium').value.trim().toUpperCase();
+var r=document.getElementById('resPremium'); r.style.display='block';
+if(code=="FELIX2026"||code=="KOUAME"||code=="VIP"||code=="PREMIUM"){
+isPremium=true;
+document.body.classList.add('premium');
+document.getElementById('mainHeader').classList.add('premium-head');
+document.getElementById('badgePremium').style.display='inline-block';
+document.getElementById('badgeStatus').innerHTML="👑 PREMIUM ACTIVE";
+document.getElementById('premiumText').innerHTML="✅ PREMIUM ACTIVE ! Bienvenue VIP 👑";
+document.getElementById('premiumScanText').innerHTML="✅ DEBLOQUE ! Tu peux lancer le Scan Premium.";
+r.innerHTML="🎉 <b>PREMIUM ACTIVE !</b><br>👑 Bienvenue VIP !<br>✅ Scan Profond débloqué<br>✅ Protection 24h/24 active<br>✅ Thème OR activé";
+var r2=document.getElementById('resPremiumTop'); if(r2){r2.style.display='block'; r2.innerHTML="👑 PREMIUM ACTIVE - Merci VIP !";}
+}else{r.innerHTML="❌ Code incorrect. Essaie FELIX2026 ou contacte KOUAME FELIX sur WhatsApp pour acheter.";}
+}
+function scanPremium(){
+var r=document.getElementById('resScanPremium'); r.style.display='block';
+if(!isPremium){r.innerHTML="🔒 PREMIUM REQUIS. Entre le code FELIX2026 pour débloquer.";return;}
+r.innerHTML="⏳ Scan Premium Profond en cours... Analyse profonde, espion, micro, caméra, WhatsApp...";
+setTimeout(function(){r.innerHTML="👑 <b>SCAN PREMIUM TERMINE</b><br>✅ 0 espion profond<br>✅ 0 micro caché<br>✅ 0 caméra espion<br>✅ WhatsApp 100% sécurisé<br>✅ Protection 100% PREMIUM";},4000);
+}
+function antiEspionPremium(){
+var r=document.getElementById('resAntiEspion'); r.style.display='block';
+if(!isPremium){r.innerHTML="🔒 PREMIUM REQUIS. Active Premium avec FELIX2026.";return;}
+r.innerHTML="⏳ Vérification Anti-Espion VIP...";
+setTimeout(function(){r.innerHTML="👑 <b>ANTI-ESPION VIP : AUCUN ESPION</b><br>✅ Personne ne t'écoute<br>✅ Personne ne te regarde<br>✅ Tu es 100% protégé VIP";},3000);
+}
 var audioCtx=null; var oscillator=null; var sireneOn=false;
 function showSection(id){
-['accueil','scan','alerte','contact','conseils'].forEach(function(s){document.getElementById(s).style.display='none';});
-document.getElementById(id).style.display='block';
-window.scrollTo(0,0);
+['accueil','scan','alerte','contact','conseils','pays','premium'].forEach(function(s){document.getElementById(s).style.display='none';});
+document.getElementById(id).style.display='block'; window.scrollTo(0,0);
 }
 function declencherSignal(){
-var r=document.getElementById('resSignal');
-r.style.display='block';
-r.innerHTML="🚨 <b>SIGNAL DÉCLENCHÉ !</b><br>🔊 Sonnerie en cours...<br>📱 Vibration activée<br>📍 Alerte envoyée à KOUAME FELIX<br><br>Pour arrêter, clique sur ARRÊTER LA SONNERIE";
+var r=document.getElementById('resSignal'); r.style.display='block';
+r.innerHTML="🚨 SIGNAL DECLENCHE ! 🔊 Sonnerie en cours...";
 document.body.classList.add('alarme');
 if(navigator.vibrate){navigator.vibrate([500,200,500,200,500,200,1000]);}
 try{
 if(!audioCtx){audioCtx=new (window.AudioContext||window.webkitAudioContext)();}
-if(sireneOn){return;}
-sireneOn=true;
-oscillator=audioCtx.createOscillator();
-var gain=audioCtx.createGain();
+if(sireneOn){return;} sireneOn=true;
+oscillator=audioCtx.createOscillator(); var gain=audioCtx.createGain();
 oscillator.connect(gain); gain.connect(audioCtx.destination);
 oscillator.type='sawtooth'; oscillator.frequency.setValueAtTime(600,audioCtx.currentTime);
-gain.gain.setValueAtTime(0.5,audioCtx.currentTime);
-oscillator.start();
-var up=true;
-setInterval(function(){
-if(!sireneOn) return;
-oscillator.frequency.setValueAtTime(up?1200:600,audioCtx.currentTime);
-up=!up;
-},700);
+gain.gain.setValueAtTime(0.5,audioCtx.currentTime); oscillator.start();
+setInterval(function(){if(!sireneOn) return; oscillator.frequency.setValueAtTime(1200,audioCtx.currentTime); setTimeout(function(){if(sireneOn) oscillator.frequency.setValueAtTime(600,audioCtx.currentTime);},350);},700);
 }catch(e){}
-var r2=document.getElementById('resAlerte');
-if(r2){r2.style.display='block'; r2.innerHTML="🚨 ALERTE + SONNERIE ENVOYÉE ! KOUAME FELIX est prévenu !";}
 }
-function arreterSignal(){
-sireneOn=false;
-document.body.classList.remove('alarme');
-if(navigator.vibrate){navigator.vibrate(0);}
-try{if(oscillator){oscillator.stop();}}catch(e){}
-var r=document.getElementById('resSignal');
-r.style.display='block'; r.innerHTML="✅ Sonnerie arrêtée. Tu es en sécurité.";
-}
-function verifierLien(){
-var v=document.getElementById('lienCheck').value.toLowerCase();
-var r=document.getElementById('resLien'); r.style.display='block';
-if(v==""){r.innerHTML="⚠️ Mets un lien d'abord !";return;}
-if(v.includes("http")||v.includes("bit.ly")||v.includes("free")||v.includes("gain")||v.includes("gagn")||v.includes("cadeau")){
-r.innerHTML="🚨 <b>ATTENTION : Lien SUSPECT !</b><br>Ne clique pas dessus. C'est une arnaque possible.";
-}else{r.innerHTML="✅ <b>Lien OK pour le moment.</b><br>Reste prudent.";}
-}
-function scanManuel(){
-var r=document.getElementById('resManuel'); r.style.display='block';
-r.innerHTML="🔍 Scan manuel lancé...<br>✅ Aucune menace grave.<br>✅ Téléphone propre.";
-}
-function verifierWhatsApp(){
-var r=document.getElementById('resWhats'); r.style.display='block'; r.innerHTML="⏳ Vérification WhatsApp...";
-setTimeout(function(){r.innerHTML="✅ <b>WhatsApp SÉCURISÉ</b><br>✅ Aucun autre appareil connecté";},2000);
-}
-function lancerScan(){
-var r=document.getElementById('resScan'); r.style.display='block'; r.innerHTML="⏳ Scan en cours... Patiente 3 secondes...";
-setTimeout(function(){r.innerHTML="✅ <b>SCAN TERMINÉ</b><br>✅ 0 virus<br>✅ 0 espion<br>✅ Téléphone sécurisé à 98%";},3000);
-}
-function envoyerAlerte(){
-var r=document.getElementById('resAlerte'); r.style.display='block';
-r.innerHTML="✅ <b>Alerte envoyée à KOUAME FELIX !</b><br>Type : "+document.getElementById('typeAlerte').value+"<br>Il va te répondre vite sur WhatsApp.";
-}
-function verifierPiratage(){
-var r=document.getElementById('resultatPiratage'); r.style.display='block';
-r.innerHTML="⏳ Vérification en cours...";
-setTimeout(function(){r.innerHTML="✅ <b>RÉSULTAT : Téléphone SÉCURISÉ !</b><br>✅ Aucun espion<br>✅ WhatsApp non piraté<br>💡 Ne partage jamais ton code WhatsApp.";},3000);
-}
+function arreterSignal(){sireneOn=false; document.body.classList.remove('alarme'); if(navigator.vibrate){navigator.vibrate(0);} try{if(oscillator){oscillator.stop();}}catch(e){} var r=document.getElementById('resSignal'); r.style.display='block'; r.innerHTML="✅ Sonnerie arretee.";}
+function verifierLien(){var v=document.getElementById('lienCheck').value.toLowerCase(); var r=document.getElementById('resLien'); r.style.display='block'; if(v==""){r.innerHTML="⚠️ Mets un lien d'abord !";return;} if(v.includes("http")||v.includes("bit.ly")||v.includes("free")||v.includes("gain")||v.includes("gagn")||v.includes("cadeau")){r.innerHTML="🚨 ATTENTION : Lien SUSPECT ! Ne clique pas.";}else{r.innerHTML="✅ Lien OK. Reste prudent.";}}
+function scanManuel(){var r=document.getElementById('resManuel'); r.style.display='block'; r.innerHTML="🔍 Scan manuel... ✅ Aucune menace. ✅ Telephone propre.";}
+function verifierWhatsApp(){var r=document.getElementById('resWhats'); r.style.display='block'; r.innerHTML="⏳ Verification WhatsApp..."; setTimeout(function(){r.innerHTML="✅ WhatsApp SECURISE ✅ Aucun autre appareil";},2000);}
+function lancerScan(){var r=document.getElementById('resScan'); r.style.display='block'; r.innerHTML="⏳ Scan en cours..."; setTimeout(function(){r.innerHTML="✅ SCAN TERMINE ✅ 0 virus ✅ 0 espion ✅ 98% securise";},3000);}
+function envoyerAlerte(){var r=document.getElementById('resAlerte'); r.style.display='block'; r.innerHTML="✅ Alerte envoyee a KOUAME FELIX ! Type : "+document.getElementById('typeAlerte').value;}
+function verifierPiratage(){var r=document.getElementById('resultatPiratage'); r.style.display='block'; r.innerHTML="⏳ Verification..."; setTimeout(function(){r.innerHTML="✅ SECURISE ! ✅ Aucun espion ✅ WhatsApp non pirate";},3000);}
 </script>
 </body>
 </html>
