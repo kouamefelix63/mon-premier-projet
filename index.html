@@ -1,10 +1,132 @@
 <!DOCTYPE html>
-<html>
+<html lang="fr">
 <head>
-<title>Mon premier site</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AUTO PROTECT</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,Arial;background:#0a1931;color:#111}
+#splash{position:fixed;inset:0;background:linear-gradient(135deg,#0066ff,#00ccff);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;color:white}
+#splash .logo{width:110px;height:110px;background:white;border-radius:28px;display:flex;align-items:center;justify-content:center;font-size:65px}
+.header{background:linear-gradient(90deg,#0066ff,#0044cc);color:white;padding:14px;text-align:center;position:sticky;top:0}
+.card{background:white;margin:12px;border-radius:16px;padding:16px;box-shadow:0 4px 14px #0001}
+input,textarea,select{width:100%;padding:13px;border:2px solid #e0e7ff;border-radius:12px;margin:6px 0;font-size:15px}
+.btn{width:100%;padding:14px;border:0;border-radius:12px;font-weight:800;color:white;font-size:15px;margin-top:8px}
+.blue{background:#0066ff}.green{background:#25D366}.blue2{background:#1877F2}.orange{background:#ff7a00}.red{background:#ff1f4b}.black{background:#111}
+.badge{display:inline-block;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:800}
+.bad-danger{background:#ffdddd;color:#cc0000}.bad-ok{background:#d1fae5;color:#065f46}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.small{font-size:12px;color:#666;text-align:center;margin-top:6px}
+</style>
 </head>
 <body>
-<h1>Bonjour, c'est Félix !</h1>
-<p>Bienvenue sur mon premier site web.</p>
+
+<div id="splash">
+  <div class="logo">🛡️</div>
+  <h1 style="margin:16px 0 4px">AUTO PROTECT</h1>
+  <b>PROTECTION AUTOMATIQUE</b>
+  <p style="font-size:13px">Protège ton argent Wave • 100% automatique</p>
+</div>
+
+<div class="header">
+  <div style="font-size:18px;font-weight:900">🛡️ AUTO PROTECT</div>
+  <div style="font-size:11px">Sénégal • Côte d'Ivoire • Mali • Burkina • Gambie</div>
+</div>
+
+<div class="card">
+  <h3 style="margin:0 0 8px">🚨 VÉRIFICATION AUTOMATIQUE</h3>
+  <select id="pays"><option>🇸🇳 Sénégal</option><option>🇨🇮 Côte d'Ivoire</option><option>🇲🇱 Mali</option><option>🇧🇫 Burkina Faso</option><option>🇬🇲 Gambie</option></select>
+  <textarea id="msg" rows="3" placeholder="Colle le message suspect ici... Ex: Vous avez gagné 37 000F Wave, cliquez ici"></textarea>
+  <button class="btn blue" onclick="verifier()">🔍 VÉRIFIER + VIBRER AUTOMATIQUE</button>
+  <div id="result"></div>
+  <div id="actions" style="display:none">
+    <div style="margin-top:12px;font-weight:800">Partager l'alerte :</div>
+    <div class="grid2">
+      <button class="btn green" onclick="shareWA()">WhatsApp</button>
+      <button class="btn blue2" onclick="shareFB()">Facebook</button>
+      <button class="btn orange" onclick="shareSMS()">SMS</button>
+      <button class="btn black" onclick="shareSystem()">Plus...</button>
+    </div>
+  </div>
+  <div style="margin-top:12px;background:#f0f7ff;padding:10px;border-radius:10px;font-size:12px"><b>🛡️ Règle d'or :</b> Wave ne demande JAMAIS ton code ou de cliquer sur un lien pour recevoir de l'argent. Si on te le demande = ARNAQUE.</div>
+</div>
+
+<div class="card" style="border:2px solid #ff1f4b">
+  <h3 style="margin:0;color:#ff1f4b">🚔 SIGNALER À LA PLCC</h3>
+  <input id="num" placeholder="Numéro arnaqueur: ex 07 07 XX XX XX">
+  <input id="nomArnaque" placeholder="Type: Faux cadeau, faux agent...">
+  <textarea id="preuve" placeholder="Colle le message complet + lien"></textarea>
+  <button class="btn red" onclick="signalerPLCC()">🚨 ENVOYER SIGNALEMENT PLCC</button>
+  <div class="grid2">
+    <button class="btn green" onclick="signalerWA()">Signaler WhatsApp</button>
+    <button class="btn blue2" onclick="signalerSMS()">Signaler SMS</button>
+  </div>
+  <div id="savedReports" style="margin-top:10px;font-size:12px"></div>
+</div>
+
+<div class="card">
+  <h3 style="margin:0 0 8px">📤 Protéger ma famille</h3>
+  <button class="btn green" onclick="partagerApp('wa')">PARTAGER AUTO PROTECT SUR WHATSAPP</button>
+  <div class="grid2">
+    <button class="btn blue2" onclick="partagerApp('fb')">Facebook</button>
+    <button class="btn orange" onclick="partagerApp('sms')">SMS</button>
+  </div>
+</div>
+
+<div class="card small">AUTO PROTECT v1.0 • 100% Offline • Aucune donnée envoyée sans ton accord</div>
+
+<script>
+setTimeout(()=>{document.getElementById('splash').style.display='none'},2200);
+function vibrate(p){try{if(navigator.vibrate)navigator.vibrate(p)}catch(e){}}
+function isScam(t){
+  t=t.toLowerCase(); let score=0;
+  if(/37\s*000|37000|50\s*000|50000/.test(t)) score+=3;
+  if(/wave.*gift|gift.*wave|wave-gift/.test(t)) score+=4;
+  if(/gagné|gagne|cadeau|félicitation|loterie/.test(t)) score+=2;
+  if(/code|secret|sms|mot de passe|otp/.test(t)) score+=3;
+  if(/clique|lien|http|www\.|\.com|bit\.ly/.test(t)) score+=2;
+  if(/apk|télécharge|telecharge/.test(t)) score+=3;
+  if(/agent.*wave|wave.*agent/.test(t)) score+=3;
+  return score>=3;
+}
+function verifier(){
+  let t=document.getElementById('msg').value;
+  let r=document.getElementById('result');
+  let a=document.getElementById('actions');
+  if(!t.trim()){vibrate([80,50,80]); r.innerHTML="<div class='badge'>Écris un message d'abord</div>"; return;}
+  if(isScam(t)){
+    vibrate([350,120,350,120,700]);
+    r.innerHTML="<div style='background:#ffdddd;border:2px solid red;padding:14px;border-radius:12px;margin-top:10px'><div class='badge bad-danger'>⛔ ARNAQUE CONFIRMÉE</div><h3 style='color:#b00000'>NE CLIQUE PAS ! NE DONNE RIEN !</h3><p style='font-size:13px'>C'est exactement le piège des 37 000F. Supprime le message, bloque le numéro, signale-le ci-dessous.</p></div>";
+    a.style.display='block'; saveLocal(t,'arnaque');
+  }else{
+    vibrate([60]);
+    r.innerHTML="<div style='background:#d1fae5;border:2px solid #10b981;padding:14px;border-radius:12px;margin-top:10px'><div class='badge bad-ok'>✅ SEMBLE OK</div><p style='font-size:13px'>Pas de signe d'arnaque, mais ne donne JAMAIS ton code Wave.</p></div>";
+    a.style.display='none';
+  }
+}
+function currentText(){return document.getElementById('msg').value || "Arnaque Wave 37 000F détectée ! Ne cliquez pas !";}
+function shareWA(){vibrate([100]); let text="🚨 ALERTE ARNAQUE détectée par AUTO PROTECT :\n\n'"+currentText()+"'\n\n⛔ C'est une ARNAQUE ! Ne cliquez pas !"; window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank");}
+function shareFB(){window.open("https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent("https://www.google.com/search?q=arnaque+wave+37000F"),"_blank");}
+function shareSMS(){window.open("sms:?body="+encodeURIComponent("ALERTE ARNAQUE WAVE: "+currentText()),"_blank");}
+function shareSystem(){if(navigator.share){navigator.share({title:"Alerte Arnaque",text:currentText()})}else shareWA();}
+function saveLocal(msg,type){let arr=JSON.parse(localStorage.getItem('auto_reports')||'[]'); arr.unshift({date:new Date().toLocaleString(),msg:msg.slice(0,120),type:type}); localStorage.setItem('auto_reports',JSON.stringify(arr.slice(0,20))); renderSaved();}
+function renderSaved(){let arr=JSON.parse(localStorage.getItem('auto_reports')||'[]'); document.getElementById('savedReports').innerHTML=arr.length?"<b>Signalements :</b><br>"+arr.map(x=>`• ${x.date} - ${x.msg}`).join('<br>'):"";}
+renderSaved();
+function signalerPLCC(){
+  let num=document.getElementById('num').value;
+  let preuve=document.getElementById('preuve').value || currentText();
+  let type=document.getElementById('nomArnaque').value;
+  if(!num){vibrate([100,50,100]); alert("Mets le numéro de l'arnaqueur !"); return;}
+  vibrate([300,100,300,100,500]); saveLocal(num+" | "+preuve,"PLCC");
+  let mailBody=`SIGNALEMENT PLCC - ARNAQUE WAVE\nNuméro: ${num}\nType: ${type}\nPreuve: ${preuve}\nDate: ${new Date()}\nApp: AUTO PROTECT`;
+  window.open("mailto:plcc@interieur.gouv.ci?subject="+encodeURIComponent("Signalement Arnaque Wave "+num)+"&body="+encodeURIComponent(mailBody),"_blank");
+  setTimeout(()=>{alert("✅ Signalement prêt ! Ton Gmail s'est ouvert. Clique sur Envoyer.");},800);
+}
+function signalerWA(){let num=document.getElementById('num').value; window.open("https://wa.me/?text="+encodeURIComponent("🚔 SIGNALEMENT PLCC - ARNAQUE WAVE\nNuméro: "+num+"\nPreuve: "+(document.getElementById('preuve').value||currentText())),"_blank");}
+function signalerSMS(){let num=document.getElementById('num').value; window.open("sms:?body="+encodeURIComponent("SIGNALEMENT ARNAQUE WAVE Numero:"+num+" Preuve:"+(document.getElementById('preuve').value||currentText())),"_blank");}
+function partagerApp(type){vibrate([80]); let text="🛡️ J'ai AUTO PROTECT - L'app qui VIBRE et bloque les arnaques 37 000F ! Détection auto, partage WhatsApp/Facebook/SMS, signalement PLCC direct. Télécharge-la !"; if(type=='wa') window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank"); if(type=='fb') window.open("https://www.facebook.com/sharer/sharer.php?quote="+encodeURIComponent(text),"_blank"); if(type=='sms') window.open("sms:?body="+encodeURIComponent(text),"_blank");}
+document.getElementById('msg').addEventListener('paste',()=>setTimeout(verifier,250));
+</script>
 </body>
 </html>
