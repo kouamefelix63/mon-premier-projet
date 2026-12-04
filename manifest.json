@@ -1,12 +1,16 @@
 {
-  "background_color": "#ffffff",
-  "dir": "ltr",
+  "name": "Site de Félix",
+  "short_name": "Félix",
+  "start_url": "/mon-premier-projet/",
   "display": "standalone",
-  "name": "AUTO PROTECT",
-  "orientation": "any",
-  "scope": "/",
-  "short_name": "AUTO PROTECT",
-  "start_url": "/",
-  "theme_color": "#ffffff",
-  "description": "Vérifie les sms Waves et orange money"
+  "background_color": "#f0f8ff",
+  "theme_color": "#4CAF50",
+  "icons": [
+    {
+      "src": "logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
 }
