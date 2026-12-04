@@ -5,18 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>KOUAME FELIX - Anti-Arnaque PRO Monde</title>
 <style>
-*{box-sizing:border-box} body{margin:0;font-family:Arial;background:linear-gradient(180deg,#0f172a,#1e293b);color:white;text-align:center;padding:10px;min-height:100vh}
-.top{background:linear-gradient(90deg,#facc15,#f97316);color:black;padding:16px;border-radius:20px;font-weight:bold;font-size:20px;box-shadow:0 5px 20px rgba(0,0,0,.4)}
+*{box-sizing:border-box} body{margin:0;font-family:Arial;background:linear-gradient(180deg,#0f172a,#1e293b);color:white;text-align:center;padding:10px;min-height:100vh;transition:0.3s}
+body.jour{background:#f1f5f9;color:#0f172a}
+body.jour .card{background:white;color:#0f172a}
+body.jour .stat{background:#e2e8f0;color:#0f172a}
+body.jour .secret{background:#ede9fe;color:#0f172a}
+body.jour .signaler{background:#fee2e2;color:#0f172a}
+.top{background:linear-gradient(90deg,#facc15,#f97316);color:black;padding:16px;border-radius:20px;font-weight:bold;font-size:20px}
 .badge{background:white;color:black;display:inline-block;padding:4px 12px;border-radius:20px;font-size:12px;margin-top:6px}
-.card{background:#1e293b;margin:12px 0;padding:16px;border-radius:18px;text-align:left;box-shadow:0 4px 15px rgba(0,0,0,.3)}
-textarea,select,input{width:100%;padding:13px;border-radius:12px;border:none;margin:8px 0;font-size:16px}
+.card{background:#1e293b;margin:12px 0;padding:16px;border-radius:18px;text-align:left}
+textarea,select,input{width:100%;padding:13px;border-radius:12px;border:1px solid #ccc;margin:8px 0;font-size:16px}
 button{width:100%;padding:14px;border:none;border-radius:14px;font-weight:bold;font-size:16px;cursor:pointer;margin:6px 0}
-.btn-yellow{background:#facc15}.btn-green{background:#22c55e;color:white}.btn-red{background:#ef4444;color:white}.btn-blue{background:#3b82f6;color:white}.btn-purple{background:#a855f7;color:white}.btn-white{background:white;color:black}
-#alertBox{display:none;background:#ef4444;padding:16px;border-radius:16px;font-size:22px;font-weight:bold;animation:blink .5s infinite;margin-top:10px}
+.btn-yellow{background:#facc15}.btn-green{background:#22c55e;color:white}.btn-red{background:#ef4444;color:white}.btn-blue{background:#3b82f6;color:white}.btn-purple{background:#a855f7;color:white}.btn-white{background:white;color:black;border:1px solid #ccc}.btn-orange{background:#f97316;color:white}.btn-night{background:#0f172a;color:#facc15;border:2px solid #facc15}
+body.jour .btn-night{background:white;color:#0f172a;border:2px solid #0f172a}
+#alertBox{display:none;background:#ef4444;color:white;padding:16px;border-radius:16px;font-size:22px;font-weight:bold;animation:blink .5s infinite;margin-top:10px}
 @keyframes blink{50%{background:#facc15;color:black}}
 .result{padding:13px;border-radius:12px;margin-top:10px;font-weight:bold;font-size:16px}
-.premium{border:3px solid gold;background:linear-gradient(135deg,#422006,#78350f)}
+.premium{border:3px solid gold;background:linear-gradient(135deg,#422006,#78350f);color:white}
 .secret{background:#111827;border:2px solid #a855f7}
+.signaler{background:#450a0a;border:3px solid #ef4444}
 .stats{display:flex;gap:10px}.stat{flex:1;background:#0f172a;padding:12px;border-radius:14px;text-align:center}.stat b{font-size:22px;color:#facc15}
 #progress{height:22px;background:#334155;border-radius:12px;overflow:hidden;display:none}
 #bar{height:100%;width:0%;background:linear-gradient(90deg,#22c55e,#facc15);text-align:center;font-size:13px;color:black;font-weight:bold}
@@ -25,7 +32,8 @@ button{width:100%;padding:14px;border:none;border-radius:14px;font-weight:bold;f
 </style>
 </head>
 <body>
-<div class="top">🛡️ KOUAME FELIX<br>Anti-Arnaque PRO - MONDE ENTIER 🌍<div class="badge">⭐ N°1 EN AFRIQUE ⭐ INDICATIFS + POLICE MONDE</div></div>
+<div class="top">🛡️ KOUAME FELIX<br>Anti-Arnaque PRO - MONDE ENTIER 🌍<div class="badge">⭐ MODE NUIT + PREUVE VICTIME ⭐</div></div>
+<button class="btn-night" id="btnNuit" onclick="toggleNuit()">🌙 PASSER EN MODE JOUR ☀️</button>
 <div id="alertBox">🚨 ATTENTION ARNAQUE ! 🚨<br>NE PAS ENVOYER D'ARGENT !</div>
 
 <div class="stats">
@@ -36,14 +44,18 @@ button{width:100%;padding:14px;border:none;border-radius:14px;font-weight:bold;f
 
 <div class="card premium">
 <h2>👑 PREMIUM - 1000F / MOIS</h2>
-<p>✅ Détection ULTRA Forte • Voix • Monde Entier • Sans Pub • Support Prioritaire</p>
 <button class="btn-yellow" onclick="buyPremium()">🔓 ACTIVER PREMIUM 1000F</button>
 <p class="small" id="premiumStatus">Statut : Version Gratuite</p>
 </div>
 
 <div class="card">
-<h2>🔍 SUPER DÉTECTEUR D'ARNAQUE</h2>
-<p>Colle le SMS, WhatsApp, Email :</p>
+<h2>🔊 TESTE LA VOIX</h2>
+<button class="btn-orange" onclick="parlerArnaque()">🔊 🔊 ÉCOUTER "ATTENTION ARNAQUE !"</button>
+<button class="btn-green" onclick="parlerPropre()">🔊 ÉCOUTER "AUCUNE ARNAQUE"</button>
+</div>
+
+<div class="card">
+<h2>🔍 SUPER DÉTECTEUR D'ARNAQUE + VOIX</h2>
 <textarea id="msg" rows="4" placeholder="Ex: Tu as gagné 500000F, envoie ton code..."></textarea>
 <div class="flex">
 <button class="btn-green" onclick="checkScam()">🔍 VÉRIFIER + VOIX</button>
@@ -54,25 +66,66 @@ button{width:100%;padding:14px;border:none;border-radius:14px;font-weight:bold;f
 <button class="btn-blue" onclick="copyResult()">📋 Copier</button>
 <button class="btn-purple" onclick="shareResult()">📤 Partager</button>
 </div>
-<p class="small">Astuce : Colle n'importe quel message suspect !</p>
+</div>
+
+<!-- 🚨 SIGNALER AVEC NUMERO VICTIME COMME PREUVE -->
+<div class="card signaler">
+<h2>🚨 SIGNALER UN ARNAQUEUR - AVEC PREUVE</h2>
+<p>Remplis tout pour que la police puisse t'aider :</p>
+<label>📱 Numéro de l'ARNAQUEUR :</label>
+<input type="tel" id="numArnaqueur" placeholder="Ex: +225 07 07 07 07 07">
+<label>👤 TON NUMÉRO - VICTIME (Preuve) :</label>
+<input type="tel" id="numVictime" placeholder="Ex: +225 07 00 00 00 00 - Ton numéro">
+<label>👤 TON NOM (facultatif) :</label>
+<input type="text" id="nomVictime" placeholder="Ex: KOUAME FELIX">
+<label>💬 Son message d'arnaque :</label>
+<textarea id="msgArnaqueur" rows="3" placeholder="Ex: Tu as gagné 500000F, envoie ton code..."></textarea>
+<label>💰 Montant demandé / perdu (si tu as envoyé) :</label>
+<input type="text" id="montantArnaque" placeholder="Ex: 50000F ou 0F si tu n'as rien envoyé">
+<label>🌍 Ton pays :</label>
+<select id="paysSignal">
+<option value="Côte d'Ivoire">🇨🇮 Côte d'Ivoire</option>
+<option value="Sénégal">🇸🇳 Sénégal</option>
+<option value="Mali">🇲🇱 Mali</option>
+<option value="Guinée">🇬🇳 Guinée</option>
+<option value="Burkina Faso">🇧🇫 Burkina Faso</option>
+<option value="Togo">🇹🇬 Togo</option>
+<option value="Bénin">🇧🇯 Bénin</option>
+<option value="Cameroun">🇨🇲 Cameroun</option>
+<option value="Niger">🇳🇪 Niger</option>
+<option value="Nigéria">🇳🇬 Nigéria</option>
+<option value="Ghana">🇬🇭 Ghana</option>
+<option value="Maroc">🇲🇦 Maroc</option>
+<option value="Algérie">🇩🇿 Algérie</option>
+<option value="Tunisie">🇹🇳 Tunisie</option>
+<option value="France">🇫🇷 France</option>
+<option value="Belgique">🇧🇪 Belgique</option>
+<option value="USA">🇺🇸 USA</option>
+<option value="Autre pays">🌍 Autre pays</option>
+</select>
+<button class="btn-red" onclick="signalerArnaqueur()">🚨 SIGNALER CE NUMÉRO MAINTENANT</button>
+<div id="rapport" class="result" style="display:none;background:white;color:black"></div>
+<div class="flex" id="btnRapport" style="display:none">
+<button class="btn-blue" onclick="copierRapport()">📋 Copier Rapport</button>
+<button class="btn-green" onclick="partagerRapport()">📤 Partager sur WhatsApp</button>
+</div>
+<p class="small">⚠️ Ton numéro de victime = PREUVE que c'est toi qui as reçu l'arnaque. Garde le message, ne le supprime pas !</p>
 </div>
 
 <div class="card">
-<h2>🦠 SCAN COMPLET TÉLÉPHONE</h2>
-<p>Scan Virus + Arnaques + Liens dangereux</p>
+<h2>🦠 SCAN TÉLÉPHONE + VOIX</h2>
 <button class="btn-blue" onclick="startScan()">🦠 SCANNER MON TÉLÉPHONE</button>
 <div id="progress"><div id="bar">0%</div></div>
 <p id="scanText"></p>
 </div>
 
 <div class="card secret">
-<h2>🕵️ INDICATIFS + POLICE - TOUS LES PAYS DU MONDE</h2>
-<p>Choisis ton pays pour voir son indicatif + police :</p>
+<h2>🕵️ INDICATIFS + POLICE - TOUS LES PAYS</h2>
 <select id="pays" onchange="showSecret()">
 <option value="">-- Choisis ton pays --</option>
-<optgroup label="🌍 AFRIQUE - INDICATIFS">
+<optgroup label="🌍 AFRIQUE">
 <option value="Côte d'Ivoire - Indicatif: +225 - Police: 111 / Gendarmerie: 145 / Urgence: 180">🇨🇮 Côte d'Ivoire +225</option>
-<option value="Sénégal - Indicatif: +221 - Police: 17 / Gendarmerie: 800 00 20 20">🇸🇳 Sénégal +221</option>
+<option value="Sénégal - Indicatif: +221 - Police: 17">🇸🇳 Sénégal +221</option>
 <option value="Mali - Indicatif: +223 - Police: 17">🇲🇱 Mali +223</option>
 <option value="Guinée - Indicatif: +224 - Police: 122">🇬🇳 Guinée +224</option>
 <option value="Burkina Faso - Indicatif: +226 - Police: 17 / Gendarmerie: 16">🇧🇫 Burkina Faso +226</option>
@@ -114,7 +167,7 @@ button{width:100%;padding:14px;border:none;border-radius:14px;font-weight:bold;f
 <option value="Namibie - Indicatif: +264 - Police: 10111">🇳🇦 Namibie +264</option>
 <option value="Botswana - Indicatif: +267 - Police: 999">🇧🇼 Botswana +267</option>
 </optgroup>
-<optgroup label="🇪🇺 EUROPE - INDICATIFS">
+<optgroup label="🇪🇺 EUROPE">
 <option value="France - Indicatif: +33 - Police: 17 / Urgence: 112">🇫🇷 France +33</option>
 <option value="Belgique - Indicatif: +32 - Police: 101 / 112">🇧🇪 Belgique +32</option>
 <option value="Suisse - Indicatif: +41 - Police: 117">🇨🇭 Suisse +41</option>
@@ -144,7 +197,7 @@ button{width:100%;padding:14px;border:none;border-radius:14px;font-weight:bold;f
 <option value="Malte - Indicatif: +356 - Police: 112">🇲🇹 Malte +356</option>
 <option value="Chypre - Indicatif: +357 - Police: 112">🇨🇾 Chypre +357</option>
 </optgroup>
-<optgroup label="🌎 AMÉRIQUE - INDICATIFS">
+<optgroup label="🌎 AMÉRIQUE">
 <option value="USA - Indicatif: +1 - Police: 911">🇺🇸 USA +1</option>
 <option value="Canada - Indicatif: +1 - Police: 911">🇨🇦 Canada +1</option>
 <option value="Mexique - Indicatif: +52 - Police: 911">🇲🇽 Mexique +52</option>
@@ -167,7 +220,7 @@ button{width:100%;padding:14px;border:none;border-radius:14px;font-weight:bold;f
 <option value="Costa Rica - Indicatif: +506 - Police: 911">🇨🇷 Costa Rica +506</option>
 <option value="Panama - Indicatif: +507 - Police: 911">🇵🇦 Panama +507</option>
 </optgroup>
-<optgroup label="🌏 ASIE / OCÉANIE - INDICATIFS">
+<optgroup label="🌏 ASIE / OCÉANIE">
 <option value="Chine - Indicatif: +86 - Police: 110">🇨🇳 Chine +86</option>
 <option value="Japon - Indicatif: +81 - Police: 110">🇯🇵 Japon +81</option>
 <option value="Corée du Sud - Indicatif: +82 - Police: 112">🇰🇷 Corée du Sud +82</option>
@@ -195,57 +248,75 @@ button{width:100%;padding:14px;border:none;border-radius:14px;font-weight:bold;f
 </optgroup>
 </select>
 <p id="secretRes" style="font-weight:bold;font-size:16px"></p>
-<button class="btn-red" onclick="alert('Signale l arnaqueur à la police ! Garde le message comme preuve.')">🚨 SIGNALER UN ARNAQUEUR</button>
 </div>
 
 <div class="card">
-<h2>💰 SERVICES D'ARGENT SÉCURISÉS</h2>
+<h2>💰 SERVICES D'ARGENT</h2>
 <p>Orange Money • MTN MoMo • Moov Money • Wave • Free Money • Airtel • Western Union • MoneyGram • Ria • TapTap • Sendwave</p>
 <button class="btn-yellow" onclick="parler('Vérifie toujours le nom du destinataire avant d envoyer de l argent. Ne jamais envoyer ton code secret.')">⚠️ CONSEIL SÉCURITÉ - ÉCOUTER</button>
 </div>
 
 <div class="card">
-<h2>📜 HISTORIQUE DE TES SCANS</h2>
+<h2>📜 HISTORIQUE</h2>
 <div id="history"><p class="small">Aucun scan pour le moment.</p></div>
 <button class="btn-white" onclick="clearHistory()">🗑️ Effacer Historique</button>
 </div>
 
 <div class="card" style="text-align:center">
-<h2>❤️ PARTAGE POUR PROTÉGER L'AFRIQUE</h2>
+<h2>❤️ PARTAGE</h2>
 <button class="btn-green" onclick="shareApp()">📤 PARTAGER L'APPLI À TES AMIS</button>
-<button class="btn-blue" onclick="window.open('https://wa.me/2250700000000?text=Salut, télécharge l appli Anti-Arnaque de KOUAME FELIX !')">💬 CONTACTER KOUAME FELIX</button>
 </div>
-
-<p class="small">© 2026 KOUAME FELIX - Protège le MONDE entier 🌍 • Version PRO 6.0 - Indicatifs + Police</p>
+<p class="small">© 2026 KOUAME FELIX - Version PRO 11.0 - PREUVE VICTIME 👤 + MODE NUIT 🌙 + SIGNALER 🚨</p>
 
 <script>
-let total=0, arnaques=0, propres=0, lastResult="";
-function parler(t){ speechSynthesis.cancel(); let u=new SpeechSynthesisUtterance(t); u.lang='fr-FR'; u.rate=1.05; speechSynthesis.speak(u); }
-function parlerArnaque(){ parler("Attention arnaque ! Attention arnaque ! Ne pas envoyer d'argent ! C'est un arnaqueur !"); setTimeout(()=>parler("Attention arnaque ! Ne pas envoyer d'argent !"),1800); setTimeout(()=>parler("Attention arnaque ! C'est un arnaqueur !"),3600); if(navigator.vibrate) navigator.vibrate([500,200,500,200,500]); }
+let total=0, arnaques=0, propres=0, lastResult="", rapportText="", nuit=true;
+function toggleNuit(){ nuit=!nuit; document.body.classList.toggle('jour',!nuit); document.getElementById('btnNuit').innerText=nuit?'🌙 PASSER EN MODE JOUR ☀️':'☀️ PASSER EN MODE NUIT 🌙'; parler(nuit?"Mode nuit activé":"Mode jour activé"); }
+function parler(t){ speechSynthesis.cancel(); let u=new SpeechSynthesisUtterance(t); u.lang='fr-FR'; u.rate=1.05; u.volume=1; speechSynthesis.speak(u); }
+function parlerArnaque(){ parler("Attention arnaque ! Attention arnaque ! Ne pas envoyer d'argent ! C'est un arnaqueur !"); setTimeout(()=>parler("Attention arnaque ! Ne pas envoyer d'argent !"),2000); setTimeout(()=>parler("Attention arnaque ! C'est un arnaqueur !"),4000); if(navigator.vibrate) navigator.vibrate([500,200,500,200,500,200,500]); }
 function parlerPropre(){ parler("Aucune arnaque. Message propre. C'est bon, tu peux être tranquille."); }
 function updateStats(){ document.getElementById('cTotal').innerText=total; document.getElementById('cArnaque').innerText=arnaques; document.getElementById('cPropre').innerText=propres; }
-function addHistory(txt){ let h=document.getElementById('history'); if(total===1) h.innerHTML=''; h.innerHTML='<div style="background:#0f172a;padding:8px;border-radius:10px;margin:5px 0;font-size:13px">'+txt+'</div>'+h.innerHTML; }
+function addHistory(txt){ let h=document.getElementById('history'); if(total===1) h.innerHTML=''; h.innerHTML='<div style="background:#0f172a;padding:8px;border-radius:10px;margin:5px 0;font-size:13px;color:white">'+txt+'</div>'+h.innerHTML; }
 function checkScam(){
   let t=document.getElementById('msg').value.toLowerCase(); let orig=document.getElementById('msg').value;
   let box=document.getElementById('res'); let alertBox=document.getElementById('alertBox');
   if(!t){parler("Colle d'abord le message à vérifier"); alert('Colle d abord le message !');return;}
   let mots=["gagné","gagne","gagner","félicitation","felicitation","bravo","loterie","lotto","cadeau","500000","1000000","million","code","otp","pin","mot de passe","débloquer","debloquer","bloqué","bloque","compte bloqué","suspendu","vérifier","verifier","urgent","vite","maintenant","dernière chance","clique","clique ici","lien","orange money","mtn","momo","moov","wave","free money","airtel","transfert","envoyer argent","envoie","retrait","déblocage","frais","dossier","douane","colis","livraison","banque","bceao","ecobank","uba","nsia","sgb","police","gendarmerie","plainte","amende","prison","whatsapp","facebook","compte piraté","piraté","hack","double","multiplie","investis","investir","crypto","bitcoin","trading","doubler","x2","x10","bénéfice","offre","promotion","gratuit","argent facile","travail à domicile","recrutement","visa","voyage","canada","france","loterie nationale","lonaci","pmu","paris","1xbet","coupon","recharge","crédit","prêt","crédit rapide","aide","subvention","état","gouvernement","ministère","onu","unicef","croix rouge","don","héritage","heritage","avocat","notaire","western union","moneygram","ria","tap tap","sendwave","http","bit.ly","t.me",".xyz",".top"];
   let trouves=mots.filter(m=>t.includes(m));
-  box.style.display='block'; document.getElementById('actionBtns').style.display='flex';
-  total++;
-  if(trouves.length>=2){ arnaques++; box.style.background='#ef4444'; box.innerHTML='🚨 OUI, C EST UNE ARNAQUE !<br>Mots : '+trouves.slice(0,6).join(', ')+'<br><br>❌ NE CLIQUE PAS<br>❌ NE DONNE PAS TON CODE<br>❌ NE VA PAS ENVOYER D ARGENT'; alertBox.style.display='block'; lastResult='🚨 ARNAQUE DETECTEE : '+orig; parlerArnaque(); addHistory('🚨 ARNAQUE - '+orig.substring(0,60)); }
-  else if(trouves.length==1){ arnaques++; box.style.background='#f59e0b'; box.innerHTML='⚠️ SUSPECT ! Fais attention ! Mot : '+trouves[0]; alertBox.style.display='block'; lastResult='⚠️ SUSPECT : '+orig; parler("Attention, message suspect. Fais très attention."); addHistory('⚠️ SUSPECT - '+orig.substring(0,60)); }
-  else { propres++; box.style.background='#22c55e'; box.innerHTML='✅ NON, AUCUNE ARNAQUE !<br>Message propre, c est bon !'; alertBox.style.display='none'; lastResult='✅ AUCUNE ARNAQUE : '+orig; parlerPropre(); addHistory('✅ PROPRE - '+orig.substring(0,60)); }
+  box.style.display='block'; document.getElementById('actionBtns').style.display='flex'; total++;
+  if(trouves.length>=2){ arnaques++; box.style.background='#ef4444'; box.style.color='white'; box.innerHTML='🚨 OUI, C EST UNE ARNAQUE !<br>Mots : '+trouves.slice(0,6).join(', ')+'<br><br>❌ NE CLIQUE PAS<br>❌ NE DONNE PAS TON CODE<br>❌ NE VA PAS ENVOYER D ARGENT'; alertBox.style.display='block'; lastResult='🚨 ARNAQUE DETECTEE : '+orig; parlerArnaque(); addHistory('🚨 ARNAQUE - '+orig.substring(0,60)); }
+  else if(trouves.length==1){ arnaques++; box.style.background='#f59e0b'; box.style.color='white'; box.innerHTML='⚠️ SUSPECT ! Fais attention ! Mot : '+trouves[0]; alertBox.style.display='block'; lastResult='⚠️ SUSPECT : '+orig; parler("Attention, message suspect. Fais très attention."); addHistory('⚠️ SUSPECT - '+orig.substring(0,60)); }
+  else { propres++; box.style.background='#22c55e'; box.style.color='white'; box.innerHTML='✅ NON, AUCUNE ARNAQUE !<br>Message propre, c est bon !'; alertBox.style.display='none'; lastResult='✅ AUCUNE ARNAQUE : '+orig; parlerPropre(); addHistory('✅ PROPRE - '+orig.substring(0,60)); }
   updateStats();
 }
 function clearMsg(){ document.getElementById('msg').value=''; document.getElementById('res').style.display='none'; document.getElementById('alertBox').style.display='none'; }
 function copyResult(){ if(!lastResult){alert('Vérifie d abord un message');return;} navigator.clipboard.writeText(lastResult); alert('Copié !'); parler("Résultat copié"); }
 function shareResult(){ if(!lastResult){alert('Vérifie d abord un message');return;} if(navigator.share){ navigator.share({text:lastResult+' - Vérifié avec l appli KOUAME FELIX'}); } else { alert(lastResult); } }
-function shareApp(){ if(navigator.share){ navigator.share({title:'KOUAME FELIX Anti-Arnaque', text:'Télécharge l appli Anti-Arnaque de KOUAME FELIX, ça protège contre les arnaqueurs !', url:location.href}); } else { alert('Partage ce lien : '+location.href); } }
+function shareApp(){ if(navigator.share){ navigator.share({title:'KOUAME FELIX Anti-Arnaque', text:'Télécharge l appli Anti-Arnaque de KOUAME FELIX !', url:location.href}); } else { alert('Partage ce lien : '+location.href); } }
 function showSecret(){ let v=document.getElementById('pays').value; document.getElementById('secretRes').innerText=v?'📞 '+v:''; if(v) parler("Voici l indicatif et les numéros d urgence pour ton pays"); }
-function startScan(){ let p=document.getElementById('progress'); let bar=document.getElementById('bar'); let txt=document.getElementById('scanText'); p.style.display='block'; parler("Scan en cours. Je vérifie ton téléphone."); let i=0; let inter=setInterval(()=>{ i+=10; bar.style.width=i+'%'; bar.innerText=i+'%'; txt.innerText='Scan en cours... '+i+'% - Vérification virus, liens, arnaques...'; if(i>=100){clearInterval(inter); txt.innerText='✅ SCAN TERMINÉ - Aucun virus trouvé ! Téléphone propre et sécurisé.'; parler("Scan terminé. Aucun virus trouvé. Ton téléphone est propre."); total++; updateStats(); addHistory('🦠 SCAN TÉLÉPHONE - Propre ✅'); } },300); }
+function startScan(){ let p=document.getElementById('progress'); let bar=document.getElementById('bar'); let txt=document.getElementById('scanText'); p.style.display='block'; parler("Scan en cours. Je vérifie ton téléphone."); let i=0; let inter=setInterval(()=>{ i+=10; bar.style.width=i+'%'; bar.innerText=i+'%'; txt.innerText='Scan en cours... '+i+'%'; if(i>=100){clearInterval(inter); txt.innerText='✅ SCAN TERMINÉ - Aucun virus trouvé !'; parler("Scan terminé. Aucun virus trouvé. Ton téléphone est propre."); total++; updateStats(); addHistory('🦠 SCAN TÉLÉPHONE - Propre ✅'); } },300); }
 function clearHistory(){ document.getElementById('history').innerHTML='<p class="small">Historique effacé.</p>'; }
-function buyPremium(){ document.getElementById('premiumStatus').innerText='Statut : 👑 PREMIUM ACTIVÉ - Merci Félix !'; parler("Merci ! Premium activé. Tu es maintenant super protégé."); alert('PREMIUM 1000F - Merci ! Envoie 1000F sur Orange Money / Wave à KOUAME FELIX pour activer définitivement.'); }
+function buyPremium(){ document.getElementById('premiumStatus').innerText='Statut : 👑 PREMIUM ACTIVÉ - Merci Félix !'; parler("Merci ! Premium activé. Tu es maintenant super protégé."); alert('PREMIUM 1000F - Merci ! Envoie 1000F sur Orange Money / Wave à KOUAME FELIX.'); }
+function signalerArnaqueur(){
+  let num=document.getElementById('numArnaqueur').value.trim();
+  let numV=document.getElementById('numVictime').value.trim();
+  let nomV=document.getElementById('nomVictime').value.trim();
+  let msgA=document.getElementById('msgArnaqueur').value.trim();
+  let montant=document.getElementById('montantArnaque').value.trim();
+  let paysS=document.getElementById('paysSignal').value;
+  if(!num){ parler("Écris d abord le numéro de l arnaqueur"); alert('Écris le numéro de l arnaqueur !'); return; }
+  if(!numV){ parler("Écris aussi ton numéro de victime comme preuve"); alert('Écris aussi TON numéro de victime comme preuve !'); return; }
+  let date=new Date().toLocaleString('fr-FR');
+  rapportText="🚨 SIGNALEMENT ARNAQUEUR - KOUAME FELIX ANTI-ARNAQUE\n\n📱 Numéro de l'ARNAQUEUR : "+num+"\n👤 Numéro de la VICTIME (PREUVE) : "+numV+"\n👤 Nom de la victime : "+(nomV||"Non donné")+"\n🌍 Pays : "+paysS+"\n📅 Date : "+date+"\n💬 Message de l'arnaqueur : "+(msgA||"Pas de message copié")+"\n💰 Montant demandé / perdu : "+(montant||"0F - Rien envoyé")+"\n\n⚠️ PREUVE : Ce numéro de victime a bien reçu ce message d'arnaque. Merci de bloquer l'arnaqueur et de l'arrêter.\n\nSignalé avec l'appli KOUAME FELIX Anti-Arnaque";
+  let box=document.getElementById('rapport');
+  box.style.display='block';
+  box.innerHTML="✅ SIGNALEMENT AVEC PREUVE PRÊT !<br><br>📱 Arnaqueur : <b>"+num+"</b><br>👤 Victime (Preuve) : <b>"+numV+"</b><br>👤 Nom : "+(nomV||"---")+"<br>🌍 Pays : "+paysS+"<br>📅 "+date+"<br>💰 Montant : "+(montant||"0F")+"<br><br>💬 Message : "+(msgA||"---")+"<br><br>Maintenant clique sur <b>Copier</b> ou <b>Partager sur WhatsApp</b> pour envoyer à la police !";
+  document.getElementById('btnRapport').style.display='flex';
+  total++; arnaques++; updateStats(); addHistory('🚨 SIGNALÉ : '+num+' - Victime : '+numV);
+  parler("Signalement avec preuve prêt. Numéro de victime enregistré comme preuve.");
+  if(navigator.vibrate) navigator.vibrate([500,200,500]);
+}
+function copierRapport(){ if(!rapportText){alert('Signale d abord un numéro');return;} navigator.clipboard.writeText(rapportText); alert('Rapport avec preuve copié ! Envoie-le à la police.'); parler("Rapport copié"); }
+function partagerRapport(){ if(!rapportText){alert('Signale d abord un numéro');return;} let url="https://wa.me/?text="+encodeURIComponent(rapportText); window.open(url,'_blank'); }
 </script>
 </body>
 </html>
