@@ -74,7 +74,92 @@ function verifierPiratage(){var r=document.getElementById('resultatPiratage');r.
 </div>
 
 <div id="alarmeRouge" style="display:none; background:red; color:white; padding:20px; text-align:center; font-size:25px; font-weight:bold; border-radius:10px;">🚨🚨 ATTENTION ARNAQUE !!! 🚨🚨</div>
+<div id="lienDangereux" style="display:none; background:#fff3cd; border:2px solid orange; padding:15px; border-radius:10px; margin-top:15px; word-break:break-all;">
+<b>⚠️ LIEN DÉTECTÉ - NE CLIQUE PAS DESSUS !</b><br><br>
+<span id="texteLien"></span><br><br>
+<button onclick="copierLien()" style="background:orange; color:white; padding:10px; border:none; border-radius:8px; font-weight:bold;">📋 COPIER LE LIEN SANS L'OUVRIR</button>
+</div>
+  <div style="background:white; padding:20px; border-radius:15px; margin-top:20px; text-align:center;">
+<h2>🛡️ SCANNER MON TÉLÉPHONE</h2>
+<button onclick="lancerScan()" style="background:#007bff; color:white; padding:15px 25px; border:none; border-radius:10px; font-size:17px; font-weight:bold;">▶ LANCER LE SCAN</button>
+<div id="barreScan" style="display:none; background:#eee; height:20px; border-radius:10px; margin-top:15px; overflow:hidden;"><div id="progres" style="background:green; height:100%; width:0%;"></div></div>
+<p id="texteScan" style="font-weight:bold;"></p>
+<div id="resultatScan" style="display:none; text-align:left; background:#f8f9fa; padding:15px; border-radius:10px;"></div>
+</div>
 
+<script>
+function copierLien(){
+  let l = document.getElementById('texteLien').innerText;
+  navigator.clipboard.writeText(l);
+  alert('Lien copié !');
+}
+function lancerScan(){
+  document.getElementById('barreScan').style.display='block';
+  document.getElementById('texteScan').innerText='Scan en cours...';
+  let p=0;
+  let inter=setInterval(function(){
+    p+=10;
+    document.getElementById('progres').style.width=p+'%';
+    if(p>=100){
+      clearInterval(inter);
+      document.getElementById('texteScan').innerText='✅ Scan terminé ! Réponds :';
+      document.getElementById('resultatScan').style.display='block';
+      document.getElementById('resultatScan').innerHTML=`<label><input type="checkbox" id="q1"> Téléphone devenu très lent</label><br><br><label><input type="checkbox" id="q2"> J ai installé une appli hors Play Store</label><br><br><label><input type="checkbox" id="q3"> Beaucoup de pubs bizarres</label><br><br><button onclick="verifierScan()" style="background:red; color:white; padding:10px; border:none; border-radius:8px; font-weight:bold;">VOIR LE RÉSULTAT</button><p id="finalScan" style="font-weight:bold;"></p>`;
+    }
+  },200);
+}
+function verifierScan(){
+  let d=0;
+  if(document.getElementById('q1').checked) d++;
+  if(document.getElementById('q2').checked) d++;
+  if(document.getElementById('q3').checked) d++;
+  let f=document.getElementById('finalScan');
+  if(d==0){ f.innerText='🟢 TÉLÉPHONE SAIN !'; f.style.color='green'; }
+  else if(d==1){ f.innerText='🟠 ATTENTION ! Désinstalle la dernière appli installée.'; f.style.color='orange'; }
+  else { f.innerText='🔴 DANGER ! Désinstalle les applis que tu ne connais pas.'; f.style.color='red'; }
+}
+</script>
+
+<div style="background:white; padding:20px; border-radius:15px; margin-top:20px; text-align:center;">
+<h2>🛡️ SCANNER MON TÉLÉPHONE</h2>
+<button onclick="lancerScan()" style="background:#007bff; color:white; padding:15px 25px; border:none; border-radius:10px; font-size:17px; font-weight:bold;">▶ LANCER LE SCAN</button>
+<div id="barreScan" style="display:none; background:#eee; height:20px; border-radius:10px; margin-top:15px; overflow:hidden;"><div id="progres" style="background:green; height:100%; width:0%;"></div></div>
+<p id="texteScan" style="font-weight:bold;"></p>
+<div id="resultatScan" style="display:none; text-align:left; background:#f8f9fa; padding:15px; border-radius:10px;"></div>
+</div>
+
+<script>
+function copierLien(){
+  let l = document.getElementById('texteLien').innerText;
+  navigator.clipboard.writeText(l);
+  alert('Lien copié !');
+}
+function lancerScan(){
+  document.getElementById('barreScan').style.display='block';
+  document.getElementById('texteScan').innerText='Scan en cours...';
+  let p=0;
+  let inter=setInterval(function(){
+    p+=10;
+    document.getElementById('progres').style.width=p+'%';
+    if(p>=100){
+      clearInterval(inter);
+      document.getElementById('texteScan').innerText='✅ Scan terminé ! Réponds :';
+      document.getElementById('resultatScan').style.display='block';
+      document.getElementById('resultatScan').innerHTML=`<label><input type="checkbox" id="q1"> Téléphone devenu très lent</label><br><br><label><input type="checkbox" id="q2"> J ai installé une appli hors Play Store</label><br><br><label><input type="checkbox" id="q3"> Beaucoup de pubs bizarres</label><br><br><button onclick="verifierScan()" style="background:red; color:white; padding:10px; border:none; border-radius:8px; font-weight:bold;">VOIR LE RÉSULTAT</button><p id="finalScan" style="font-weight:bold;"></p>`;
+    }
+  },200);
+}
+function verifierScan(){
+  let d=0;
+  if(document.getElementById('q1').checked) d++;
+  if(document.getElementById('q2').checked) d++;
+  if(document.getElementById('q3').checked) d++;
+  let f=document.getElementById('finalScan');
+  if(d==0){ f.innerText='🟢 TÉLÉPHONE SAIN !'; f.style.color='green'; }
+  else if(d==1){ f.innerText='🟠 ATTENTION ! Désinstalle la dernière appli installée.'; f.style.color='orange'; }
+  else { f.innerText='🔴 DANGER ! Désinstalle les applis que tu ne connais pas.'; f.style.color='red'; }
+}
+</script>
 <script>
 function parler3fois() {
   let texte = "Attention arnaque ! Attention arnaque ! Attention arnaque !";
@@ -84,7 +169,17 @@ function parler3fois() {
   window.speechSynthesis.speak(voix);
 }
 function verifierWave() {
+ 
   let sms = document.getElementById("smsWave").value.toLowerCase();
+  if(sms.includes('http') || sms.includes('www.') || sms.includes('.com')){
+  let lienTrouve = sms.match(/(https?:\/\/[^\s]+|www\.[^\s]+)/);
+  if(lienTrouve){
+    document.getElementById('texteLien').innerText = lienTrouve[0];
+    document.getElementById('lienDangereux').style.display = 'block';
+  }
+} else {
+  document.getElementById('lienDangereux').style.display = 'none';
+}
   let r = document.getElementById("resultatWave");
   let alarme = document.getElementById("alarmeRouge");
   let estArnaque = false;
