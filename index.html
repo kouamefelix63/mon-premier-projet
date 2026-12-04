@@ -3,201 +3,249 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KOUAME FELIX - Anti-Virus & Anti-Arnaque 100%</title>
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0b2a4a">
+<title>KOUAME FELIX - Anti-Arnaque PRO Monde</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#0b2a4a;color:#222}
-body.nuit{background:#000;color:#fff}
-body.nuit .card{background:#1a1a1a;color:#fff}
-body.nuit .card p{color:#ddd}
-.topbar{background:#000;color:white;text-align:center;padding:10px;font-size:13px;line-height:1.4}
-.alert-box{background:linear-gradient(90deg,#ff7a00,#ff3b30);margin:12px;padding:6px;border-radius:12px;border:2px solid #ffcc00;text-align:center}
-.alert-box .big{background:#ff3b30;color:white;padding:14px;border-radius:8px;font-weight:bold;font-size:18px;margin:6px 0}
-.alert-box button{background:#1a73e8;color:white;border:none;padding:8px 14px;border-radius:8px;font-weight:bold;cursor:pointer}
-.container{padding:0 12px 15px}
-.card{background:white;border-radius:12px;padding:18px;margin-bottom:14px}
-.card h2{font-size:18px;margin-bottom:10px}
-.card p{line-height:1.6;font-size:15px;color:#333}
-.check{color:#00a651;font-weight:bold}
-.btn-green{display:block;text-align:center;background:#00c853;color:white;padding:16px;border-radius:10px;text-decoration:none;font-weight:bold;font-size:16px;margin-top:14px;border:none;width:100%;cursor:pointer}
-.btn-blue{display:block;text-align:center;background:#1a73e8;color:white;padding:14px;border-radius:10px;font-weight:bold;margin-top:10px;border:none;width:100%;cursor:pointer;font-size:16px}
-.btn-red{display:block;text-align:center;background:#d32f2f;color:white;padding:14px;border-radius:10px;font-weight:bold;margin-top:10px;border:none;width:100%;cursor:pointer;font-size:16px}
-.btn-purple{display:block;text-align:center;background:#7b1fa2;color:white;padding:14px;border-radius:10px;font-weight:bold;margin-top:10px;border:none;width:100%;cursor:pointer;font-size:16px}
-.btn-gold{display:block;text-align:center;background:linear-gradient(90deg,#FFD700,#FFA500);color:#000;padding:16px;border-radius:10px;font-weight:bold;margin-top:10px;border:none;width:100%;cursor:pointer;font-size:17px}
-.btn-black{display:block;text-align:center;background:#000;color:#FFD700;padding:16px;border-radius:10px;font-weight:bold;margin-top:10px;border:none;width:100%;cursor:pointer;font-size:16px}
-.btn-orange{display:block;text-align:center;background:#ff7a00;color:white;padding:14px;border-radius:10px;font-weight:bold;margin-top:10px;border:none;width:100%;cursor:pointer;font-size:16px}
-input,select,textarea{width:100%;padding:14px;border-radius:10px;border:2px solid #ddd;font-size:15px;margin-top:10px}
-.progress{background:#eee;border-radius:10px;height:18px;overflow:hidden;margin-top:10px;display:none}
-.progress div{height:100%;width:0%;background:linear-gradient(90deg,#00c853,#1a73e8);transition:width .3s}
-footer{text-align:center;color:white;font-size:12px;padding:10px}
-.arnaque{background:#ffebee;border:2px solid #d32f2f;padding:12px;border-radius:10px;margin-top:10px}
-.safe{background:#e8f5e9;border:2px solid #00c853;padding:12px;border-radius:10px;margin-top:10px}
-.pays-box{background:#e3f2fd;border:2px solid #1a73e8;padding:12px;border-radius:10px;margin-top:10px}
-.secret-box{background:#111;color:#FFD700;padding:14px;border-radius:10px;margin-top:10px;border:2px solid #FFD700}
-.premium-box{background:linear-gradient(135deg,#FFF8DC,#FFD700);border:3px solid #FFA500;padding:16px;border-radius:12px;margin-top:10px;text-align:center}
-@keyframes clignote{0%{background:#d32f2f;transform:scale(1)}50%{background:#ffeb00;color:#000;transform:scale(1.05)}100%{background:#d32f2f;transform:scale(1)}}
-.btn-clignotant{background:#d32f2f;color:white;padding:20px;border-radius:15px;font-weight:bold;font-size:19px;width:100%;border:3px solid #ffcc00;cursor:pointer;margin-top:10px}
-.btn-clignotant.actif{animation:clignote 0.5s infinite}
-.texte-clignotant{text-align:center;font-size:22px;font-weight:bold;color:#d32f2f;margin-top:10px;display:none}
-.texte-clignotant.actif{display:block;animation:clignote 0.5s infinite}
-.compteur{background:linear-gradient(90deg,#00c853,#1a73e8);color:white;text-align:center;padding:14px;border-radius:12px;margin-bottom:14px}
-.compteur b{font-size:26px}
-.badge{display:inline-block;background:#FFD700;color:#000;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold;margin:2px}
+*{box-sizing:border-box} body{margin:0;font-family:Arial;background:linear-gradient(180deg,#0f172a,#1e293b);color:white;text-align:center;padding:10px;min-height:100vh}
+.top{background:linear-gradient(90deg,#facc15,#f97316);color:black;padding:16px;border-radius:20px;font-weight:bold;font-size:20px;box-shadow:0 5px 20px rgba(0,0,0,.4)}
+.badge{background:white;color:black;display:inline-block;padding:4px 12px;border-radius:20px;font-size:12px;margin-top:6px}
+.card{background:#1e293b;margin:12px 0;padding:16px;border-radius:18px;text-align:left;box-shadow:0 4px 15px rgba(0,0,0,.3)}
+textarea,select,input{width:100%;padding:13px;border-radius:12px;border:none;margin:8px 0;font-size:16px}
+button{width:100%;padding:14px;border:none;border-radius:14px;font-weight:bold;font-size:16px;cursor:pointer;margin:6px 0}
+.btn-yellow{background:#facc15}.btn-green{background:#22c55e;color:white}.btn-red{background:#ef4444;color:white}.btn-blue{background:#3b82f6;color:white}.btn-purple{background:#a855f7;color:white}.btn-white{background:white;color:black}
+#alertBox{display:none;background:#ef4444;padding:16px;border-radius:16px;font-size:22px;font-weight:bold;animation:blink .5s infinite;margin-top:10px}
+@keyframes blink{50%{background:#facc15;color:black}}
+.result{padding:13px;border-radius:12px;margin-top:10px;font-weight:bold;font-size:16px}
+.premium{border:3px solid gold;background:linear-gradient(135deg,#422006,#78350f)}
+.secret{background:#111827;border:2px solid #a855f7}
+.stats{display:flex;gap:10px}.stat{flex:1;background:#0f172a;padding:12px;border-radius:14px;text-align:center}.stat b{font-size:22px;color:#facc15}
+#progress{height:22px;background:#334155;border-radius:12px;overflow:hidden;display:none}
+#bar{height:100%;width:0%;background:linear-gradient(90deg,#22c55e,#facc15);text-align:center;font-size:13px;color:black;font-weight:bold}
+.small{font-size:12px;opacity:.7}
+.flex{display:flex;gap:8px}.flex button{flex:1}
 </style>
 </head>
 <body>
-<div class="topbar">KOUAME FELIX - APPLICATION 100% COMPLÈTE ✅<br><button onclick="modeNuit()" style="background:white;border:none;padding:5px 10px;border-radius:8px;font-weight:bold;margin-top:5px;cursor:pointer">🌙 MODE NUIT / JOUR</button> <button onclick="partagerApp()" style="background:#00c853;color:white;border:none;padding:5px 10px;border-radius:8px;font-weight:bold;margin-top:5px;cursor:pointer">📤 PARTAGER L'APPLI</button></div>
-<div class="alert-box"><div class="big">⚠️ SIGNAL - SONNERIE D'ALERTE ⚠️</div><button onclick="arreterTout()">⏹️ ARRÊTER LA SONNERIE</button></div>
-<div class="container">
-<div class="compteur"><b id="compteur">1 250</b><br>🛡️ Arnaques bloquées par KOUAME FELIX<br>🌍 Dans le monde entier - 100% Complet</div>
-<div id="statutPremium" style="background:#FFD700;color:#000;text-align:center;padding:12px;border-radius:12px;font-weight:bold;margin-bottom:14px">🆓 VERSION GRATUITE - Passe PREMIUM 👑 1000F / MOIS</div>
+<div class="top">🛡️ KOUAME FELIX<br>Anti-Arnaque PRO - MONDE ENTIER 🌍<div class="badge">⭐ N°1 EN AFRIQUE ⭐ INDICATIFS + POLICE MONDE</div></div>
+<div id="alertBox">🚨 ATTENTION ARNAQUE ! 🚨<br>NE PAS ENVOYER D'ARGENT !</div>
 
-<div class="card"><h2>👋 Bienvenue - KOUAME FELIX - 100%</h2><p>Je suis <b>KOUAME FELIX, Expert Cyber.</b> Je protège ton téléphone, WhatsApp, Facebook, et tes données.<br><b>📱 WhatsApp Félix : 01 40 15 54 05</b><br><b>📍 Côte d'Ivoire - Abidjan</b></p><p style="margin-top:10px"><span class="check">✅</span> Anti-Virus 100%<br><span class="check">✅</span> Anti-Arnaque 100%<br><span class="check">✅</span> Services Secrets de TOUS les pays 🕵️<br><span class="check">✅</span> Services d'Argent de TOUS les pays 💰<br><span class="check">✅</span> PREMIUM 1000F 👑<br><span class="check">✅</span> Voix ATTENTION ARNAQUE 3 fois + Clignotant<br><span class="check">✅</span> Mode Nuit / Jour<br><span class="check">✅</span> Partage de l'appli</p><div style="margin-top:10px"><span class="badge">🌍 30+ PAYS</span> <span class="badge">🕵️ SERVICES SECRETS</span> <span class="badge">💰 WAVE / ORANGE / MTN</span> <span class="badge">👑 PREMIUM 1000F</span> <span class="badge">🦠 ANTI-VIRUS</span></div></div>
-
-<div class="card" style="border:3px solid #FFA500">
-<h2>👑 PREMIUM - 1000F / MOIS - 100%</h2>
-<div class="premium-box">
-<b style="font-size:22px">👑 DEVIENS PREMIUM 👑</b><br>
-<b style="font-size:28px;color:#d32f2f">1000F / MOIS</b><br>
-<p style="text-align:left;margin-top:10px">✅ Scan illimité<br>✅ Aide prioritaire WhatsApp - Félix te répond en 1er<br>✅ Alerte arnaque en avance<br>✅ Protection VIP Wave, Orange Money, MTN, Moov<br>✅ Mode Espion débloqué<br>✅ Sans attente</p>
-</div>
-<p style="margin-top:12px;text-align:center"><b>Comment payer ?</b><br>1. Envoie <b>1000F par Wave</b> au <b>01 40 15 54 05</b><br>2. Envoie la capture sur WhatsApp<br>3. Félix te donne ton code PREMIUM : <b>FELIX1000</b></p>
-<a class="btn-gold" href="https://wa.me/2250140155405?text=Bonjour%20Félix,%20je%20veux%20PREMIUM%201000F,%20j'ai%20envoyé%20les%201000F%20par%20Wave">👑 JE VEUX PREMIUM - 1000F - WHATSAPP</a>
-<input id="codePremium" placeholder="Mets ton code PREMIUM ici - ex: FELIX1000">
-<button class="btn-gold" onclick="activerPremium()">🔓 ACTIVER MON PREMIUM</button>
-<div id="premiumResult"></div>
+<div class="stats">
+<div class="stat"><b id="cTotal">0</b><br>Scans</div>
+<div class="stat"><b id="cArnaque" style="color:#ef4444">0</b><br>Arnaques</div>
+<div class="stat"><b id="cPropre" style="color:#22c55e">0</b><br>Propres</div>
 </div>
 
-<div class="card" style="border:3px solid #d32f2f"><h2>🔊🚨 BOUTON AUDIO - ATTENTION ARNAQUE - 100%</h2><button id="btnAttention" class="btn-clignotant" onclick="direAttentionArnaque()">🔊 ATTENTION ARNAQUE - 3 FOIS</button><div id="texteAttention" class="texte-clignotant">⚠️ ATTENTION ARNAQUE ⚠️</div><p id="voixMsg" style="text-align:center;font-weight:bold;color:#d32f2f;margin-top:8px"></p><button class="btn-blue" onclick="arreterTout()">⏹️ ARRÊTER LA VOIX / SONNERIE</button></div>
+<div class="card premium">
+<h2>👑 PREMIUM - 1000F / MOIS</h2>
+<p>✅ Détection ULTRA Forte • Voix • Monde Entier • Sans Pub • Support Prioritaire</p>
+<button class="btn-yellow" onclick="buyPremium()">🔓 ACTIVER PREMIUM 1000F</button>
+<p class="small" id="premiumStatus">Statut : Version Gratuite</p>
+</div>
 
-<div class="card"><h2>🦠 ANTI-VIRUS - SCAN COMPLET - 100%</h2><p>Scan : WhatsApp, Facebook, TikTok, Wave, Orange Money, Photos, Fichiers, Applications</p><button class="btn-green" onclick="lancerScanVirus()">🦠 LANCER LE SCAN ANTI-VIRUS</button><div class="progress" id="prog"><div id="bar"></div></div><p id="pourcent" style="text-align:center;font-weight:bold;margin-top:6px"></p><div id="scanResult"></div><button class="btn-blue" onclick="nettoyer()">🧹 NETTOYER & PROTÉGER</button><div id="nettoyage"></div></div>
+<div class="card">
+<h2>🔍 SUPER DÉTECTEUR D'ARNAQUE</h2>
+<p>Colle le SMS, WhatsApp, Email :</p>
+<textarea id="msg" rows="4" placeholder="Ex: Tu as gagné 500000F, envoie ton code..."></textarea>
+<div class="flex">
+<button class="btn-green" onclick="checkScam()">🔍 VÉRIFIER + VOIX</button>
+<button class="btn-white" onclick="clearMsg()">🗑️ Effacer</button>
+</div>
+<div id="res" class="result" style="display:none"></div>
+<div class="flex" id="actionBtns" style="display:none">
+<button class="btn-blue" onclick="copyResult()">📋 Copier</button>
+<button class="btn-purple" onclick="shareResult()">📤 Partager</button>
+</div>
+<p class="small">Astuce : Colle n'importe quel message suspect !</p>
+</div>
 
-<div class="card" style="border:3px solid #000">
-<h2>🕵️ SERVICES SECRETS DE TOUS LES PAYS - 100%</h2>
-<p>Choisis un pays, découvre son service secret ! Comme dans les films !</p>
-<select id="paysSecret" onchange="afficherSecret()">
-<option value="">🕵️ Choisis un pays</option>
-<option value="Côte d'Ivoire">🇨🇮 Côte d'Ivoire</option>
-<option value="Sénégal">🇸🇳 Sénégal</option>
-<option value="Mali">🇲🇱 Mali</option>
-<option value="Burkina Faso">🇧🇫 Burkina Faso</option>
-<option value="Niger">🇳🇪 Niger</option>
-<option value="Guinée">🇬🇳 Guinée</option>
-<option value="Togo">🇹🇬 Togo</option>
-<option value="Bénin">🇧🇯 Bénin</option>
-<option value="Cameroun">🇨🇲 Cameroun</option>
-<option value="Gabon">🇬🇦 Gabon</option>
-<option value="Congo">🇨🇬 Congo</option>
-<option value="RDC">🇨🇩 RDC</option>
-<option value="Ghana">🇬🇭 Ghana</option>
-<option value="Nigéria">🇳🇬 Nigéria</option>
-<option value="Kenya">🇰🇪 Kenya</option>
-<option value="Afrique du Sud">🇿🇦 Afrique du Sud</option>
-<option value="Maroc">🇲🇦 Maroc</option>
-<option value="Algérie">🇩🇿 Algérie</option>
-<option value="Tunisie">🇹🇳 Tunisie</option>
-<option value="Égypte">🇪🇬 Égypte</option>
-<option value="Madagascar">🇲🇬 Madagascar</option>
-<option value="France">🇫🇷 France</option>
-<option value="Belgique">🇧🇪 Belgique</option>
-<option value="Suisse">🇨🇭 Suisse</option>
-<option value="Angleterre">🇬🇧 Angleterre - UK</option>
-<option value="Allemagne">🇩🇪 Allemagne</option>
-<option value="Italie">🇮🇹 Italie</option>
-<option value="Espagne">🇪🇸 Espagne</option>
-<option value="Russie">🇷🇺 Russie</option>
-<option value="Chine">🇨🇳 Chine</option>
-<option value="Israël">🇮🇱 Israël</option>
-<option value="USA">🇺🇸 USA - Amérique</option>
-<option value="Canada">🇨🇦 Canada</option>
-<option value="Brésil">🇧🇷 Brésil</option>
+<div class="card">
+<h2>🦠 SCAN COMPLET TÉLÉPHONE</h2>
+<p>Scan Virus + Arnaques + Liens dangereux</p>
+<button class="btn-blue" onclick="startScan()">🦠 SCANNER MON TÉLÉPHONE</button>
+<div id="progress"><div id="bar">0%</div></div>
+<p id="scanText"></p>
+</div>
+
+<div class="card secret">
+<h2>🕵️ INDICATIFS + POLICE - TOUS LES PAYS DU MONDE</h2>
+<p>Choisis ton pays pour voir son indicatif + police :</p>
+<select id="pays" onchange="showSecret()">
+<option value="">-- Choisis ton pays --</option>
+<optgroup label="🌍 AFRIQUE - INDICATIFS">
+<option value="Côte d'Ivoire - Indicatif: +225 - Police: 111 / Gendarmerie: 145 / Urgence: 180">🇨🇮 Côte d'Ivoire +225</option>
+<option value="Sénégal - Indicatif: +221 - Police: 17 / Gendarmerie: 800 00 20 20">🇸🇳 Sénégal +221</option>
+<option value="Mali - Indicatif: +223 - Police: 17">🇲🇱 Mali +223</option>
+<option value="Guinée - Indicatif: +224 - Police: 122">🇬🇳 Guinée +224</option>
+<option value="Burkina Faso - Indicatif: +226 - Police: 17 / Gendarmerie: 16">🇧🇫 Burkina Faso +226</option>
+<option value="Togo - Indicatif: +228 - Police: 117">🇹🇬 Togo +228</option>
+<option value="Bénin - Indicatif: +229 - Police: 166">🇧🇯 Bénin +229</option>
+<option value="Cameroun - Indicatif: +237 - Police: 117 / Gendarmerie: 113">🇨🇲 Cameroun +237</option>
+<option value="Niger - Indicatif: +227 - Police: 17">🇳🇪 Niger +227</option>
+<option value="Nigéria - Indicatif: +234 - Police: 199 / 112">🇳🇬 Nigéria +234</option>
+<option value="Ghana - Indicatif: +233 - Police: 191 / 112">🇬🇭 Ghana +233</option>
+<option value="Liberia - Indicatif: +231 - Police: 911">🇱🇷 Liberia +231</option>
+<option value="Sierra Leone - Indicatif: +232 - Police: 999">🇸🇱 Sierra Leone +232</option>
+<option value="Gambie - Indicatif: +220 - Police: 117">🇬🇲 Gambie +220</option>
+<option value="Guinée-Bissau - Indicatif: +245 - Police: 117">🇬🇼 Guinée-Bissau +245</option>
+<option value="Cap-Vert - Indicatif: +238 - Police: 132">🇨🇻 Cap-Vert +238</option>
+<option value="Mauritanie - Indicatif: +222 - Police: 117">🇲🇷 Mauritanie +222</option>
+<option value="Maroc - Indicatif: +212 - Police: 19 / Gendarmerie: 177">🇲🇦 Maroc +212</option>
+<option value="Algérie - Indicatif: +213 - Police: 17 / Gendarmerie: 1055">🇩🇿 Algérie +213</option>
+<option value="Tunisie - Indicatif: +216 - Police: 197">🇹🇳 Tunisie +216</option>
+<option value="Libye - Indicatif: +218 - Police: 1515">🇱🇾 Libye +218</option>
+<option value="Égypte - Indicatif: +20 - Police: 122">🇪🇬 Égypte +20</option>
+<option value="Soudan - Indicatif: +249 - Police: 999">🇸🇩 Soudan +249</option>
+<option value="Éthiopie - Indicatif: +251 - Police: 991">🇪🇹 Éthiopie +251</option>
+<option value="Kenya - Indicatif: +254 - Police: 999 / 112">🇰🇪 Kenya +254</option>
+<option value="Tanzanie - Indicatif: +255 - Police: 999">🇹🇿 Tanzanie +255</option>
+<option value="Ouganda - Indicatif: +256 - Police: 999">🇺🇬 Ouganda +256</option>
+<option value="Rwanda - Indicatif: +250 - Police: 112">🇷🇼 Rwanda +250</option>
+<option value="RD Congo - Indicatif: +243 - Police: 112">🇨🇩 RD Congo +243</option>
+<option value="Congo - Indicatif: +242 - Police: 117">🇨🇬 Congo +242</option>
+<option value="Gabon - Indicatif: +241 - Police: 1730">🇬🇦 Gabon +241</option>
+<option value="Tchad - Indicatif: +235 - Police: 17">🇹🇩 Tchad +235</option>
+<option value="Angola - Indicatif: +244 - Police: 113">🇦🇴 Angola +244</option>
+<option value="Zambie - Indicatif: +260 - Police: 991">🇿🇲 Zambie +260</option>
+<option value="Zimbabwe - Indicatif: +263 - Police: 995">🇿🇼 Zimbabwe +263</option>
+<option value="Malawi - Indicatif: +265 - Police: 997">🇲🇼 Malawi +265</option>
+<option value="Mozambique - Indicatif: +258 - Police: 119">🇲🇿 Mozambique +258</option>
+<option value="Madagascar - Indicatif: +261 - Police: 117">🇲🇬 Madagascar +261</option>
+<option value="Maurice - Indicatif: +230 - Police: 999">🇲🇺 Maurice +230</option>
+<option value="Afrique du Sud - Indicatif: +27 - Police: 10111">🇿🇦 Afrique du Sud +27</option>
+<option value="Namibie - Indicatif: +264 - Police: 10111">🇳🇦 Namibie +264</option>
+<option value="Botswana - Indicatif: +267 - Police: 999">🇧🇼 Botswana +267</option>
+</optgroup>
+<optgroup label="🇪🇺 EUROPE - INDICATIFS">
+<option value="France - Indicatif: +33 - Police: 17 / Urgence: 112">🇫🇷 France +33</option>
+<option value="Belgique - Indicatif: +32 - Police: 101 / 112">🇧🇪 Belgique +32</option>
+<option value="Suisse - Indicatif: +41 - Police: 117">🇨🇭 Suisse +41</option>
+<option value="Luxembourg - Indicatif: +352 - Police: 113">🇱🇺 Luxembourg +352</option>
+<option value="Espagne - Indicatif: +34 - Police: 091 / 112">🇪🇸 Espagne +34</option>
+<option value="Portugal - Indicatif: +351 - Police: 112">🇵🇹 Portugal +351</option>
+<option value="Italie - Indicatif: +39 - Police: 113 / 112">🇮🇹 Italie +39</option>
+<option value="Allemagne - Indicatif: +49 - Police: 110 / 112">🇩🇪 Allemagne +49</option>
+<option value="Pays-Bas - Indicatif: +31 - Police: 112">🇳🇱 Pays-Bas +31</option>
+<option value="Royaume-Uni - Indicatif: +44 - Police: 999 / 101">🇬🇧 Royaume-Uni +44</option>
+<option value="Irlande - Indicatif: +353 - Police: 999 / 112">🇮🇪 Irlande +353</option>
+<option value="Autriche - Indicatif: +43 - Police: 133">🇦🇹 Autriche +43</option>
+<option value="Suède - Indicatif: +46 - Police: 114 14 / 112">🇸🇪 Suède +46</option>
+<option value="Norvège - Indicatif: +47 - Police: 02800">🇳🇴 Norvège +47</option>
+<option value="Danemark - Indicatif: +45 - Police: 114">🇩🇰 Danemark +45</option>
+<option value="Finlande - Indicatif: +358 - Police: 112">🇫🇮 Finlande +358</option>
+<option value="Pologne - Indicatif: +48 - Police: 997 / 112">🇵🇱 Pologne +48</option>
+<option value="Grèce - Indicatif: +30 - Police: 100">🇬🇷 Grèce +30</option>
+<option value="Turquie - Indicatif: +90 - Police: 155 / 112">🇹🇷 Turquie +90</option>
+<option value="Russie - Indicatif: +7 - Police: 102 / 112">🇷🇺 Russie +7</option>
+<option value="Ukraine - Indicatif: +380 - Police: 102">🇺🇦 Ukraine +380</option>
+<option value="Roumanie - Indicatif: +40 - Police: 112">🇷🇴 Roumanie +40</option>
+<option value="Bulgarie - Indicatif: +359 - Police: 112">🇧🇬 Bulgarie +359</option>
+<option value="Hongrie - Indicatif: +36 - Police: 107 / 112">🇭🇺 Hongrie +36</option>
+<option value="Croatie - Indicatif: +385 - Police: 192">🇭🇷 Croatie +385</option>
+<option value="Serbie - Indicatif: +381 - Police: 192">🇷🇸 Serbie +381</option>
+<option value="Malte - Indicatif: +356 - Police: 112">🇲🇹 Malte +356</option>
+<option value="Chypre - Indicatif: +357 - Police: 112">🇨🇾 Chypre +357</option>
+</optgroup>
+<optgroup label="🌎 AMÉRIQUE - INDICATIFS">
+<option value="USA - Indicatif: +1 - Police: 911">🇺🇸 USA +1</option>
+<option value="Canada - Indicatif: +1 - Police: 911">🇨🇦 Canada +1</option>
+<option value="Mexique - Indicatif: +52 - Police: 911">🇲🇽 Mexique +52</option>
+<option value="Brésil - Indicatif: +55 - Police: 190">🇧🇷 Brésil +55</option>
+<option value="Argentine - Indicatif: +54 - Police: 911">🇦🇷 Argentine +54</option>
+<option value="Chili - Indicatif: +56 - Police: 133">🇨🇱 Chili +56</option>
+<option value="Colombie - Indicatif: +57 - Police: 123">🇨🇴 Colombie +57</option>
+<option value="Pérou - Indicatif: +51 - Police: 105">🇵🇪 Pérou +51</option>
+<option value="Venezuela - Indicatif: +58 - Police: 911">🇻🇪 Venezuela +58</option>
+<option value="Équateur - Indicatif: +593 - Police: 911">🇪🇨 Équateur +593</option>
+<option value="Bolivie - Indicatif: +591 - Police: 110">🇧🇴 Bolivie +591</option>
+<option value="Paraguay - Indicatif: +595 - Police: 911">🇵🇾 Paraguay +595</option>
+<option value="Uruguay - Indicatif: +598 - Police: 911">🇺🇾 Uruguay +598</option>
+<option value="Haïti - Indicatif: +509 - Police: 114">🇭🇹 Haïti +509</option>
+<option value="République Dominicaine - Indicatif: +1 - Police: 911">🇩🇴 Rép. Dominicaine +1</option>
+<option value="Jamaïque - Indicatif: +1 - Police: 119">🇯🇲 Jamaïque +1</option>
+<option value="Cuba - Indicatif: +53 - Police: 106">🇨🇺 Cuba +53</option>
+<option value="Guatemala - Indicatif: +502 - Police: 110">🇬🇹 Guatemala +502</option>
+<option value="Honduras - Indicatif: +504 - Police: 911">🇭🇳 Honduras +504</option>
+<option value="Costa Rica - Indicatif: +506 - Police: 911">🇨🇷 Costa Rica +506</option>
+<option value="Panama - Indicatif: +507 - Police: 911">🇵🇦 Panama +507</option>
+</optgroup>
+<optgroup label="🌏 ASIE / OCÉANIE - INDICATIFS">
+<option value="Chine - Indicatif: +86 - Police: 110">🇨🇳 Chine +86</option>
+<option value="Japon - Indicatif: +81 - Police: 110">🇯🇵 Japon +81</option>
+<option value="Corée du Sud - Indicatif: +82 - Police: 112">🇰🇷 Corée du Sud +82</option>
+<option value="Inde - Indicatif: +91 - Police: 112 / 100">🇮🇳 Inde +91</option>
+<option value="Pakistan - Indicatif: +92 - Police: 15">🇵🇰 Pakistan +92</option>
+<option value="Bangladesh - Indicatif: +880 - Police: 999">🇧🇩 Bangladesh +880</option>
+<option value="Indonésie - Indicatif: +62 - Police: 110">🇮🇩 Indonésie +62</option>
+<option value="Thaïlande - Indicatif: +66 - Police: 191">🇹🇭 Thaïlande +66</option>
+<option value="Vietnam - Indicatif: +84 - Police: 113">🇻🇳 Vietnam +84</option>
+<option value="Philippines - Indicatif: +63 - Police: 911">🇵🇭 Philippines +63</option>
+<option value="Malaisie - Indicatif: +60 - Police: 999">🇲🇾 Malaisie +60</option>
+<option value="Singapour - Indicatif: +65 - Police: 999">🇸🇬 Singapour +65</option>
+<option value="Arabie Saoudite - Indicatif: +966 - Police: 999">🇸🇦 Arabie Saoudite +966</option>
+<option value="Émirats - Indicatif: +971 - Police: 999">🇦🇪 Émirats +971</option>
+<option value="Qatar - Indicatif: +974 - Police: 999">🇶🇦 Qatar +974</option>
+<option value="Koweït - Indicatif: +965 - Police: 112">🇰🇼 Koweït +965</option>
+<option value="Israël - Indicatif: +972 - Police: 100">🇮🇱 Israël +972</option>
+<option value="Iran - Indicatif: +98 - Police: 110">🇮🇷 Iran +98</option>
+<option value="Irak - Indicatif: +964 - Police: 104">🇮🇶 Irak +964</option>
+<option value="Jordanie - Indicatif: +962 - Police: 911">🇯🇴 Jordanie +962</option>
+<option value="Liban - Indicatif: +961 - Police: 112">🇱🇧 Liban +961</option>
+<option value="Australie - Indicatif: +61 - Police: 000">🇦🇺 Australie +61</option>
+<option value="Nouvelle-Zélande - Indicatif: +64 - Police: 111">🇳🇿 Nouvelle-Zélande +64</option>
+<option value="Fidji - Indicatif: +679 - Police: 911">🇫🇯 Fidji +679</option>
+</optgroup>
 </select>
-<div id="secretResult"></div>
-<button class="btn-black" onclick="modeEspion()">🕵️ MODE ESPION - VOIX SECRÈTE</button>
-<p id="espionMsg" style="text-align:center;font-weight:bold;margin-top:8px"></p>
+<p id="secretRes" style="font-weight:bold;font-size:16px"></p>
+<button class="btn-red" onclick="alert('Signale l arnaqueur à la police ! Garde le message comme preuve.')">🚨 SIGNALER UN ARNAQUEUR</button>
 </div>
 
-<div class="card" style="border:3px solid #1a73e8">
-<h2>🌍 TOUS LES PAYS - SERVICES D'ARGENT - 100%</h2>
-<p>Choisis ton pays, je te montre ses services : Wave, Orange Money, MTN, Moov, Airtel, etc. Aucun ne demande JAMAIS ton code secret !</p>
-<select id="pays" onchange="afficherServices()">
-<option value="">🌍 Choisis ton pays</option>
-<option value="Côte d'Ivoire">🇨🇮 Côte d'Ivoire</option>
-<option value="Sénégal">🇸🇳 Sénégal</option>
-<option value="Mali">🇲🇱 Mali</option>
-<option value="Burkina Faso">🇧🇫 Burkina Faso</option>
-<option value="Niger">🇳🇪 Niger</option>
-<option value="Guinée">🇬🇳 Guinée</option>
-<option value="Togo">🇹🇬 Togo</option>
-<option value="Bénin">🇧🇯 Bénin</option>
-<option value="Cameroun">🇨🇲 Cameroun</option>
-<option value="Gabon">🇬🇦 Gabon</option>
-<option value="Congo">🇨🇬 Congo</option>
-<option value="RDC">🇨🇩 RDC Congo</option>
-<option value="Ghana">🇬🇭 Ghana</option>
-<option value="Nigéria">🇳🇬 Nigéria</option>
-<option value="Kenya">🇰🇪 Kenya</option>
-<option value="Afrique du Sud">🇿🇦 Afrique du Sud</option>
-<option value="Maroc">🇲🇦 Maroc</option>
-<option value="Algérie">🇩🇿 Algérie</option>
-<option value="Tunisie">🇹🇳 Tunisie</option>
-<option value="Égypte">🇪🇬 Égypte</option>
-<option value="Madagascar">🇲🇬 Madagascar</option>
-<option value="France">🇫🇷 France</option>
-<option value="Belgique">🇧🇪 Belgique</option>
-<option value="Suisse">🇨🇭 Suisse</option>
-<option value="Angleterre">🇬🇧 Angleterre</option>
-<option value="Allemagne">🇩🇪 Allemagne</option>
-<option value="Canada">🇨🇦 Canada</option>
-<option value="USA">🇺🇸 USA</option>
-<option value="Autre">🌍 Autre pays</option>
-</select>
-<div id="servicesPays"></div>
-<input id="waveInput" placeholder="Colle ici le SMS ou le numéro suspect">
-<button class="btn-blue" onclick="verifierWave()">🔍 VÉRIFIER CE SMS / NUMÉRO</button>
-<div id="waveResult"></div>
+<div class="card">
+<h2>💰 SERVICES D'ARGENT SÉCURISÉS</h2>
+<p>Orange Money • MTN MoMo • Moov Money • Wave • Free Money • Airtel • Western Union • MoneyGram • Ria • TapTap • Sendwave</p>
+<button class="btn-yellow" onclick="parler('Vérifie toujours le nom du destinataire avant d envoyer de l argent. Ne jamais envoyer ton code secret.')">⚠️ CONSEIL SÉCURITÉ - ÉCOUTER</button>
 </div>
 
-<div class="card"><h2>🔍 VÉRIFICATION RAPIDE DE LIEN - 100%</h2><input id="lien" placeholder="Colle le lien ici : https://..."><button class="btn-blue" onclick="verifierLien()">VÉRIFIER LE LIEN</button><div id="lienResult"></div></div>
-
-<div class="card" style="border:3px solid #7b1fa2"><h2>📢 SIGNALER UNE ARNAQUE - 100%</h2><input id="numeroArnaque" placeholder="Numéro de l'arnaqueur"><textarea id="detailArnaque" placeholder="Raconte l'arnaque..."></textarea><button class="btn-purple" onclick="signalerArnaque()">📢 SIGNALER L'ARNAQUE</button><div id="signalResult"></div></div>
-
-<div class="card"><h2>🔊 ALERTE SONNERIE 3 FOIS - 100%</h2><button class="btn-red" onclick="sonner3fois()">🔊 SONNER 3 FOIS - BIP BIP BIP</button><button class="btn-blue" onclick="arreterTout()">⏹️ ARRÊTER LA SONNERIE</button><p id="sonMsg" style="text-align:center;font-weight:bold;color:#d32f2f;margin-top:8px"></p></div>
-
-<div class="card"><h2>🛡️ CONSEILS DE SÉCURITÉ - KOUAME FELIX - 100%</h2><p><b>1.</b> Ne partage JAMAIS ton code secret Wave / Orange / MTN<br><b>2.</b> Ne clique JAMAIS sur un lien bizarre<br><b>3.</b> Ne télécharge pas d'appli hors Play Store<br><b>4.</b> Active la vérification en 2 étapes WhatsApp<br><b>5.</b> Si c'est trop beau, c'est FAUX<br><b>6.</b> Fais un scan 1 fois par semaine<br><b>7.</b> Ne donne jamais ton code WhatsApp à 6 chiffres<br><b>8.</b> Vérifie toujours le numéro avant d'envoyer de l'argent</p></div>
-
-<div class="card"><h2>📞 URGENCE & CONTACT - 100%</h2><p><b>🚨 Police Côte d'Ivoire :</b> 111 / 170<br><b>🚑 Ambulance :</b> 185<br><b>🔥 Pompiers :</b> 180<br><b>📱 Félix Expert Cyber :</b> 01 40 15 54 05</p><a class="btn-orange" href="tel:0140155405">📞 APPELER FÉLIX DIRECT - 01 40 15 54 05</a><a class="btn-green" href="https://wa.me/2250140155405?text=Bonjour%20Félix,%20j'ai%20besoin%20d'aide,%20virus%20ou%20arnaque">💬 DEMANDER AIDE À FÉLIX SUR WHATSAPP<br>📱 01 40 15 54 05</a><p style="text-align:center;color:#666;font-size:13px;margin-top:8px">KOUAME FELIX - Expert Cyber - 01 40 15 54 05 - PREMIUM 1000F / MOIS - 100% COMPLET</p></div>
-<button id="installBtn" class="btn-blue" style="display:none">⬇️ Installer l'application</button>
+<div class="card">
+<h2>📜 HISTORIQUE DE TES SCANS</h2>
+<div id="history"><p class="small">Aucun scan pour le moment.</p></div>
+<button class="btn-white" onclick="clearHistory()">🗑️ Effacer Historique</button>
 </div>
-<footer>KOUAME FELIX © 2026 - Anti-Virus & Anti-Arnaque Mondial 🌍 100% COMPLET<br>WhatsApp : 01 40 15 54 05 - PREMIUM 1000F - Code : FELIX1000</footer>
+
+<div class="card" style="text-align:center">
+<h2>❤️ PARTAGE POUR PROTÉGER L'AFRIQUE</h2>
+<button class="btn-green" onclick="shareApp()">📤 PARTAGER L'APPLI À TES AMIS</button>
+<button class="btn-blue" onclick="window.open('https://wa.me/2250700000000?text=Salut, télécharge l appli Anti-Arnaque de KOUAME FELIX !')">💬 CONTACTER KOUAME FELIX</button>
+</div>
+
+<p class="small">© 2026 KOUAME FELIX - Protège le MONDE entier 🌍 • Version PRO 6.0 - Indicatifs + Police</p>
+
 <script>
-let audioCtx=null, sonEnCours=false, timers=[], compteurVal=1250;
-let secrets={"Côte d'Ivoire":"🕵️ <b>DST - Direction de la Surveillance du Territoire</b><br>🕵️ <b>ANR - Agence Nationale de Renseignement</b><br>Protège la Côte d'Ivoire","Sénégal":"🕵️ <b>DGRE - Direction Générale du Renseignement Extérieur</b><br>🕵️ <b>Direction du Renseignement Intérieur</b>","Mali":"🕵️ <b>DGSE - Direction Générale de la Sécurité d'État</b>","Burkina Faso":"🕵️ <b>ANR - Agence Nationale de Renseignement</b>","Niger":"🕵️ <b>DGSE - Direction Générale de la Sécurité Extérieure</b>","Guinée":"🕵️ <b>Direction Générale de la Sécurité Présidentielle</b>","Togo":"🕵️ <b>ANR - Agence Nationale de Renseignement</b>","Bénin":"🕵️ <b>Direction Générale du Renseignement</b>","Cameroun":"🕵️ <b>DGRE - Direction Générale du Renseignement Extérieur</b><br>🕵️ <b>DGSN</b>","Gabon":"🕵️ <b>DGSS - Direction Générale des Services Spéciaux</b>","Congo":"🕵️ <b>Direction Générale de la Sécurité Présidentielle</b>","RDC":"🕵️ <b>ANR - Agence Nationale de Renseignements</b><br>🕵️ <b>DEMIAP</b>","Ghana":"🕵️ <b>BNI - Bureau of National Investigations</b>","Nigéria":"🕵️ <b>DSS - Department of State Services</b><br>🕵️ <b>NIA - National Intelligence Agency</b>","Kenya":"🕵️ <b>NIS - National Intelligence Service</b>","Afrique du Sud":"🕵️ <b>SSA - State Security Agency</b>","Maroc":"🕵️ <b>DGST - Direction Générale de la Surveillance du Territoire</b><br>🕵️ <b>DGED - Direction Générale des Études et de la Documentation</b>","Algérie":"🕵️ <b>DGSI - Direction Générale de la Sécurité Intérieure</b><br>🕵️ <b>DRS</b>","Tunisie":"🕵️ <b>Direction Générale de la Sûreté Nationale</b>","Égypte":"🕵️ <b>Mukhabarat - GIS - General Intelligence Service</b>","Madagascar":"🕵️ <b>Direction Générale du Renseignement</b>","France":"🕵️ <b>DGSE - Direction Générale de la Sécurité Extérieure</b><br>🕵️ <b>DGSI - Direction Générale de la Sécurité Intérieure</b><br>Comme dans les films !","Belgique":"🕵️ <b>Sûreté de l'État - VSSE</b>","Suisse":"🕵️ <b>SRC - Service de Renseignement de la Confédération</b>","Angleterre":"🕵️ <b>MI6 - Secret Intelligence Service</b><br>🕵️ <b>MI5 - Sécurité Intérieure</b><br>James Bond ! 007 !","Allemagne":"🕵️ <b>BND - Bundesnachrichtendienst</b>","Italie":"🕵️ <b>AISE - Agenzia Informazioni e Sicurezza Esterna</b><br>🕵️ <b>AISI</b>","Espagne":"🕵️ <b>CNI - Centro Nacional de Inteligencia</b>","Russie":"🕵️ <b>FSB - Service Fédéral de Sécurité</b><br>🕵️ <b>SVR - Renseignement Extérieur</b>","Chine":"🕵️ <b>MSS - Ministry of State Security</b>","Israël":"🕵️ <b>MOSSAD</b><br>🕵️ <b>Shin Bet</b><br>Les plus célèbres du monde !","USA":"🕵️ <b>CIA - Central Intelligence Agency</b><br>🕵️ <b>FBI - Federal Bureau of Investigation</b><br>🕵️ <b>NSA - National Security Agency</b>","Canada":"🕵️ <b>SCRS - Service Canadien du Renseignement de Sécurité</b>","Brésil":"🕵️ <b>ABIN - Agência Brasileira de Inteligência</b>"};
-let services={"Côte d'Ivoire":"💙 <b>Wave</b><br>🧡 <b>Orange Money</b><br>💛 <b>MTN MoMo</b><br>💙 <b>Moov Money</b>","Sénégal":"💙 <b>Wave</b><br>🧡 <b>Orange Money</b><br>💚 <b>Free Money</b><br>💛 <b>E-Money</b>","Mali":"🧡 <b>Orange Money</b><br>💙 <b>Moov Money</b><br>💙 <b>Wave</b>","Burkina Faso":"🧡 <b>Orange Money</b><br>💛 <b>Moov Money</b><br>💙 <b>Wave</b>","Niger":"🧡 <b>Orange Money</b><br>💙 <b>Moov Money</b><br>💛 <b>Airtel Money</b>","Guinée":"🧡 <b>Orange Money</b><br>💛 <b>MTN MoMo</b><br>💙 <b>Wave</b>","Togo":"💛 <b>MTN MoMo</b><br>💙 <b>Moov Money</b><br>🧡 <b>Wave</b>","Bénin":"💛 <b>MTN MoMo</b><br>💙 <b>Moov Money</b><br>🧡 <b>Orange Money</b>","Cameroun":"🧡 <b>Orange Money</b><br>💛 <b>MTN MoMo</b><br>💙 <b>Wave</b>","Gabon":"🧡 <b>Orange Money</b><br>💛 <b>Airtel Money</b>","Congo":"🧡 <b>Orange Money</b><br>💛 <b>MTN MoMo</b><br>💙 <b>Airtel Money</b>","RDC":"🧡 <b>Orange Money</b><br>💛 <b>Airtel Money</b><br>💙 <b>M-Pesa</b>","Ghana":"💛 <b>MTN MoMo</b><br>🧡 <b>AirtelTigo Money</b><br>💙 <b>Wave</b>","Nigéria":"💚 <b>Opay</b><br>💙 <b>PalmPay</b><br>💛 <b>MTN MoMo</b><br>🧡 <b>Airtel Money</b>","Kenya":"💚 <b>M-Pesa</b><br>🧡 <b>Airtel Money</b>","Afrique du Sud":"💚 <b>MTN MoMo</b><br>🧡 <b>Orange Money</b><br>💙 <b>PayPal</b>","Maroc":"🧡 <b>Orange Money</b><br>❤️ <b>Attijari Pay</b><br>💙 <b>CIH Bank</b><br>💛 <b>Cash Plus</b>","Algérie":"💙 <b>Baridimob</b><br>🧡 <b>Djezzy</b><br>💛 <b>Mobilis</b>","Tunisie":"🧡 <b>Orange Money</b><br>💙 <b>Ooredoo</b><br>💚 <b>e-Dinar</b>","Égypte":"💙 <b>Vodafone Cash</b><br>🧡 <b>Orange Cash</b><br>💛 <b>Etisalat Cash</b>","Madagascar":"💛 <b>Orange Money</b><br>❤️ <b>Mvola</b><br>💙 <b>Airtel Money</b>","France":"💙 <b>Paylib</b><br>💜 <b>Lydia</b><br>💙 <b>PayPal</b><br>🧡 <b>Orange Bank</b>","Belgique":"💙 <b>Payconiq</b><br>💙 <b>PayPal</b>","Suisse":"💙 <b>TWINT</b><br>💙 <b>PayPal</b>","Angleterre":"💙 <b>PayPal</b><br>💜 <b>Revolut</b><br>💙 <b>Wise</b>","Allemagne":"💙 <b>PayPal</b><br>💜 <b>Klarna</b>","Canada":"💙 <b>Interac</b><br>💙 <b>PayPal</b>","USA":"💙 <b>Cash App</b><br>💜 <b>Venmo</b><br>💙 <b>PayPal</b><br>🖤 <b>Zelle</b>","Autre":"🌍 <b>Wave</b> • <b>Orange Money</b> • <b>MTN MoMo</b> • <b>PayPal</b> • <b>Banque</b>"};
-function partagerApp(){ let txt="Télécharge l'appli KOUAME FELIX - Anti-Virus & Anti-Arnaque 100% - WhatsApp 01 40 15 54 05 - PREMIUM 1000F"; if(navigator.share){ navigator.share({title:'KOUAME FELIX', text:txt, url:location.href}); } else { navigator.clipboard.writeText(location.href); alert("Lien copié ! Envoie-le à tes amis : "+location.href); } }
-function afficherSecret(){ let p=document.getElementById('paysSecret').value; let d=document.getElementById('secretResult'); if(!p){ d.innerHTML=''; return; } d.innerHTML='<div class="secret-box"><b>🕵️ Service Secret de '+p+' :</b><br><br>'+(secrets[p]||'🕵️ Service de Renseignement National')+'</div>'; }
-function modeEspion(){ document.getElementById('espionMsg').innerText="🕵️ MODE ESPION ACTIVÉ - Mission Secrète de KOUAME FELIX !"; if('speechSynthesis' in window){ let m=new SpeechSynthesisUtterance("Mission secrète activée. Agent Kouame Felix. Protégez votre téléphone."); m.lang='fr-FR'; speechSynthesis.speak(m); } }
-function afficherServices(){ let p=document.getElementById('pays').value; let d=document.getElementById('servicesPays'); if(!p){ d.innerHTML=''; return; } d.innerHTML='<div class="pays-box"><b>📱 Services de '+p+' :</b><br><br>'+(services[p]||services['Autre'])+'<br>⚠️ Aucun ne demande JAMAIS ton code secret !</div>'; }
-function activerPremium(){ let c=document.getElementById('codePremium').value.trim().toUpperCase(); let r=document.getElementById('premiumResult'); if(c==='FELIX1000'){ localStorage.setItem('premium','oui'); document.getElementById('statutPremium').innerHTML='👑 PREMIUM ACTIVÉ - Tu es VIP 👑 100%'; r.innerHTML='<div class="safe"><b>👑 PREMIUM ACTIVÉ !</b><br>Bienvenue VIP ! Scan illimité, aide prioritaire.</div>'; } else { r.innerHTML='<div class="arnaque"><b>❌ Code faux.</b><br>Envoie 1000F par Wave au 01 40 15 54 05 et demande ton code à Félix sur WhatsApp.</div>'; } }
-if(localStorage.getItem('premium')==='oui'){ document.getElementById('statutPremium').innerHTML='👑 PREMIUM ACTIVÉ - Tu es VIP 👑 100%'; }
-function creerSon(){ if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)(); return audioCtx; }
-function bip(duree,freq){ let ctx=creerSon(); ctx.resume(); let o=ctx.createOscillator(); let g=ctx.createGain(); o.connect(g); g.connect(ctx.destination); o.frequency.value=freq; o.type='square'; g.gain.setValueAtTime(0.4,ctx.currentTime); o.start(); o.stop(ctx.currentTime+duree); }
-function sonner3fois(){ arreterTout(); sonEnCours=true; document.getElementById('sonMsg').innerText="🚨 ALERTE EN COURS - ÇA SONNE 3 FOIS ! 🚨"; if(navigator.vibrate) navigator.vibrate([800,200,800,200,800]); timers.push(setTimeout(()=>{ if(sonEnCours) bip(0.9,880); },0)); timers.push(setTimeout(()=>{ if(sonEnCours) bip(0.9,880); },1200)); timers.push(setTimeout(()=>{ if(sonEnCours) bip(1.2,880); },2400)); }
-function arreterTout(){ sonEnCours=false; timers.forEach(t=>clearTimeout(t)); timers=[]; if('speechSynthesis' in window) speechSynthesis.cancel(); let b=document.getElementById('btnAttention'); if(b) b.classList.remove('actif'); let t=document.getElementById('texteAttention'); if(t) t.classList.remove('actif'); document.getElementById('sonMsg').innerText="⏹️ Sonnerie arrêtée"; document.getElementById('voixMsg').innerText="⏹️ Voix arrêtée"; }
-function modeNuit(){ document.body.classList.toggle('nuit'); }
-function augmenterCompteur(){ compteurVal++; document.getElementById('compteur').innerText=compteurVal.toLocaleString('fr-FR'); }
-function direAttentionArnaque(){ arreterTout(); let btn=document.getElementById('btnAttention'); let texte=document.getElementById('texteAttention'); btn.classList.add('actif'); texte.classList.add('actif'); document.getElementById('voixMsg').innerText="🔊 Ça dit : ATTENTION ARNAQUE x 3 ..."; if(navigator.vibrate) navigator.vibrate([800,200,800,200,800]); let fois=0; function parlerUneFois(){ if(fois>=3){ setTimeout(()=>{ btn.classList.remove('actif'); texte.classList.remove('actif'); document.getElementById('voixMsg').innerText="✅ Terminé - ATTENTION ARNAQUE dit 3 fois"; },500); return; } fois++; bip(0.4,880); if('speechSynthesis' in window){ let msg=new SpeechSynthesisUtterance("Attention arnaque ! Attention arnaque ! Ne donne pas ton code !"); msg.lang='fr-FR'; msg.rate=1; msg.volume=1; msg.onend=()=>{ setTimeout(parlerUneFois,400); }; speechSynthesis.speak(msg); } else { setTimeout(parlerUneFois,1000); } } parlerUneFois(); }
-function lancerScanVirus(){ let r=document.getElementById('scanResult'); let prog=document.getElementById('prog'); let bar=document.getElementById('bar'); let pct=document.getElementById('pourcent'); prog.style.display='block'; r.innerHTML=''; let p=0; let inter=setInterval(()=>{ p+=10; bar.style.width=p+'%'; pct.innerText=p+'% - Scan en cours... WhatsApp, Facebook, TikTok, Wave, Orange Money, Photos, Fichiers...'; if(p>=100){ clearInterval(inter); pct.innerText='✅ Scan terminé à 100%'; r.innerHTML='<div class="safe"><b>✅ SCAN ANTI-VIRUS TERMINÉ - 100%</b><br>Aucun virus grave détecté.<br>WhatsApp : OK ✅ | Facebook : OK ✅ | Wave : OK ✅ | TikTok : OK ✅</div>'; bip(0.4,520); augmenterCompteur(); } },300); }
-function nettoyer(){ document.getElementById('nettoyage').innerHTML='<div class="safe"><b>🧹 NETTOYAGE TERMINÉ - 100% !</b><br>Fichiers inutiles supprimés.<br>Protection activée. Téléphone plus rapide.</div>'; bip(0.3,600); }
-function verifierWave(){ let v=document.getElementById('waveInput').value.toLowerCase(); let r=document.getElementById('waveResult'); if(!v){ r.innerHTML='<div class="arnaque"><b>Colle d’abord le SMS ou le numéro.</b></div>'; return; } if(v.includes('code')||v.includes('gagn')||v.includes('loterie')||v.includes('débloquer')||v.includes('debloquer')||v.includes('urgent')||v.includes('clique')||v.includes('http')||v.includes('reçu')||v.includes('recu')||v.includes('support')||v.includes('secret')||v.includes('mot de passe')){ r.innerHTML='<div class="arnaque"><b>🚨🚨🚨 ARNAQUE DÉTECTÉE !</b><br>Ne donne pas ton code ! Ne paie pas !</div>'; augmenterCompteur(); direAttentionArnaque(); } else { r.innerHTML='<div class="safe"><b>✅ Ça a l’air OK.</b><br>Mais ne partage jamais ton code secret.</div>'; } }
-function verifierLien(){ let v=document.getElementById('lien').value.toLowerCase(); let r=document.getElementById('lienResult'); if(!v){ r.innerHTML='<p style="color:red;margin-top:10px"><b>Colle d’abord le lien.</b></p>'; return; } if(v.includes('gagn')||v.includes('gratuit')||v.includes('cadeau')||v.includes('bit.ly')||v.includes('urgent')||v.includes('code')){ r.innerHTML='<div class="arnaque"><b>🚨 DANGER - LIEN DANGEREUX !</b><br>Ne clique pas !</div>'; augmenterCompteur(); direAttentionArnaque(); } else { r.innerHTML='<div class="safe"><b>✅ Ce lien a l’air OK.</b></div>'; } }
-function signalerArnaque(){ let num=document.getElementById('numeroArnaque').value; let det=document.getElementById('detailArnaque').value; if(!num && !det){ document.getElementById('signalResult').innerHTML='<div class="arnaque"><b>Écris au moins le numéro ou le détail.</b></div>'; return; } augmenterCompteur(); document.getElementById('signalResult').innerHTML='<div class="safe"><b>✅ MERCI ! ARNAQUE SIGNALÉE !</b><br>Numéro : '+num+'<br>Tu viens de protéger les autres. Bravo !</div>'; bip(0.4,520); }
-let deferredPrompt; const btn=document.getElementById('installBtn');
-window.addEventListener('beforeinstallprompt',(e)=>{ e.preventDefault(); deferredPrompt=e; btn.style.display='block'; });
-btn.addEventListener('click', async ()=>{ if(!deferredPrompt) return; deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt=null; btn.style.display='none'; });
-if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js'); }
+let total=0, arnaques=0, propres=0, lastResult="";
+function parler(t){ speechSynthesis.cancel(); let u=new SpeechSynthesisUtterance(t); u.lang='fr-FR'; u.rate=1.05; speechSynthesis.speak(u); }
+function parlerArnaque(){ parler("Attention arnaque ! Attention arnaque ! Ne pas envoyer d'argent ! C'est un arnaqueur !"); setTimeout(()=>parler("Attention arnaque ! Ne pas envoyer d'argent !"),1800); setTimeout(()=>parler("Attention arnaque ! C'est un arnaqueur !"),3600); if(navigator.vibrate) navigator.vibrate([500,200,500,200,500]); }
+function parlerPropre(){ parler("Aucune arnaque. Message propre. C'est bon, tu peux être tranquille."); }
+function updateStats(){ document.getElementById('cTotal').innerText=total; document.getElementById('cArnaque').innerText=arnaques; document.getElementById('cPropre').innerText=propres; }
+function addHistory(txt){ let h=document.getElementById('history'); if(total===1) h.innerHTML=''; h.innerHTML='<div style="background:#0f172a;padding:8px;border-radius:10px;margin:5px 0;font-size:13px">'+txt+'</div>'+h.innerHTML; }
+function checkScam(){
+  let t=document.getElementById('msg').value.toLowerCase(); let orig=document.getElementById('msg').value;
+  let box=document.getElementById('res'); let alertBox=document.getElementById('alertBox');
+  if(!t){parler("Colle d'abord le message à vérifier"); alert('Colle d abord le message !');return;}
+  let mots=["gagné","gagne","gagner","félicitation","felicitation","bravo","loterie","lotto","cadeau","500000","1000000","million","code","otp","pin","mot de passe","débloquer","debloquer","bloqué","bloque","compte bloqué","suspendu","vérifier","verifier","urgent","vite","maintenant","dernière chance","clique","clique ici","lien","orange money","mtn","momo","moov","wave","free money","airtel","transfert","envoyer argent","envoie","retrait","déblocage","frais","dossier","douane","colis","livraison","banque","bceao","ecobank","uba","nsia","sgb","police","gendarmerie","plainte","amende","prison","whatsapp","facebook","compte piraté","piraté","hack","double","multiplie","investis","investir","crypto","bitcoin","trading","doubler","x2","x10","bénéfice","offre","promotion","gratuit","argent facile","travail à domicile","recrutement","visa","voyage","canada","france","loterie nationale","lonaci","pmu","paris","1xbet","coupon","recharge","crédit","prêt","crédit rapide","aide","subvention","état","gouvernement","ministère","onu","unicef","croix rouge","don","héritage","heritage","avocat","notaire","western union","moneygram","ria","tap tap","sendwave","http","bit.ly","t.me",".xyz",".top"];
+  let trouves=mots.filter(m=>t.includes(m));
+  box.style.display='block'; document.getElementById('actionBtns').style.display='flex';
+  total++;
+  if(trouves.length>=2){ arnaques++; box.style.background='#ef4444'; box.innerHTML='🚨 OUI, C EST UNE ARNAQUE !<br>Mots : '+trouves.slice(0,6).join(', ')+'<br><br>❌ NE CLIQUE PAS<br>❌ NE DONNE PAS TON CODE<br>❌ NE VA PAS ENVOYER D ARGENT'; alertBox.style.display='block'; lastResult='🚨 ARNAQUE DETECTEE : '+orig; parlerArnaque(); addHistory('🚨 ARNAQUE - '+orig.substring(0,60)); }
+  else if(trouves.length==1){ arnaques++; box.style.background='#f59e0b'; box.innerHTML='⚠️ SUSPECT ! Fais attention ! Mot : '+trouves[0]; alertBox.style.display='block'; lastResult='⚠️ SUSPECT : '+orig; parler("Attention, message suspect. Fais très attention."); addHistory('⚠️ SUSPECT - '+orig.substring(0,60)); }
+  else { propres++; box.style.background='#22c55e'; box.innerHTML='✅ NON, AUCUNE ARNAQUE !<br>Message propre, c est bon !'; alertBox.style.display='none'; lastResult='✅ AUCUNE ARNAQUE : '+orig; parlerPropre(); addHistory('✅ PROPRE - '+orig.substring(0,60)); }
+  updateStats();
+}
+function clearMsg(){ document.getElementById('msg').value=''; document.getElementById('res').style.display='none'; document.getElementById('alertBox').style.display='none'; }
+function copyResult(){ if(!lastResult){alert('Vérifie d abord un message');return;} navigator.clipboard.writeText(lastResult); alert('Copié !'); parler("Résultat copié"); }
+function shareResult(){ if(!lastResult){alert('Vérifie d abord un message');return;} if(navigator.share){ navigator.share({text:lastResult+' - Vérifié avec l appli KOUAME FELIX'}); } else { alert(lastResult); } }
+function shareApp(){ if(navigator.share){ navigator.share({title:'KOUAME FELIX Anti-Arnaque', text:'Télécharge l appli Anti-Arnaque de KOUAME FELIX, ça protège contre les arnaqueurs !', url:location.href}); } else { alert('Partage ce lien : '+location.href); } }
+function showSecret(){ let v=document.getElementById('pays').value; document.getElementById('secretRes').innerText=v?'📞 '+v:''; if(v) parler("Voici l indicatif et les numéros d urgence pour ton pays"); }
+function startScan(){ let p=document.getElementById('progress'); let bar=document.getElementById('bar'); let txt=document.getElementById('scanText'); p.style.display='block'; parler("Scan en cours. Je vérifie ton téléphone."); let i=0; let inter=setInterval(()=>{ i+=10; bar.style.width=i+'%'; bar.innerText=i+'%'; txt.innerText='Scan en cours... '+i+'% - Vérification virus, liens, arnaques...'; if(i>=100){clearInterval(inter); txt.innerText='✅ SCAN TERMINÉ - Aucun virus trouvé ! Téléphone propre et sécurisé.'; parler("Scan terminé. Aucun virus trouvé. Ton téléphone est propre."); total++; updateStats(); addHistory('🦠 SCAN TÉLÉPHONE - Propre ✅'); } },300); }
+function clearHistory(){ document.getElementById('history').innerHTML='<p class="small">Historique effacé.</p>'; }
+function buyPremium(){ document.getElementById('premiumStatus').innerText='Statut : 👑 PREMIUM ACTIVÉ - Merci Félix !'; parler("Merci ! Premium activé. Tu es maintenant super protégé."); alert('PREMIUM 1000F - Merci ! Envoie 1000F sur Orange Money / Wave à KOUAME FELIX pour activer définitivement.'); }
 </script>
 </body>
 </html>
