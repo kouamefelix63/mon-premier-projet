@@ -3,45 +3,84 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Site de Félix</title>
+<title>AUTO PROTECT - Félix</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#4CAF50">
+<meta name="theme-color" content="#ff7a00">
 <style>
-body { font-family: Arial; text-align: center; background: #f0f8ff; padding: 30px; }
-img { width: 200px; }
-button { background: #4CAF50; color: white; border: none; padding: 15px 25px; font-size: 18px; border-radius: 10px; cursor: pointer; }
+  *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+  body{background:#f4f4f4;color:#222}
+  header{background:linear-gradient(135deg,#ff7a00,#ff9a3d);color:white;text-align:center;padding:25px 15px 20px;border-radius:0 0 25px 25px}
+  header img{width:110px;height:110px;border-radius:50%;border:4px solid white;background:white;object-fit:cover}
+  header h1{font-size:28px;margin-top:10px;letter-spacing:1px}
+  header p{opacity:0.9;margin-top:5px}
+  .badge{background:#25D366;color:white;display:inline-block;padding:6px 14px;border-radius:20px;font-size:13px;font-weight:bold;margin-top:12px}
+  .container{padding:15px}
+  .card{background:white;border-radius:15px;padding:18px;margin-bottom:15px;box-shadow:0 2px 10px rgba(0,0,0,0.08)}
+  .card h2{font-size:19px;margin-bottom:10px;color:#ff7a00}
+  .card p{line-height:1.5;font-size:15px;color:#444}
+  .service{display:flex;align-items:center;gap:12px;background:#fff7ef;padding:12px;border-radius:12px;margin-bottom:10px}
+  .service span{font-size:28px}
+  .service b{font-size:15px}
+  .service small{color:#777}
+  .btn{display:block;text-align:center;padding:14px;border-radius:12px;text-decoration:none;font-weight:bold;font-size:16px;margin-bottom:10px}
+  .btn-call{background:#ff7a00;color:white}
+  .btn-wa{background:#25D366;color:white}
+  .btn-install{background:#222;color:white;border:none;width:100%;cursor:pointer}
+  footer{text-align:center;color:#999;font-size:12px;padding:15px}
 </style>
 </head>
 <body>
-<img src="logo.png">
-<h1>Bonjour, c'est Félix !</h1>
-<p>Ceci est mon application installable !</p>
-<button id="installBtn" style="display:none;">Installer l'application</button>
-<p id="msg"></p>
+
+<header>
+  <img src="logo.png" alt="AUTO PROTECT">
+  <h1>AUTO PROTECT</h1>
+  <p>Bonjour, c'est Félix ! 👋</p>
+  <div class="badge">● Disponible à Laayoune</div>
+</header>
+
+<div class="container">
+
+  <div class="card">
+    <h2>Bienvenue</h2>
+    <p>Bienvenue sur mon application <b>AUTO PROTECT</b>.<br>Je protège et je nettoie votre voiture comme si c'était la mienne.</p>
+  </div>
+
+  <div class="card">
+    <h2>🛡️ Nos Services</h2>
+    <div class="service"><span>🚗</span><div><b>Lavage Complet</b><br><small>Intérieur + Extérieur, brillant garanti</small></div></div>
+    <div class="service"><span>✨</span><div><b>Polissage & Protection</b><br><small>Carrosserie comme neuve</small></div></div>
+    <div class="service"><span>🛡️</span><div><b>Protection Auto</b><br><small>Anti-poussière, anti-rayures</small></div></div>
+    <div class="service"><span>💺</span><div><b>Nettoyage Sièges</b><br><small>Tissu et cuir, propre et frais</small></div></div>
+  </div>
+
+  <div class="card">
+    <h2>📞 Contactez-moi</h2>
+    <a class="btn btn-call" href="tel:+212600000000">📞 APPELER FÉLIX</a>
+    <a class="btn btn-wa" href="https://wa.me/212600000000?text=Bonjour%20Félix,%20je%20veux%20AUTO%20PROTECT%20pour%20ma%20voiture">💬 WHATSAPP</a>
+    <p style="text-align:center;font-size:13px;margin-top:5px">📍 Laayoune, Maroc</p>
+  </div>
+
+  <button id="installBtn" class="btn btn-install" style="display:none">⬇️ Installer l'application</button>
+
+</div>
+
+<footer>AUTO PROTECT © 2026 - Félix</footer>
 
 <script>
 let deferredPrompt;
 const btn = document.getElementById('installBtn');
-const msg = document.getElementById('msg');
-
 window.addEventListener('beforeinstallprompt', (e) => {
   e.preventDefault();
   deferredPrompt = e;
-  btn.style.display = 'inline-block';
+  btn.style.display = 'block';
 });
-
 btn.addEventListener('click', async () => {
-  if (deferredPrompt) {
-    deferredPrompt.prompt();
-    const choice = await deferredPrompt.userChoice;
-    if (choice.outcome === 'accepted') {
-      msg.textContent = 'Merci ! Application installée !';
-    }
-    deferredPrompt = null;
-    btn.style.display = 'none';
-  }
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  await deferredPrompt.userChoice;
+  deferredPrompt = null;
+  btn.style.display = 'none';
 });
-
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js');
 }
