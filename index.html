@@ -62,5 +62,32 @@ function lancerScan(){var r=document.getElementById('resScan');r.style.display='
 function envoyerAlerte(){var r=document.getElementById('resAlerte');r.style.display='block';r.innerHTML="✅ Alerte envoyee a KOUAME FELIX ! "+document.getElementById('typeAlerte').value;}
 function verifierPiratage(){var r=document.getElementById('resultatPiratage');r.style.display='block';r.innerHTML="⏳ Verification...";setTimeout(function(){r.innerHTML="✅ SECURISE ! ✅ Aucun espion ✅ WhatsApp non pirate";},3000);}
 </script>
+
+<!-- BOUTON WAVE AUTOMATIQUE -->
+<div style="background:#eaf2ff; padding:15px; border-radius:10px; margin:15px;">
+<h2>🟦 Vérifier Arnaque Wave</h2>
+<p>Colle ton SMS Wave ici :</p>
+<textarea id="smsWave" style="width:100%; height:80px;" placeholder="Colle ton SMS Wave ici..."></textarea>
+<br><br>
+<button onclick="verifierWave()" style="padding:10px; background:blue; color:white; border-radius:8px;">VÉRIFIER AUTOMATIQUEMENT</button>
+<p id="resultatWave"></p>
+</div>
+
+<script>
+function verifierWave() {
+  let sms = document.getElementById("smsWave").value.toLowerCase();
+  let r = document.getElementById("resultatWave");
+  if (sms.includes("code") || sms.includes("secret") || sms.includes("pin")) {
+    r.innerHTML = "🚨 ATTENTION ARNAQUE ! Wave ne demande JAMAIS ton code. Ne donne rien !";
+  } else if (sms.includes("trompé") || sms.includes("renvoie") || sms.includes("retourne") || sms.includes("renvoyer")) {
+    r.innerHTML = "🚨 ATTENTION ARNAQUE ! Ne renvoie PAS l'argent, c'est un voleur !";
+  } else if (sms.includes("wave")) {
+    r.innerHTML = "✅ Ça ressemble à un vrai SMS. Vérifie toujours ton solde dans ton appli Wave.";
+  } else {
+    r.innerHTML = "Colle un SMS Wave pour vérifier.";
+  }
+}
+</script>
 </body>
+  </html>
 </html>
