@@ -162,13 +162,23 @@ function verifierScan(){
 </script>
 <script>
 function parler3fois() {
-  let texte = "Attention arnaque ! Attention arnaque ! Attention arnaque !";
-  let voix = new SpeechSynthesisUtterance(texte);
-  voix.lang = "fr-FR";
-  voix.rate = 1;
-  window.speechSynthesis.speak(voix);
-}
-function verifierWave() {
+  window.speechSynthesis.cancel();
+  let fois = 0;
+  function dire() {
+    if (fois >= 3) return;
+    let voix = new SpeechSynthesisUtterance("Attention arnaque !");
+    voix.lang = "fr-FR";
+    voix.rate = 1;
+    voix.volume = 1;
+    voix.onend = function() {
+      fois++;
+      setTimeout(dire, 300);
+    };
+    window.speechSynthesis.speak(voix);
+    fois++;
+  }
+  dire();
+}function verifierWave() {
  
   let sms = document.getElementById("smsWave").value.toLowerCase();
   if(sms.includes('http') || sms.includes('www.') || sms.includes('.com')){
