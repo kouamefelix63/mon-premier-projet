@@ -73,18 +73,46 @@ function verifierPiratage(){var r=document.getElementById('resultatPiratage');r.
 <p id="resultatWave"></p>
 </div>
 
+<div id="alarmeRouge" style="display:none; background:red; color:white; padding:20px; text-align:center; font-size:25px; font-weight:bold; border-radius:10px;">🚨🚨 ATTENTION ARNAQUE !!! 🚨🚨</div>
+
 <script>
+function parler3fois() {
+  let texte = "Attention arnaque ! Attention arnaque ! Attention arnaque !";
+  let voix = new SpeechSynthesisUtterance(texte);
+  voix.lang = "fr-FR";
+  voix.rate = 1;
+  window.speechSynthesis.speak(voix);
+}
 function verifierWave() {
   let sms = document.getElementById("smsWave").value.toLowerCase();
   let r = document.getElementById("resultatWave");
+  let alarme = document.getElementById("alarmeRouge");
+  let estArnaque = false;
   if (sms.includes("code") || sms.includes("secret") || sms.includes("pin")) {
     r.innerHTML = "🚨 ATTENTION ARNAQUE ! Wave ne demande JAMAIS ton code. Ne donne rien !";
+    estArnaque = true;
   } else if (sms.includes("trompé") || sms.includes("renvoie") || sms.includes("retourne") || sms.includes("renvoyer")) {
     r.innerHTML = "🚨 ATTENTION ARNAQUE ! Ne renvoie PAS l'argent, c'est un voleur !";
+    estArnaque = true;
   } else if (sms.includes("wave")) {
     r.innerHTML = "✅ Ça ressemble à un vrai SMS. Vérifie toujours ton solde dans ton appli Wave.";
   } else {
     r.innerHTML = "Colle un SMS Wave pour vérifier.";
+  }
+  if (estArnaque) {
+    alarme.style.display = "block";
+    parler3fois();
+    let clignote = 0;
+    let timer = setInterval(function(){
+      alarme.style.background = alarme.style.background === "red" ? "darkred" : "red";
+      clignote++;
+      if (clignote > 12) {
+        clearInterval(timer);
+        alarme.style.display = "none";
+      }
+    }, 500);
+  } else {
+    alarme.style.display = "none";
   }
 }
 </script>
