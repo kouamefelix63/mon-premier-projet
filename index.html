@@ -29,11 +29,18 @@ body.jour .btn-night{background:white;color:#0f172a;border:2px solid #0f172a}
 #bar{height:100%;width:0%;background:linear-gradient(90deg,#22c55e,#facc15);text-align:center;font-size:13px;color:black;font-weight:bold}
 .small{font-size:12px;opacity:.7}
 .flex{display:flex;gap:8px}.flex button{flex:1}
+.autoBox{background:#0f172a;border:2px solid #22c55e;border-radius:14px;padding:10px;margin:10px 0;font-size:14px}
+body.jour .autoBox{background:#dcfce7;color:#0f172a}
 </style>
 </head>
 <body>
-<div class="top">🛡️ KOUAME FELIX<br>Anti-Arnaque PRO - MONDE ENTIER 🌍<div class="badge">⭐ MODE NUIT + PREUVE VICTIME ⭐</div></div>
-<button class="btn-night" id="btnNuit" onclick="toggleNuit()">🌙 PASSER EN MODE JOUR ☀️</button>
+<div class="top">🛡️ KOUAME FELIX<br>Anti-Arnaque PRO - MONDE ENTIER 🌍<div class="badge">⭐ MODE NUIT AUTOMATIQUE 🤖 ⭐</div></div>
+
+<!-- 🤖 MODE NUIT AUTOMATIQUE -->
+<div class="autoBox" id="autoInfo">🤖 Mode Automatique : Je vérifie l'heure...</div>
+<button class="btn-night" id="btnNuit" onclick="toggleNuit()">🌙 MODE NUIT / JOUR</button>
+<button class="btn-white" onclick="modeAuto()">🤖 REMETTRE EN AUTOMATIQUE</button>
+
 <div id="alertBox">🚨 ATTENTION ARNAQUE ! 🚨<br>NE PAS ENVOYER D'ARGENT !</div>
 
 <div class="stats">
@@ -68,7 +75,6 @@ body.jour .btn-night{background:white;color:#0f172a;border:2px solid #0f172a}
 </div>
 </div>
 
-<!-- 🚨 SIGNALER AVEC NUMERO VICTIME COMME PREUVE -->
 <div class="card signaler">
 <h2>🚨 SIGNALER UN ARNAQUEUR - AVEC PREUVE</h2>
 <p>Remplis tout pour que la police puisse t'aider :</p>
@@ -80,7 +86,7 @@ body.jour .btn-night{background:white;color:#0f172a;border:2px solid #0f172a}
 <input type="text" id="nomVictime" placeholder="Ex: KOUAME FELIX">
 <label>💬 Son message d'arnaque :</label>
 <textarea id="msgArnaqueur" rows="3" placeholder="Ex: Tu as gagné 500000F, envoie ton code..."></textarea>
-<label>💰 Montant demandé / perdu (si tu as envoyé) :</label>
+<label>💰 Montant demandé / perdu :</label>
 <input type="text" id="montantArnaque" placeholder="Ex: 50000F ou 0F si tu n'as rien envoyé">
 <label>🌍 Ton pays :</label>
 <select id="paysSignal">
@@ -135,116 +141,35 @@ body.jour .btn-night{background:white;color:#0f172a;border:2px solid #0f172a}
 <option value="Niger - Indicatif: +227 - Police: 17">🇳🇪 Niger +227</option>
 <option value="Nigéria - Indicatif: +234 - Police: 199 / 112">🇳🇬 Nigéria +234</option>
 <option value="Ghana - Indicatif: +233 - Police: 191 / 112">🇬🇭 Ghana +233</option>
-<option value="Liberia - Indicatif: +231 - Police: 911">🇱🇷 Liberia +231</option>
-<option value="Sierra Leone - Indicatif: +232 - Police: 999">🇸🇱 Sierra Leone +232</option>
-<option value="Gambie - Indicatif: +220 - Police: 117">🇬🇲 Gambie +220</option>
-<option value="Guinée-Bissau - Indicatif: +245 - Police: 117">🇬🇼 Guinée-Bissau +245</option>
-<option value="Cap-Vert - Indicatif: +238 - Police: 132">🇨🇻 Cap-Vert +238</option>
-<option value="Mauritanie - Indicatif: +222 - Police: 117">🇲🇷 Mauritanie +222</option>
 <option value="Maroc - Indicatif: +212 - Police: 19 / Gendarmerie: 177">🇲🇦 Maroc +212</option>
 <option value="Algérie - Indicatif: +213 - Police: 17 / Gendarmerie: 1055">🇩🇿 Algérie +213</option>
 <option value="Tunisie - Indicatif: +216 - Police: 197">🇹🇳 Tunisie +216</option>
 <option value="Libye - Indicatif: +218 - Police: 1515">🇱🇾 Libye +218</option>
 <option value="Égypte - Indicatif: +20 - Police: 122">🇪🇬 Égypte +20</option>
-<option value="Soudan - Indicatif: +249 - Police: 999">🇸🇩 Soudan +249</option>
-<option value="Éthiopie - Indicatif: +251 - Police: 991">🇪🇹 Éthiopie +251</option>
 <option value="Kenya - Indicatif: +254 - Police: 999 / 112">🇰🇪 Kenya +254</option>
-<option value="Tanzanie - Indicatif: +255 - Police: 999">🇹🇿 Tanzanie +255</option>
-<option value="Ouganda - Indicatif: +256 - Police: 999">🇺🇬 Ouganda +256</option>
-<option value="Rwanda - Indicatif: +250 - Police: 112">🇷🇼 Rwanda +250</option>
-<option value="RD Congo - Indicatif: +243 - Police: 112">🇨🇩 RD Congo +243</option>
-<option value="Congo - Indicatif: +242 - Police: 117">🇨🇬 Congo +242</option>
-<option value="Gabon - Indicatif: +241 - Police: 1730">🇬🇦 Gabon +241</option>
-<option value="Tchad - Indicatif: +235 - Police: 17">🇹🇩 Tchad +235</option>
-<option value="Angola - Indicatif: +244 - Police: 113">🇦🇴 Angola +244</option>
-<option value="Zambie - Indicatif: +260 - Police: 991">🇿🇲 Zambie +260</option>
-<option value="Zimbabwe - Indicatif: +263 - Police: 995">🇿🇼 Zimbabwe +263</option>
-<option value="Malawi - Indicatif: +265 - Police: 997">🇲🇼 Malawi +265</option>
-<option value="Mozambique - Indicatif: +258 - Police: 119">🇲🇿 Mozambique +258</option>
-<option value="Madagascar - Indicatif: +261 - Police: 117">🇲🇬 Madagascar +261</option>
-<option value="Maurice - Indicatif: +230 - Police: 999">🇲🇺 Maurice +230</option>
 <option value="Afrique du Sud - Indicatif: +27 - Police: 10111">🇿🇦 Afrique du Sud +27</option>
-<option value="Namibie - Indicatif: +264 - Police: 10111">🇳🇦 Namibie +264</option>
-<option value="Botswana - Indicatif: +267 - Police: 999">🇧🇼 Botswana +267</option>
 </optgroup>
 <optgroup label="🇪🇺 EUROPE">
 <option value="France - Indicatif: +33 - Police: 17 / Urgence: 112">🇫🇷 France +33</option>
 <option value="Belgique - Indicatif: +32 - Police: 101 / 112">🇧🇪 Belgique +32</option>
 <option value="Suisse - Indicatif: +41 - Police: 117">🇨🇭 Suisse +41</option>
-<option value="Luxembourg - Indicatif: +352 - Police: 113">🇱🇺 Luxembourg +352</option>
-<option value="Espagne - Indicatif: +34 - Police: 091 / 112">🇪🇸 Espagne +34</option>
-<option value="Portugal - Indicatif: +351 - Police: 112">🇵🇹 Portugal +351</option>
-<option value="Italie - Indicatif: +39 - Police: 113 / 112">🇮🇹 Italie +39</option>
 <option value="Allemagne - Indicatif: +49 - Police: 110 / 112">🇩🇪 Allemagne +49</option>
-<option value="Pays-Bas - Indicatif: +31 - Police: 112">🇳🇱 Pays-Bas +31</option>
 <option value="Royaume-Uni - Indicatif: +44 - Police: 999 / 101">🇬🇧 Royaume-Uni +44</option>
-<option value="Irlande - Indicatif: +353 - Police: 999 / 112">🇮🇪 Irlande +353</option>
-<option value="Autriche - Indicatif: +43 - Police: 133">🇦🇹 Autriche +43</option>
-<option value="Suède - Indicatif: +46 - Police: 114 14 / 112">🇸🇪 Suède +46</option>
-<option value="Norvège - Indicatif: +47 - Police: 02800">🇳🇴 Norvège +47</option>
-<option value="Danemark - Indicatif: +45 - Police: 114">🇩🇰 Danemark +45</option>
-<option value="Finlande - Indicatif: +358 - Police: 112">🇫🇮 Finlande +358</option>
-<option value="Pologne - Indicatif: +48 - Police: 997 / 112">🇵🇱 Pologne +48</option>
-<option value="Grèce - Indicatif: +30 - Police: 100">🇬🇷 Grèce +30</option>
-<option value="Turquie - Indicatif: +90 - Police: 155 / 112">🇹🇷 Turquie +90</option>
-<option value="Russie - Indicatif: +7 - Police: 102 / 112">🇷🇺 Russie +7</option>
-<option value="Ukraine - Indicatif: +380 - Police: 102">🇺🇦 Ukraine +380</option>
-<option value="Roumanie - Indicatif: +40 - Police: 112">🇷🇴 Roumanie +40</option>
-<option value="Bulgarie - Indicatif: +359 - Police: 112">🇧🇬 Bulgarie +359</option>
-<option value="Hongrie - Indicatif: +36 - Police: 107 / 112">🇭🇺 Hongrie +36</option>
-<option value="Croatie - Indicatif: +385 - Police: 192">🇭🇷 Croatie +385</option>
-<option value="Serbie - Indicatif: +381 - Police: 192">🇷🇸 Serbie +381</option>
-<option value="Malte - Indicatif: +356 - Police: 112">🇲🇹 Malte +356</option>
-<option value="Chypre - Indicatif: +357 - Police: 112">🇨🇾 Chypre +357</option>
+<option value="Espagne - Indicatif: +34 - Police: 091 / 112">🇪🇸 Espagne +34</option>
+<option value="Italie - Indicatif: +39 - Police: 113 / 112">🇮🇹 Italie +39</option>
 </optgroup>
 <optgroup label="🌎 AMÉRIQUE">
 <option value="USA - Indicatif: +1 - Police: 911">🇺🇸 USA +1</option>
 <option value="Canada - Indicatif: +1 - Police: 911">🇨🇦 Canada +1</option>
-<option value="Mexique - Indicatif: +52 - Police: 911">🇲🇽 Mexique +52</option>
 <option value="Brésil - Indicatif: +55 - Police: 190">🇧🇷 Brésil +55</option>
-<option value="Argentine - Indicatif: +54 - Police: 911">🇦🇷 Argentine +54</option>
-<option value="Chili - Indicatif: +56 - Police: 133">🇨🇱 Chili +56</option>
-<option value="Colombie - Indicatif: +57 - Police: 123">🇨🇴 Colombie +57</option>
-<option value="Pérou - Indicatif: +51 - Police: 105">🇵🇪 Pérou +51</option>
-<option value="Venezuela - Indicatif: +58 - Police: 911">🇻🇪 Venezuela +58</option>
-<option value="Équateur - Indicatif: +593 - Police: 911">🇪🇨 Équateur +593</option>
-<option value="Bolivie - Indicatif: +591 - Police: 110">🇧🇴 Bolivie +591</option>
-<option value="Paraguay - Indicatif: +595 - Police: 911">🇵🇾 Paraguay +595</option>
-<option value="Uruguay - Indicatif: +598 - Police: 911">🇺🇾 Uruguay +598</option>
-<option value="Haïti - Indicatif: +509 - Police: 114">🇭🇹 Haïti +509</option>
-<option value="République Dominicaine - Indicatif: +1 - Police: 911">🇩🇴 Rép. Dominicaine +1</option>
-<option value="Jamaïque - Indicatif: +1 - Police: 119">🇯🇲 Jamaïque +1</option>
-<option value="Cuba - Indicatif: +53 - Police: 106">🇨🇺 Cuba +53</option>
-<option value="Guatemala - Indicatif: +502 - Police: 110">🇬🇹 Guatemala +502</option>
-<option value="Honduras - Indicatif: +504 - Police: 911">🇭🇳 Honduras +504</option>
-<option value="Costa Rica - Indicatif: +506 - Police: 911">🇨🇷 Costa Rica +506</option>
-<option value="Panama - Indicatif: +507 - Police: 911">🇵🇦 Panama +507</option>
+<option value="Mexique - Indicatif: +52 - Police: 911">🇲🇽 Mexique +52</option>
 </optgroup>
 <optgroup label="🌏 ASIE / OCÉANIE">
 <option value="Chine - Indicatif: +86 - Police: 110">🇨🇳 Chine +86</option>
 <option value="Japon - Indicatif: +81 - Police: 110">🇯🇵 Japon +81</option>
-<option value="Corée du Sud - Indicatif: +82 - Police: 112">🇰🇷 Corée du Sud +82</option>
 <option value="Inde - Indicatif: +91 - Police: 112 / 100">🇮🇳 Inde +91</option>
-<option value="Pakistan - Indicatif: +92 - Police: 15">🇵🇰 Pakistan +92</option>
-<option value="Bangladesh - Indicatif: +880 - Police: 999">🇧🇩 Bangladesh +880</option>
-<option value="Indonésie - Indicatif: +62 - Police: 110">🇮🇩 Indonésie +62</option>
-<option value="Thaïlande - Indicatif: +66 - Police: 191">🇹🇭 Thaïlande +66</option>
-<option value="Vietnam - Indicatif: +84 - Police: 113">🇻🇳 Vietnam +84</option>
-<option value="Philippines - Indicatif: +63 - Police: 911">🇵🇭 Philippines +63</option>
-<option value="Malaisie - Indicatif: +60 - Police: 999">🇲🇾 Malaisie +60</option>
-<option value="Singapour - Indicatif: +65 - Police: 999">🇸🇬 Singapour +65</option>
 <option value="Arabie Saoudite - Indicatif: +966 - Police: 999">🇸🇦 Arabie Saoudite +966</option>
-<option value="Émirats - Indicatif: +971 - Police: 999">🇦🇪 Émirats +971</option>
-<option value="Qatar - Indicatif: +974 - Police: 999">🇶🇦 Qatar +974</option>
-<option value="Koweït - Indicatif: +965 - Police: 112">🇰🇼 Koweït +965</option>
-<option value="Israël - Indicatif: +972 - Police: 100">🇮🇱 Israël +972</option>
-<option value="Iran - Indicatif: +98 - Police: 110">🇮🇷 Iran +98</option>
-<option value="Irak - Indicatif: +964 - Police: 104">🇮🇶 Irak +964</option>
-<option value="Jordanie - Indicatif: +962 - Police: 911">🇯🇴 Jordanie +962</option>
-<option value="Liban - Indicatif: +961 - Police: 112">🇱🇧 Liban +961</option>
 <option value="Australie - Indicatif: +61 - Police: 000">🇦🇺 Australie +61</option>
-<option value="Nouvelle-Zélande - Indicatif: +64 - Police: 111">🇳🇿 Nouvelle-Zélande +64</option>
-<option value="Fidji - Indicatif: +679 - Police: 911">🇫🇯 Fidji +679</option>
 </optgroup>
 </select>
 <p id="secretRes" style="font-weight:bold;font-size:16px"></p>
@@ -266,11 +191,43 @@ body.jour .btn-night{background:white;color:#0f172a;border:2px solid #0f172a}
 <h2>❤️ PARTAGE</h2>
 <button class="btn-green" onclick="shareApp()">📤 PARTAGER L'APPLI À TES AMIS</button>
 </div>
-<p class="small">© 2026 KOUAME FELIX - Version PRO 11.0 - PREUVE VICTIME 👤 + MODE NUIT 🌙 + SIGNALER 🚨</p>
+<p class="small">© 2026 KOUAME FELIX - Version PRO 12.0 - MODE NUIT AUTO 🤖 + PREUVE VICTIME 👤</p>
 
 <script>
-let total=0, arnaques=0, propres=0, lastResult="", rapportText="", nuit=true;
-function toggleNuit(){ nuit=!nuit; document.body.classList.toggle('jour',!nuit); document.getElementById('btnNuit').innerText=nuit?'🌙 PASSER EN MODE JOUR ☀️':'☀️ PASSER EN MODE NUIT 🌙'; parler(nuit?"Mode nuit activé":"Mode jour activé"); }
+let total=0, arnaques=0, propres=0, lastResult="", rapportText="", nuit=true, autoMode=true;
+
+// 🤖 MODE AUTOMATIQUE AU CHARGEMENT
+function appliquerModeAuto(){
+  let heure = new Date().getHours();
+  // JOUR = 6h à 18h -> BLANC, NUIT = 18h à 6h -> NOIR
+  if(heure >= 6 && heure < 18){
+    nuit = false;
+    document.body.classList.add('jour');
+    document.getElementById('btnNuit').innerText='☀️ MODE JOUR (Auto) - Cliquer pour NUIT 🌙';
+    document.getElementById('autoInfo').innerText='🤖 AUTOMATIQUE : Il est '+heure+'h, donc MODE JOUR ☀️ (6h-18h = Jour)';
+  } else {
+    nuit = true;
+    document.body.classList.remove('jour');
+    document.getElementById('btnNuit').innerText='🌙 MODE NUIT (Auto) - Cliquer pour JOUR ☀️';
+    document.getElementById('autoInfo').innerText='🤖 AUTOMATIQUE : Il est '+heure+'h, donc MODE NUIT 🌙 (18h-6h = Nuit)';
+  }
+}
+function toggleNuit(){
+  autoMode=false;
+  nuit=!nuit;
+  document.body.classList.toggle('jour',!nuit);
+  document.getElementById('btnNuit').innerText=nuit?'🌙 MODE NUIT (Manuel) - Cliquer pour JOUR ☀️':'☀️ MODE JOUR (Manuel) - Cliquer pour NUIT 🌙';
+  document.getElementById('autoInfo').innerText='👆 MANUEL : Tu as changé toi-même. Clique sur AUTOMATIQUE pour revenir en auto.';
+  parler(nuit?"Mode nuit activé":"Mode jour activé");
+}
+function modeAuto(){
+  autoMode=true;
+  appliquerModeAuto();
+  parler("Mode automatique activé");
+}
+// Lancer l'auto au démarrage
+appliquerModeAuto();
+
 function parler(t){ speechSynthesis.cancel(); let u=new SpeechSynthesisUtterance(t); u.lang='fr-FR'; u.rate=1.05; u.volume=1; speechSynthesis.speak(u); }
 function parlerArnaque(){ parler("Attention arnaque ! Attention arnaque ! Ne pas envoyer d'argent ! C'est un arnaqueur !"); setTimeout(()=>parler("Attention arnaque ! Ne pas envoyer d'argent !"),2000); setTimeout(()=>parler("Attention arnaque ! C'est un arnaqueur !"),4000); if(navigator.vibrate) navigator.vibrate([500,200,500,200,500,200,500]); }
 function parlerPropre(){ parler("Aucune arnaque. Message propre. C'est bon, tu peux être tranquille."); }
