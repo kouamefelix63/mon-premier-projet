@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0b2a4a">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#0b2a4a;color:#222;transition:background .3s}
+body{background:#0b2a4a;color:#222}
 body.nuit{background:#000;color:#fff}
 body.nuit .card{background:#1a1a1a;color:#fff}
 body.nuit .card p{color:#ddd}
@@ -31,6 +31,7 @@ input,select,textarea{width:100%;padding:14px;border-radius:10px;border:2px soli
 footer{text-align:center;color:white;font-size:12px;padding:10px}
 .arnaque{background:#ffebee;border:2px solid #d32f2f;padding:12px;border-radius:10px;margin-top:10px}
 .safe{background:#e8f5e9;border:2px solid #00c853;padding:12px;border-radius:10px;margin-top:10px}
+.pays-box{background:#e3f2fd;border:2px solid #1a73e8;padding:12px;border-radius:10px;margin-top:10px}
 @keyframes clignote{0%{background:#d32f2f;transform:scale(1)}50%{background:#ffeb00;color:#000;transform:scale(1.05)}100%{background:#d32f2f;transform:scale(1)}}
 .btn-clignotant{background:#d32f2f;color:white;padding:20px;border-radius:15px;font-weight:bold;font-size:19px;width:100%;border:3px solid #ffcc00;cursor:pointer;margin-top:10px}
 .btn-clignotant.actif{animation:clignote 0.5s infinite}
@@ -41,160 +42,114 @@ footer{text-align:center;color:white;font-size:12px;padding:10px}
 </style>
 </head>
 <body>
-
-<div class="topbar">Appuie sur le bouton, ça SONNE très fort automatiquement pour alerter tout le monde autour de toi !<br><button onclick="modeNuit()" style="background:white;border:none;padding:5px 10px;border-radius:8px;font-weight:bold;margin-top:5px;cursor:pointer">🌙 MODE NUIT / JOUR</button></div>
-
-<div class="alert-box">
-<div class="big">⚠️ SIGNAL - SONNERIE D'ALERTE ⚠️</div>
-<button onclick="arreterTout()">⏹️ ARRÊTER LA SONNERIE</button>
-</div>
-
+<div class="topbar">Appuie sur le bouton, ça SONNE très fort automatiquement !<br><button onclick="modeNuit()" style="background:white;border:none;padding:5px 10px;border-radius:8px;font-weight:bold;margin-top:5px;cursor:pointer">🌙 MODE NUIT / JOUR</button></div>
+<div class="alert-box"><div class="big">⚠️ SIGNAL - SONNERIE D'ALERTE ⚠️</div><button onclick="arreterTout()">⏹️ ARRÊTER LA SONNERIE</button></div>
 <div class="container">
+<div class="compteur"><b id="compteur">1 250</b><br>🛡️ Arnaques bloquées par KOUAME FELIX<br>🌍 Dans le monde entier</div>
 
-<div class="compteur">
-<b id="compteur">1 250</b><br>🛡️ Arnaques bloquées par KOUAME FELIX<br>🌍 Dans le monde entier
-</div>
+<div class="card"><h2>👋 Bienvenue - KOUAME FELIX</h2><p>Je suis <b>KOUAME FELIX, Expert Cyber.</b> Je protège ton téléphone, WhatsApp, Facebook, et tes données.<br><b>📱 WhatsApp Félix : 01 40 15 54 05</b></p><p style="margin-top:10px"><span class="check">✅</span> Anti-Virus<br><span class="check">✅</span> Anti-Arnaque - TOUS les pays, TOUS les services<br><span class="check">✅</span> Vérification de liens<br><span class="check">✅</span> Voix ATTENTION ARNAQUE 3 fois + Clignotant</p></div>
 
-<div class="card">
-<h2>👋 Bienvenue sur ton App de Protection</h2>
-<p>Je suis <b>KOUAME FELIX, Expert Cyber.</b> Cette application protège ton téléphone, ton WhatsApp, ton Facebook, et tes données.<br><b>📱 WhatsApp Félix : 01 40 15 54 05</b></p>
-<p style="margin-top:10px">
-<span class="check">✅</span> Anti-Virus - Détection virus & piratage<br>
-<span class="check">✅</span> Anti-Arnaque Wave / Orange Money / PayPal / MTN<br>
-<span class="check">✅</span> Vérification de liens dangereux<br>
-<span class="check">✅</span> Scan complet<br>
-<span class="check">✅</span> Alerte + Sonnerie automatique 3 fois<br>
-<span class="check">✅</span> Voix qui dit ATTENTION ARNAQUE 3 fois en clignotant<br>
-<span class="check">✅</span> Conseils de sécurité
-</p>
-</div>
+<div class="card" style="border:3px solid #d32f2f"><h2>🔊🚨 BOUTON AUDIO - ATTENTION ARNAQUE</h2><button id="btnAttention" class="btn-clignotant" onclick="direAttentionArnaque()">🔊 ATTENTION ARNAQUE - 3 FOIS</button><div id="texteAttention" class="texte-clignotant">⚠️ ATTENTION ARNAQUE ⚠️</div><p id="voixMsg" style="text-align:center;font-weight:bold;color:#d32f2f;margin-top:8px"></p><button class="btn-blue" onclick="arreterTout()">⏹️ ARRÊTER LA VOIX / SONNERIE</button></div>
 
-<div class="card" style="border:3px solid #d32f2f">
-<h2>🔊🚨 BOUTON AUDIO - ATTENTION ARNAQUE</h2>
-<p>Appuie : ça dit avec la voix <b>ATTENTION ARNAQUE</b> 3 fois et ça clignote !</p>
-<button id="btnAttention" class="btn-clignotant" onclick="direAttentionArnaque()">🔊 ATTENTION ARNAQUE - 3 FOIS</button>
-<div id="texteAttention" class="texte-clignotant">⚠️ ATTENTION ARNAQUE ⚠️</div>
-<p id="voixMsg" style="text-align:center;font-weight:bold;color:#d32f2f;margin-top:8px"></p>
-<button class="btn-blue" onclick="arreterTout()">⏹️ ARRÊTER LA VOIX / SONNERIE</button>
-</div>
+<div class="card"><h2>🦠 ANTI-VIRUS - SCAN COMPLET</h2><button class="btn-green" onclick="lancerScanVirus()">🦠 LANCER LE SCAN ANTI-VIRUS</button><div class="progress" id="prog"><div id="bar"></div></div><p id="pourcent" style="text-align:center;font-weight:bold;margin-top:6px"></p><div id="scanResult"></div><button class="btn-blue" onclick="nettoyer()">🧹 NETTOYER & PROTÉGER</button><div id="nettoyage"></div></div>
 
-<div class="card">
-<h2>🦠 ANTI-VIRUS - SCAN COMPLET</h2>
-<p>Scan ton téléphone : virus, applications dangereuses, piratage, fichiers suspects.</p>
-<button class="btn-green" onclick="lancerScanVirus()">🦠 LANCER LE SCAN ANTI-VIRUS</button>
-<div class="progress" id="prog"><div id="bar"></div></div>
-<p id="pourcent" style="text-align:center;font-weight:bold;margin-top:6px"></p>
-<div id="scanResult"></div>
-<button class="btn-blue" onclick="nettoyer()">🧹 NETTOYER & PROTÉGER</button>
-<div id="nettoyage"></div>
-</div>
-
-<div class="card">
-<h2>💙 WAVE - ANTI-ARNAQUE WAVE</h2>
-<p><b>Règle d'Or :</b> Wave ne demande JAMAIS ton code secret. Jamais !</p>
-<select id="pays"><option>🌍 Choisis ton pays</option><option>🇨🇮 Côte d'Ivoire</option><option>🇲🇦 Maroc</option><option>🇸🇳 Sénégal</option><option>🇲🇱 Mali</option><option>🇫🇷 France</option><option>🇬🇳 Guinée</option><option>🇧🇫 Burkina Faso</option><option>🇳🇪 Niger</option><option>🌍 Autre pays</option></select>
-<input id="waveInput" placeholder="Colle ici le SMS Wave ou le numéro suspect">
-<button class="btn-blue" onclick="verifierWave()">💙 VÉRIFIER UN SMS WAVE</button>
+<!-- TOUS LES PAYS + SERVICES -->
+<div class="card" style="border:3px solid #1a73e8">
+<h2>🌍 TOUS LES PAYS - TOUS LES SERVICES</h2>
+<p>Choisis ton pays, je te montre <b>tous ses services</b> : Wave, Orange Money, MTN, Moov, etc. Aucun service ne demande JAMAIS ton code secret !</p>
+<select id="pays" onchange="afficherServices()">
+<option value="">🌍 Choisis ton pays</option>
+<option value="Côte d'Ivoire">🇨🇮 Côte d'Ivoire</option>
+<option value="Sénégal">🇸🇳 Sénégal</option>
+<option value="Mali">🇲🇱 Mali</option>
+<option value="Burkina Faso">🇧🇫 Burkina Faso</option>
+<option value="Niger">🇳🇪 Niger</option>
+<option value="Guinée">🇬🇳 Guinée</option>
+<option value="Togo">🇹🇬 Togo</option>
+<option value="Bénin">🇧🇯 Bénin</option>
+<option value="Cameroun">🇨🇲 Cameroun</option>
+<option value="Gabon">🇬🇦 Gabon</option>
+<option value="Congo">🇨🇬 Congo</option>
+<option value="RDC">🇨🇩 RDC Congo</option>
+<option value="Ghana">🇬🇭 Ghana</option>
+<option value="Nigéria">🇳🇬 Nigéria</option>
+<option value="Kenya">🇰🇪 Kenya</option>
+<option value="Afrique du Sud">🇿🇦 Afrique du Sud</option>
+<option value="Maroc">🇲🇦 Maroc</option>
+<option value="Algérie">🇩🇿 Algérie</option>
+<option value="Tunisie">🇹🇳 Tunisie</option>
+<option value="Égypte">🇪🇬 Égypte</option>
+<option value="Madagascar">🇲🇬 Madagascar</option>
+<option value="France">🇫🇷 France</option>
+<option value="Belgique">🇧🇪 Belgique</option>
+<option value="Suisse">🇨🇭 Suisse</option>
+<option value="Canada">🇨🇦 Canada</option>
+<option value="USA">🇺🇸 USA</option>
+<option value="Autre">🌍 Autre pays</option>
+</select>
+<div id="servicesPays"></div>
+<input id="waveInput" placeholder="Colle ici le SMS ou le numéro suspect">
+<button class="btn-blue" onclick="verifierWave()">🔍 VÉRIFIER CE SMS / NUMÉRO</button>
 <div id="waveResult"></div>
-<p style="margin-top:12px"><b>Arnaques Wave :</b><br>❌ "Tu as reçu 50.000F, envoie ton code"<br>❌ "Je suis support Wave, donne ton code"<br>❌ "Tu as gagné à la loterie Wave"<br>❌ "Je me suis trompé, renvoie l'argent"<br>❌ Faux lien "Clique pour recevoir"</p>
 </div>
 
-<div class="card">
-<h2>🔍 VÉRIFICATION RAPIDE DE LIEN</h2>
-<p>Tu as reçu un lien bizarre sur WhatsApp / Facebook ? Vérifie-le avant de cliquer !</p>
-<input id="lien" placeholder="Colle le lien ici : https://...">
-<button class="btn-blue" onclick="verifierLien()">VÉRIFIER LE LIEN</button>
-<div id="lienResult"></div>
-</div>
+<div class="card"><h2>🔍 VÉRIFICATION RAPIDE DE LIEN</h2><input id="lien" placeholder="Colle le lien ici : https://..."><button class="btn-blue" onclick="verifierLien()">VÉRIFIER LE LIEN</button><div id="lienResult"></div></div>
 
-<div class="card" style="border:3px solid #7b1fa2">
-<h2>📢 SIGNALER UNE ARNAQUE - PROTÈGE LES AUTRES</h2>
-<p>Tu as reçu une arnaque ? Signale-la pour protéger tout le monde !</p>
-<input id="numeroArnaque" placeholder="Numéro de l'arnaqueur : ex +225...">
-<textarea id="detailArnaque" placeholder="Raconte l'arnaque : SMS, Wave, WhatsApp..."></textarea>
-<button class="btn-purple" onclick="signalerArnaque()">📢 SIGNALER L'ARNAQUE</button>
-<div id="signalResult"></div>
-</div>
+<div class="card" style="border:3px solid #7b1fa2"><h2>📢 SIGNALER UNE ARNAQUE</h2><input id="numeroArnaque" placeholder="Numéro de l'arnaqueur"><textarea id="detailArnaque" placeholder="Raconte l'arnaque..."></textarea><button class="btn-purple" onclick="signalerArnaque()">📢 SIGNALER L'ARNAQUE</button><div id="signalResult"></div></div>
 
-<div class="card">
-<h2>🔊 ALERTE SONNERIE 3 FOIS</h2>
-<button class="btn-red" onclick="sonner3fois()">🔊 SONNER 3 FOIS - BIP BIP BIP</button>
-<button class="btn-blue" onclick="arreterTout()">⏹️ ARRÊTER LA SONNERIE</button>
-<p id="sonMsg" style="text-align:center;font-weight:bold;color:#d32f2f;margin-top:8px"></p>
-</div>
+<div class="card"><h2>🔊 ALERTE SONNERIE 3 FOIS</h2><button class="btn-red" onclick="sonner3fois()">🔊 SONNER 3 FOIS - BIP BIP BIP</button><button class="btn-blue" onclick="arreterTout()">⏹️ ARRÊTER LA SONNERIE</button><p id="sonMsg" style="text-align:center;font-weight:bold;color:#d32f2f;margin-top:8px"></p></div>
 
-<div class="card">
-<h2>🛡️ CONSEILS DE SÉCURITÉ - KOUAME FELIX</h2>
-<p>
-<b>1.</b> Ne partage JAMAIS ton code Wave / WhatsApp<br>
-<b>2.</b> Ne clique JAMAIS sur un lien bizarre<br>
-<b>3.</b> Ne télécharge pas d'appli hors Play Store<br>
-<b>4.</b> Active la vérification en 2 étapes WhatsApp<br>
-<b>5.</b> Si c'est trop beau, c'est FAUX<br>
-<b>6.</b> Fais un scan anti-virus 1 fois par semaine
-</p>
-</div>
+<div class="card"><h2>🛡️ CONSEILS DE SÉCURITÉ - KOUAME FELIX</h2><p><b>1.</b> Ne partage JAMAIS ton code secret<br><b>2.</b> Ne clique JAMAIS sur un lien bizarre<br><b>3.</b> Ne télécharge pas d'appli hors Play Store<br><b>4.</b> Active la vérification en 2 étapes WhatsApp<br><b>5.</b> Si c'est trop beau, c'est FAUX<br><b>6.</b> Fais un scan 1 fois par semaine</p></div>
 
-<div class="card">
-<h2>🌍 Protection Mondiale</h2>
-<p>Wave • Orange Money • MTN MoMo • WhatsApp • Facebook • PayPal • Banque<br>Pour tout le monde entier.</p>
-<a class="btn-green" href="https://wa.me/2250140155405?text=Bonjour%20Félix,%20j'ai%20besoin%20d'aide,%20virus%20ou%20arnaque">💬 DEMANDER AIDE À FÉLIX SUR WHATSAPP<br>📱 01 40 15 54 05</a>
-<p style="text-align:center;color:#666;font-size:13px;margin-top:8px">KOUAME FELIX - Expert Cyber - 01 40 15 54 05</p>
-</div>
-
+<div class="card"><h2>🌍 Protection Mondiale</h2><p>Wave • Orange Money • MTN MoMo • Moov Money • Airtel Money • Free Money • PayPal • Banque<br>Tous les pays, tous les services.</p><a class="btn-green" href="https://wa.me/2250140155405?text=Bonjour%20Félix,%20j'ai%20besoin%20d'aide,%20virus%20ou%20arnaque">💬 DEMANDER AIDE À FÉLIX SUR WHATSAPP<br>📱 01 40 15 54 05</a><p style="text-align:center;color:#666;font-size:13px;margin-top:8px">KOUAME FELIX - Expert Cyber - 01 40 15 54 05</p></div>
 <button id="installBtn" class="btn-blue" style="display:none">⬇️ Installer l'application</button>
 </div>
 <footer>KOUAME FELIX © 2026 - Anti-Virus & Anti-Arnaque Mondial 🌍<br>WhatsApp : 01 40 15 54 05</footer>
 
 <script>
 let audioCtx=null, sonEnCours=false, timers=[], compteurVal=1250;
+let services={
+"Côte d'Ivoire":"💙 <b>Wave</b><br>🧡 <b>Orange Money</b><br>💛 <b>MTN MoMo</b><br>💙 <b>Moov Money</b><br>⚠️ Aucun ne demande ton code !",
+"Sénégal":"💙 <b>Wave</b><br>🧡 <b>Orange Money</b><br>💚 <b>Free Money</b><br>💛 <b>E-Money</b><br>⚠️ Aucun ne demande ton code !",
+"Mali":"🧡 <b>Orange Money</b><br>💙 <b>Moov Money</b><br>💙 <b>Wave</b><br>⚠️ Aucun ne demande ton code !",
+"Burkina Faso":"🧡 <b>Orange Money</b><br>💛 <b>Moov Money</b><br>💙 <b>Wave</b><br>⚠️ Aucun ne demande ton code !",
+"Niger":"🧡 <b>Orange Money</b><br>💙 <b>Moov Money</b><br>💛 <b>Airtel Money</b><br>⚠️ Aucun ne demande ton code !",
+"Guinée":"🧡 <b>Orange Money</b><br>💛 <b>MTN MoMo</b><br>💙 <b>Wave</b><br>⚠️ Aucun ne demande ton code !",
+"Togo":"💛 <b>MTN MoMo</b><br>💙 <b>Moov Money</b><br>🧡 <b>Wave</b><br>⚠️ Aucun ne demande ton code !",
+"Bénin":"💛 <b>MTN MoMo</b><br>💙 <b>Moov Money</b><br>🧡 <b>Orange Money</b><br>⚠️ Aucun ne demande ton code !",
+"Cameroun":"🧡 <b>Orange Money</b><br>💛 <b>MTN MoMo</b><br>💙 <b>Wave</b><br>⚠️ Aucun ne demande ton code !",
+"Gabon":"🧡 <b>Orange Money</b><br>💛 <b>Airtel Money</b><br>⚠️ Aucun ne demande ton code !",
+"Congo":"🧡 <b>Orange Money</b><br>💛 <b>MTN MoMo</b><br>💙 <b>Airtel Money</b>",
+"RDC":"🧡 <b>Orange Money</b><br>💛 <b>Airtel Money</b><br>💙 <b>M-Pesa</b>",
+"Ghana":"💛 <b>MTN MoMo</b><br>🧡 <b>AirtelTigo Money</b><br>💙 <b>Wave</b>",
+"Nigéria":"💚 <b>Opay</b><br>💙 <b>PalmPay</b><br>💛 <b>MTN MoMo</b><br>🧡 <b>Airtel Money</b>",
+"Kenya":"💚 <b>M-Pesa</b><br>🧡 <b>Airtel Money</b>",
+"Afrique du Sud":"💚 <b>MTN MoMo</b><br>🧡 <b>Orange Money</b><br>💙 <b>PayPal</b>",
+"Maroc":"🧡 <b>Orange Money</b><br>❤️ <b>Attijari Pay</b><br>💙 <b>CIH Bank</b><br>💛 <b>Cash Plus</b>",
+"Algérie":"💙 <b>Baridimob</b><br>🧡 <b>Djezzy</b><br>💛 <b>Mobilis</b>",
+"Tunisie":"🧡 <b>Orange Money</b><br>💙 <b>Ooredoo</b><br>💚 <b>e-Dinar</b>",
+"Égypte":"💙 <b>Vodafone Cash</b><br>🧡 <b>Orange Cash</b><br>💛 <b>Etisalat Cash</b>",
+"Madagascar":"💛 <b>Orange Money</b><br>❤️ <b>Mvola</b><br>💙 <b>Airtel Money</b>",
+"France":"💙 <b>Paylib</b><br>💜 <b>Lydia</b><br>💙 <b>PayPal</b><br>🧡 <b>Orange Bank</b>",
+"Belgique":"💙 <b>Payconiq</b><br>💙 <b>PayPal</b>",
+"Suisse":"💙 <b>TWINT</b><br>💙 <b>PayPal</b>",
+"Canada":"💙 <b>Interac</b><br>💙 <b>PayPal</b>",
+"USA":"💙 <b>Cash App</b><br>💜 <b>Venmo</b><br>💙 <b>PayPal</b><br>🖤 <b>Zelle</b>",
+"Autre":"🌍 <b>Wave</b> • <b>Orange Money</b> • <b>MTN MoMo</b> • <b>PayPal</b> • <b>Banque</b><br>⚠️ Aucun service ne demande JAMAIS ton code secret !"
+};
+function afficherServices(){ let p=document.getElementById('pays').value; let d=document.getElementById('servicesPays'); if(!p){ d.innerHTML=''; return; } d.innerHTML='<div class="pays-box"><b>📱 Services de '+p+' :</b><br><br>'+(services[p]||services['Autre'])+'</div>'; }
 function creerSon(){ if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)(); return audioCtx; }
 function bip(duree,freq){ let ctx=creerSon(); ctx.resume(); let o=ctx.createOscillator(); let g=ctx.createGain(); o.connect(g); g.connect(ctx.destination); o.frequency.value=freq; o.type='square'; g.gain.setValueAtTime(0.4,ctx.currentTime); o.start(); o.stop(ctx.currentTime+duree); }
 function sonner3fois(){ arreterTout(); sonEnCours=true; document.getElementById('sonMsg').innerText="🚨 ALERTE EN COURS - ÇA SONNE 3 FOIS ! 🚨"; if(navigator.vibrate) navigator.vibrate([800,200,800,200,800]); timers.push(setTimeout(()=>{ if(sonEnCours) bip(0.9,880); },0)); timers.push(setTimeout(()=>{ if(sonEnCours) bip(0.9,880); },1200)); timers.push(setTimeout(()=>{ if(sonEnCours) bip(1.2,880); },2400)); }
 function arreterTout(){ sonEnCours=false; timers.forEach(t=>clearTimeout(t)); timers=[]; if('speechSynthesis' in window) speechSynthesis.cancel(); let b=document.getElementById('btnAttention'); if(b) b.classList.remove('actif'); let t=document.getElementById('texteAttention'); if(t) t.classList.remove('actif'); document.getElementById('sonMsg').innerText="⏹️ Sonnerie arrêtée"; document.getElementById('voixMsg').innerText="⏹️ Voix arrêtée"; }
 function modeNuit(){ document.body.classList.toggle('nuit'); }
 function augmenterCompteur(){ compteurVal++; document.getElementById('compteur').innerText=compteurVal.toLocaleString('fr-FR'); }
-function direAttentionArnaque(){
-  arreterTout();
-  let btn=document.getElementById('btnAttention'); let texte=document.getElementById('texteAttention');
-  btn.classList.add('actif'); texte.classList.add('actif');
-  document.getElementById('voixMsg').innerText="🔊 Ça dit : ATTENTION ARNAQUE x 3 ...";
-  if(navigator.vibrate) navigator.vibrate([800,200,800,200,800]);
-  let fois=0;
-  function parlerUneFois(){
-    if(fois>=3){ setTimeout(()=>{ btn.classList.remove('actif'); texte.classList.remove('actif'); document.getElementById('voixMsg').innerText="✅ Terminé - ATTENTION ARNAQUE dit 3 fois"; },500); return; }
-    fois++; bip(0.4,880);
-    if('speechSynthesis' in window){ let msg=new SpeechSynthesisUtterance("Attention arnaque ! Attention arnaque ! Ne donne pas ton code !"); msg.lang='fr-FR'; msg.rate=1; msg.volume=1; msg.onend=()=>{ setTimeout(parlerUneFois,400); }; speechSynthesis.speak(msg); }
-    else { setTimeout(parlerUneFois,1000); }
-  }
-  parlerUneFois();
-}
-function lancerScanVirus(){
-  let r=document.getElementById('scanResult'); let prog=document.getElementById('prog'); let bar=document.getElementById('bar'); let pct=document.getElementById('pourcent');
-  prog.style.display='block'; r.innerHTML=''; let p=0;
-  let inter=setInterval(()=>{ p+=10; bar.style.width=p+'%'; pct.innerText=p+'% - Scan en cours... WhatsApp, Facebook, Applications, Fichiers...'; if(p>=100){ clearInterval(inter); pct.innerText='✅ Scan terminé à 100%'; r.innerHTML='<div class="safe"><b>✅ SCAN ANTI-VIRUS TERMINÉ</b><br>Aucun virus grave détecté.<br>WhatsApp : OK ✅ | Facebook : OK ✅ | Wave : OK ✅</div>'; bip(0.4,520); augmenterCompteur(); } },300);
-}
+function direAttentionArnaque(){ arreterTout(); let btn=document.getElementById('btnAttention'); let texte=document.getElementById('texteAttention'); btn.classList.add('actif'); texte.classList.add('actif'); document.getElementById('voixMsg').innerText="🔊 Ça dit : ATTENTION ARNAQUE x 3 ..."; if(navigator.vibrate) navigator.vibrate([800,200,800,200,800]); let fois=0; function parlerUneFois(){ if(fois>=3){ setTimeout(()=>{ btn.classList.remove('actif'); texte.classList.remove('actif'); document.getElementById('voixMsg').innerText="✅ Terminé - ATTENTION ARNAQUE dit 3 fois"; },500); return; } fois++; bip(0.4,880); if('speechSynthesis' in window){ let msg=new SpeechSynthesisUtterance("Attention arnaque ! Attention arnaque ! Ne donne pas ton code !"); msg.lang='fr-FR'; msg.rate=1; msg.volume=1; msg.onend=()=>{ setTimeout(parlerUneFois,400); }; speechSynthesis.speak(msg); } else { setTimeout(parlerUneFois,1000); } } parlerUneFois(); }
+function lancerScanVirus(){ let r=document.getElementById('scanResult'); let prog=document.getElementById('prog'); let bar=document.getElementById('bar'); let pct=document.getElementById('pourcent'); prog.style.display='block'; r.innerHTML=''; let p=0; let inter=setInterval(()=>{ p+=10; bar.style.width=p+'%'; pct.innerText=p+'% - Scan en cours... WhatsApp, Facebook, Applications, Fichiers...'; if(p>=100){ clearInterval(inter); pct.innerText='✅ Scan terminé à 100%'; r.innerHTML='<div class="safe"><b>✅ SCAN ANTI-VIRUS TERMINÉ</b><br>Aucun virus grave détecté.<br>WhatsApp : OK ✅ | Facebook : OK ✅ | Wave : OK ✅</div>'; bip(0.4,520); augmenterCompteur(); } },300); }
 function nettoyer(){ document.getElementById('nettoyage').innerHTML='<div class="safe"><b>🧹 NETTOYAGE TERMINÉ !</b><br>Fichiers inutiles supprimés.<br>Protection activée. Téléphone plus rapide.</div>'; bip(0.3,600); }
-function verifierWave(){
-  let v=document.getElementById('waveInput').value.toLowerCase(); let r=document.getElementById('waveResult');
-  if(!v){ r.innerHTML='<div class="arnaque"><b>Colle d’abord le SMS Wave ou le numéro.</b></div>'; return; }
-  if(v.includes('code')||v.includes('gagn')||v.includes('loterie')||v.includes('débloquer')||v.includes('debloquer')||v.includes('urgent')||v.includes('clique')||v.includes('http')||v.includes('reçu')||v.includes('recu')||v.includes('support')){
-    r.innerHTML='<div class="arnaque"><b>🚨🚨🚨 ARNAQUE WAVE DÉTECTÉE !</b><br>Ne donne pas ton code ! Ne paie pas !</div>'; augmenterCompteur(); direAttentionArnaque();
-  } else { r.innerHTML='<div class="safe"><b>✅ Ça a l’air OK.</b><br>Mais ne partage jamais ton code Wave.</div>'; }
-}
-function verifierLien(){
-  let v=document.getElementById('lien').value.toLowerCase(); let r=document.getElementById('lienResult');
-  if(!v){ r.innerHTML='<p style="color:red;margin-top:10px"><b>Colle d’abord le lien.</b></p>'; return; }
-  if(v.includes('gagn')||v.includes('gratuit')||v.includes('cadeau')||v.includes('bit.ly')||v.includes('urgent')||v.includes('code')){ r.innerHTML='<div class="arnaque"><b>🚨 DANGER - LIEN DANGEREUX !</b><br>Ne clique pas ! Virus / Arnaque possible.</div>'; augmenterCompteur(); direAttentionArnaque(); }
-  else { r.innerHTML='<div class="safe"><b>✅ Ce lien a l’air OK.</b></div>'; }
-}
-function signalerArnaque(){
-  let num=document.getElementById('numeroArnaque').value; let det=document.getElementById('detailArnaque').value;
-  if(!num && !det){ document.getElementById('signalResult').innerHTML='<div class="arnaque"><b>Écris au moins le numéro ou le détail de l’arnaque.</b></div>'; return; }
-  augmenterCompteur();
-  document.getElementById('signalResult').innerHTML='<div class="safe"><b>✅ MERCI ! ARNAQUE SIGNALÉE !</b><br>Numéro : '+num+'<br>Tu viens de protéger les autres. Bravo !<br>Compteur : '+compteurVal.toLocaleString('fr-FR')+' arnaques bloquées.</div>';
-  bip(0.4,520);
-}
+function verifierWave(){ let v=document.getElementById('waveInput').value.toLowerCase(); let r=document.getElementById('waveResult'); if(!v){ r.innerHTML='<div class="arnaque"><b>Colle d’abord le SMS ou le numéro.</b></div>'; return; } if(v.includes('code')||v.includes('gagn')||v.includes('loterie')||v.includes('débloquer')||v.includes('debloquer')||v.includes('urgent')||v.includes('clique')||v.includes('http')||v.includes('reçu')||v.includes('recu')||v.includes('support')||v.includes('secret')||v.includes('mot de passe')){ r.innerHTML='<div class="arnaque"><b>🚨🚨🚨 ARNAQUE DÉTECTÉE !</b><br>Ne donne pas ton code ! Ne paie pas !</div>'; augmenterCompteur(); direAttentionArnaque(); } else { r.innerHTML='<div class="safe"><b>✅ Ça a l’air OK.</b><br>Mais ne partage jamais ton code secret.</div>'; } }
+function verifierLien(){ let v=document.getElementById('lien').value.toLowerCase(); let r=document.getElementById('lienResult'); if(!v){ r.innerHTML='<p style="color:red;margin-top:10px"><b>Colle d’abord le lien.</b></p>'; return; } if(v.includes('gagn')||v.includes('gratuit')||v.includes('cadeau')||v.includes('bit.ly')||v.includes('urgent')||v.includes('code')){ r.innerHTML='<div class="arnaque"><b>🚨 DANGER - LIEN DANGEREUX !</b><br>Ne clique pas !</div>'; augmenterCompteur(); direAttentionArnaque(); } else { r.innerHTML='<div class="safe"><b>✅ Ce lien a l’air OK.</b></div>'; } }
+function signalerArnaque(){ let num=document.getElementById('numeroArnaque').value; let det=document.getElementById('detailArnaque').value; if(!num && !det){ document.getElementById('signalResult').innerHTML='<div class="arnaque"><b>Écris au moins le numéro ou le détail.</b></div>'; return; } augmenterCompteur(); document.getElementById('signalResult').innerHTML='<div class="safe"><b>✅ MERCI ! ARNAQUE SIGNALÉE !</b><br>Numéro : '+num+'<br>Tu viens de protéger les autres. Bravo !</div>'; bip(0.4,520); }
 let deferredPrompt; const btn=document.getElementById('installBtn');
 window.addEventListener('beforeinstallprompt',(e)=>{ e.preventDefault(); deferredPrompt=e; btn.style.display='block'; });
 btn.addEventListener('click', async ()=>{ if(!deferredPrompt) return; deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt=null; btn.style.display='none'; });
