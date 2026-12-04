@@ -3,39 +3,48 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mon premier site - Félix</title>
+<title>Site de Félix</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#4CAF50">
 <style>
-body{font-family:Arial;text-align:center;padding:40px;background:#f0f8ff}
-h1{color:#2e7d32}
-button{background:#4CAF50;color:white;border:none;padding:15px 25px;font-size:18px;border-radius:10px;cursor:pointer}
-img{width:120px;border-radius:20px}
+body { font-family: Arial; text-align: center; background: #f0f8ff; padding: 30px; }
+img { width: 200px; }
+button { background: #4CAF50; color: white; border: none; padding: 15px 25px; font-size: 18px; border-radius: 10px; cursor: pointer; }
 </style>
 </head>
 <body>
-<img src="logo.png" alt="Logo">
+<img src="logo.png">
 <h1>Bonjour, c'est Félix !</h1>
-<p>Bienvenue sur mon premier site web.</p>
 <p>Ceci est mon application installable !</p>
-<button id="installBtn" style="display:none">Installer l'application</button>
+<button id="installBtn" style="display:none;">Installer l'application</button>
 <p id="msg"></p>
+
 <script>
 let deferredPrompt;
-window.addEventListener('beforeinstallprompt', (e)=>{
+const btn = document.getElementById('installBtn');
+const msg = document.getElementById('msg');
+
+window.addEventListener('beforeinstallprompt', (e) => {
   e.preventDefault();
-  deferredPrompt=e;
-  document.getElementById('installBtn').style.display='inline-block';
+  deferredPrompt = e;
+  btn.style.display = 'inline-block';
 });
-document.getElementById('installBtn').addEventListener('click', async ()=>{
-  if(deferredPrompt){
+
+btn.addEventListener('click', async () => {
+  if (deferredPrompt) {
     deferredPrompt.prompt();
-    const r=await deferredPrompt.userChoice;
-    document.getElementById('msg').textContent = r.outcome==='accepted' ? 'Merci, application installée !' : 'Installation annulée';
-    deferredPrompt=null;
+    const choice = await deferredPrompt.userChoice;
+    if (choice.outcome === 'accepted') {
+      msg.textContent = 'Merci ! Application installée !';
+    }
+    deferredPrompt = null;
+    btn.style.display = 'none';
   }
 });
-if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catch(()=>{}); }
+
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js');
+}
 </script>
 </body>
 </html>
