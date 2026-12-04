@@ -1,17 +1,12 @@
 {
-  "name": "AUTO PROTECT",
-  "short_name": "AUTO PROTECT",
-  "description": "Application de protection et gestion auto",
-  "start_url": "./index.html",
+  "background_color": "#ffffff",
+  "dir": "ltr",
   "display": "standalone",
-  "background_color": "#0f172a",
-  "theme_color": "#0f172a",
-  "icons": [
-    {
-      "src": "logo.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
-    }
-  ]
+  "name": "AUTO PROTECT",
+  "orientation": "any",
+  "scope": "/",
+  "short_name": "AUTO PROTECT",
+  "start_url": "/",
+  "theme_color": "#ffffff",
+  "description": "Vérifie les sms Waves et orange money"
 }
