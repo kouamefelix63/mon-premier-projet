@@ -4,6 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Anti Arnaque Cybercriminalité - IA KOUAME FELIX</title>
+<link rel="icon" href="logo-kf.jpg">
+<link rel="apple-touch-icon" href="logo-kf.jpg">
+<meta name="theme-color" content="#facc15">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Anti Arnaque Cybercriminalité - IA KOUAME FELIX">
 <style>
 *{box-sizing:border-box} body{margin:0;font-family:Arial;background:linear-gradient(180deg,#0f172a,#1e293b);color:white;text-align:center;padding:10px;min-height:100vh;transition:all .5s}
 body.jour{background:#f1f5f9;color:#0f172a} body.jour .card{background:white;color:#0f172a} body.jour .stat{background:#e2e8f0;color:#0f172a}
@@ -40,10 +46,11 @@ body.jour .dateBox{background:#dbeafe;color:#0f172a}
 .audioBox{background:#111827;border:3px solid #facc15;padding:12px;border-radius:14px;margin:10px 0}
 .nuitJourBox{background:#111827;border:3px solid #3b82f6;padding:14px;border-radius:16px;margin:10px 0}
 body.jour .nuitJourBox{background:#dbeafe;color:#0f172a}
+.downloadBox{background:white;color:black;padding:20px;border-radius:20px;border:4px solid #facc15;margin:15px 0;text-align:center}
 </style>
 </head>
 <body>
-<div class="top"><img src="logo-kf.jpg"?v=2 class="logoKF" alt="KF Logo"><br>🛡️ KOUAME FELIX<br>🤖 IA Anti-Arnaque PRO - MONDE ENTIER 🌍<div class="badge">⭐ VERSION 25.0 - IA DEDANS + CLIGNOTANT COMPLET + NUIT / JOUR AUTO 🔊 ⭐</div><div class="badge">📴 MARCHE MÊME SANS INTERNET - IA DEDANS</div></div>
+<div class="top"><img src="logo-kf.jpg"?v=2 class="logoKF" alt="KF Logo"><br>🛡️ Anti Arnaque Cybercriminalité - IA<br>KOUAME FELIX<br>🤖 IA Anti-Arnaque PRO - MONDE ENTIER 🌍<div class="badge">⭐ VERSION 25.0 - IA DEDANS + CLIGNOTANT COMPLET + NUIT / JOUR AUTO 🔊 ⭐</div><div class="badge">📴 MARCHE MÊME SANS INTERNET - IA DEDANS</div></div>
 <div class="dateBox" id="horloge">🕐 Chargement...</div>
 
 <!-- 🌙☀️ MODE NUIT / JOUR AUTO - BIEN EN AVANT -->
@@ -271,7 +278,19 @@ body.jour .nuitJourBox{background:#dbeafe;color:#0f172a}
 <div class="groupTitle">📜 HISTORIQUE + PARTAGE + AUDIO</div>
 <div class="card"><h2>📜 HISTORIQUE + AUDIO</h2><div id="history"><p class="small">Aucun scan pour le moment.</p></div><button class="btn-blue" onclick="parlerHistorique()">🔊 ÉCOUTER MON HISTORIQUE</button><button class="btn-white" onclick="clearHistory()">🗑️ Effacer Historique + VOIX</button></div>
 <div class="card" style="text-align:center"><h2>❤️ PARTAGE + AUDIO</h2><button class="btn-green" onclick="shareApp()">📤 PARTAGER L'APPLI + VOIX</button><button class="btn-yellow" onclick="parlerPartage()">🔊 ÉCOUTER POURQUOI PARTAGER</button></div>
-<p class="small">© 2026 KOUAME FELIX - Version PRO 25.0 IA DEDANS + NUIT / JOUR AUTO - KF IA 🔊🌍🇨🇮 - Premium 200F / 1500F / 6000F</p>
+
+<!-- 📲 TÉLÉCHARGER AVEC LOGO + NOUVEAU NOM -->
+<div class="downloadBox">
+<img src="logo-kf.jpg" style="width:110px;height:110px;border-radius:20px;object-fit:cover;border:3px solid #facc15">
+<h2 style="margin:8px 0 0">📲 TÉLÉCHARGER L'APPLICATION</h2>
+<p style="font-weight:bold;font-size:18px;margin:5px 0">Anti Arnaque Cybercriminalité - IA<br>KOUAME FELIX</p>
+<p style="font-size:14px">Ton logo KF + ton nouveau nom vont apparaître sur le téléphone !</p>
+<button class="btn-green" id="btnInstaller" onclick="installerAppli()">📲 TÉLÉCHARGER / INSTALLER SUR MON TÉLÉPHONE</button>
+<button class="btn-yellow" onclick="shareApp()">📤 ENVOYER À UN AMI POUR QU'IL TÉLÉCHARGE</button>
+<p class="small" id="installInfo">Sur Android Chrome : Clique INSTALLER, ou 3 points ⋮ > Ajouter à l'écran d'accueil.<br>Sur iPhone : Partager ⬆️ > Sur l'écran d'accueil.</p>
+</div>
+
+<p class="small">© 2026 KOUAME FELIX - Version PRO 25.0 IA DEDANS + NUIT / JOUR AUTO - KF IA 🔊🌍🇨🇮 - Premium 200F / 1500F / 6000F<br>Anti Arnaque Cybercriminalité - IA KOUAME FELIX</p>
 <script>
 // === IA DEDANS - CERVEAU DE L'APPLI ===
 let total=0, arnaques=0, propres=0, lastResult="", rapportText="", nuit=true, autoMode=true, langueVoix='fr-FR', parrain=0;
@@ -428,6 +447,13 @@ function signalerArnaqueur(){
 }
 function copierRapport(){ if(!rapportText){parler("Signale d abord un numéro.");alert('Signale d abord');return;} navigator.clipboard.writeText(rapportText); parler("Rapport copié. Certificat copié."); alert('Rapport copié !'); }
 function partagerRapport(){ if(!rapportText){parler("Signale d abord un numéro.");alert('Signale d abord');return;} parler("Je partage le rapport sur WhatsApp."); window.open("https://wa.me/?text="+encodeURIComponent(rapportText),'_blank'); }
+// === 📲 TÉLÉCHARGER AVEC LOGO ===
+let deferredPrompt=null;
+window.addEventListener('beforeinstallprompt', (e)=>{ e.preventDefault(); deferredPrompt=e; document.getElementById('installInfo').innerText='✅ Prêt à installer ! Clique sur TÉLÉCHARGER en haut !'; });
+function installerAppli(){
+  if(deferredPrompt){ deferredPrompt.prompt(); deferredPrompt.userChoice.then(()=>{ deferredPrompt=null; }); }
+  else { document.getElementById('installInfo').innerText='Sur Android : 3 points ⋮ > Ajouter à l\'écran d\'accueil. Sur iPhone : Partager > Sur l\'écran d\'accueil. Ton logo KF + Anti Arnaque Cybercriminalité - IA KOUAME FELIX va apparaître !'; parler("Pour télécharger, clique sur les trois points, puis ajouter à l écran d accueil. Ton logo et ton nouveau nom vont apparaître."); alert('Pour télécharger : Android = 3 points > Ajouter à l\'écran d\'accueil. iPhone = Partager > Sur l\'écran d\'accueil.'); }
+}
 </script>
 </body>
 </html>
