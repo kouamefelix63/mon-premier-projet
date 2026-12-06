@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" translate="no" class="notranslate">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google" content="notranslate">
 <title>Anti Arnaque Cybercriminalité - IA KOUAME FELIX</title>
 <link rel="icon" href="logo-kf.jpg">
 <link rel="apple-touch-icon" href="logo-kf.jpg">
@@ -345,7 +346,6 @@ function extraireLiens(txt){ let m = txt.match(/(https?:\/\/[^\s]+|bit\.ly\/[^\s
 let conseils=["Aujourd'hui : Faux visa Canada ! On te demande frais de dossier = ARNAQUE !","Aujourd'hui : Faux gain Orange Money ! Tu n'as rien gagné, ne clique pas !","Aujourd'hui : Faux contrat de travail France ! Salaire 3000 euros sans diplôme = FAUX !","Aujourd'hui : Ne donne jamais ton code OTP, PIN, mot de passe ! Même si on dit Police !","Aujourd'hui : Faux lien bit.ly ! Vérifie toujours avant de cliquer !","Aujourd'hui : Faux héritage ! Personne ne te donne 1 million gratuit !","Aujourd'hui : Vérifie le NOM avant d'envoyer Wave / Orange Money !"];
 function afficherConseilJour(){ let idx=new Date().getDate()%conseils.length; document.getElementById('conseilJour').innerText='📅 '+conseils[idx]; }
 afficherConseilJour();
-// ✅ CORRECTION VOIX INTELLIGENTE - LA VOIX SUIT GOOGLE
 function getLangueGoogle(){
   try{
     let m=document.cookie.match(/googtrans=\/[^\/]+\/([^;]+)/);
@@ -491,14 +491,12 @@ function toggleNuit(){ autoMode=false; nuit=!nuit; document.body.classList.toggl
 function modeAuto(){ autoMode=true; appliquerModeAuto(); parler("Mode automatique activé. L IA va changer toute seule entre nuit et jour."); }
 setInterval(()=>{ if(autoMode) appliquerModeAuto(); },60000);
 appliquerModeAuto(); majHorloge();
-// ✅ CORRECTION : parler() traduit maintenant le texte avant de parler
 function parler(t){
   let code=getCodeLangueGoogle();
   let voix=getVoixIntelligente();
   if(code=='fr' || !code){
     parlerDirect(t); return;
   }
-  // Si la langue Google est différente, on traduit le texte avec internet, puis on parle
   fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(t)+'&langpair=fr|'+code)
   .then(r=>r.json())
   .then(d=>{
