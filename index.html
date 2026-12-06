@@ -727,5 +727,17 @@ function effacerSignature(){ let cv=document.getElementById('signature'); let ct
 })();
 document.getElementById('typeArnaque').addEventListener('change', function(){ parler("Tu as choisi : " + this.value); });
 </script>
+<script>
+async function demanderVraieIA(){
+let q=construireQuestionVraieIA();
+let b=document.getElementById('vraieIARes');
+b.style.display='block';
+b.innerHTML='🤖 La Vraie IA réfléchit...';
+let r=await fetch("https://text.pollinations.ai/"+encodeURIComponent(q));
+let t=await r.text();
+b.innerHTML='🤖 <b>VRAIE IA :</b><br><br>'+t;
+parler(t);
+}
+</script>
 </body>
 </html>
