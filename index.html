@@ -188,13 +188,10 @@ body.jour .nuitJourBox{background:#dbeafe;color:#0f172a}
 </div>
 <div class="card signaler">
 <h2>🚨 SIGNALER + REÇU + APPELER LA VRAIE POLICE + IA DEDANS + AUDIO</h2>
+<p style="background:#22c55e;color:white;padding:10px;border-radius:10px;font-weight:bold;text-align:center">✅ SIGNALEMENT 100% ANONYME - Ton nom et ton numéro ne sont PAS demandés, PAS affichés, PAS partagés ! Seul le numéro de l'arnaqueur est montré !</p>
 <button class="btn-white" onclick="parlerSignalerExplication()">🔊 ÉCOUTER COMMENT SIGNALER ?</button>
-<label>📱 Numéro SIGNALÉ :</label>
+<label>📱 Numéro SIGNALÉ - Arnaqueur :</label>
 <input type="tel" id="numArnaqueur" placeholder="Ex: +225 07 07 07 07 07">
-<label>👤 TON NUMÉRO - VICTIME (Preuve) :</label>
-<input type="tel" id="numVictime" placeholder="Ex: +225 07 00 00 00 00">
-<label>👤 TON NOM :</label>
-<input type="text" id="nomVictime" placeholder="Ex: Ton nom">
 <label>📅 DATE :</label>
 <input type="date" id="dateArnaque">
 <label>🕐 HEURE :</label>
@@ -229,14 +226,14 @@ body.jour .nuitJourBox{background:#dbeafe;color:#0f172a}
 <img id="previewImg" style="width:100%;border-radius:12px;display:none;margin-top:8px;">
 <label>🌍 Ton pays :</label>
 <select id="paysSignal"><option value="Côte d'Ivoire">🇨🇮 Côte d'Ivoire</option><option value="Sénégal">🇸🇳 Sénégal</option><option value="Mali">🇲🇱 Mali</option><option value="Guinée">🇬🇳 Guinée</option><option value="Burkina Faso">🇧🇫 Burkina Faso</option><option value="Togo">🇹🇬 Togo</option><option value="Bénin">🇧🇯 Bénin</option><option value="Cameroun">🇨🇲 Cameroun</option><option value="Niger">🇳🇪 Niger</option><option value="Nigéria">🇳🇬 Nigéria</option><option value="Ghana">🇬🇭 Ghana</option><option value="Maroc">🇲🇦 Maroc</option><option value="Algérie">🇩🇿 Algérie</option><option value="Tunisie">🇹🇳 Tunisie</option><option value="France">🇫🇷 France</option><option value="Belgique">🇧🇪 Belgique</option><option value="USA">🇺🇸 USA</option><option value="Autre pays">🌍 Autre pays</option></select>
-<button class="btn-red" onclick="signalerArnaqueur()">🚨 SIGNALER + IA + COMPTER + VOIX + CLIGNOTANT</button>
+<button class="btn-red" onclick="signalerArnaqueur()">🚨 SIGNALER ANONYME + IA + COMPTER + VOIX + CLIGNOTANT</button>
 <div id="rapport" class="result" style="display:none;background:white;color:black"></div>
 <div class="flex" id="btnRapport" style="display:none">
 <button class="btn-blue" onclick="copierRapport()">📋 Copier Rapport + VOIX</button>
 <button class="btn-green" onclick="partagerRapport()">📤 Partager sur WhatsApp + VOIX</button>
 </div>
 <button class="btn-red" onclick="sosPolice()">📞 APPELER LA VRAIE POLICE DE MON PAYS + VOIX</button>
-<button class="btn-orange" onclick="genererCertificat()">📜 GÉNÉRER REÇU DE SIGNALEMENT + VOIX</button>
+<button class="btn-orange" onclick="genererCertificat()">📜 GÉNÉRER REÇU ANONYME + VOIX</button>
 <button class="btn-green" onclick="imprimerCertificat()">🖨️ IMPRIMER REÇU + VOIX</button>
 <button class="btn-blue" onclick="enregistrerPDF()">📄 ENREGISTRER EN PDF + VOIX</button>
 <button class="btn-blue" onclick="parlerCertificatExplication()">🔊 ÉCOUTER C'EST QUOI LE REÇU ?</button>
@@ -440,8 +437,8 @@ function verifierAvantAppel(){
 }
 function afficherTop10(){ let entries=Object.entries(baseNumeros).sort((a,b)=>b[1]-a[1]).slice(0,10); let html='<b>🏆 TOP 10 MONDIAL :</b><br><br>'; if(entries.length===0) html+='Aucun signalement.'; entries.forEach((e,i)=>{ html+='🔴 N°'+(i+1)+' : '+e[0]+' - '+e[1]+' fois<br>'; }); document.getElementById('top10').innerHTML=html; parler("Top 10 actualisé."); }
 function parlerTop10(){ let entries=Object.entries(baseNumeros).sort((a,b)=>b[1]-a[1]).slice(0,3); let txt="Voici le top 3 des numéros signalés. "; entries.forEach((e,i)=>{ txt+="Numéro "+(i+1)+" : "+e[0]+" a été signalé "+e[1]+" fois. "; }); parler(txt); }
-function sosPolice(){ if(!rapportText){ parler("Signale d abord, ensuite appelle la vraie police."); alert('Signale d abord !'); return; } parler("Préparation de ton reçu pour appeler la vraie police."); let txt='🚨 APPEL VRAIE POLICE - URGENT - Ce n est pas un papier de police, c est un reçu de signalement\n'+rapportText; window.open("https://wa.me/?text="+encodeURIComponent(txt),'_blank'); }
-function genererCertificat(){ if(!rapportText){ parler("Signale d abord pour générer le reçu."); alert('Signale d abord !'); return; } let info=getDateHeureJour(); let typeA=document.getElementById('typeArnaque')?document.getElementById('typeArnaque').value:'Non précisé'; let box=document.getElementById('certificatBox'); box.style.display='block'; box.innerHTML='<h3>📜 REÇU DE SIGNALEMENT - CE N EST PAS UN PAPIER DE POLICE</h3><p><b>KOUAME FELIX - IA Anti-Arnaque PRO</b></p><p><b>Type : '+typeA+'</b></p><p>'+rapportText.replace(/\n/g,'<br>')+'</p><p>✅ Signalement enregistré - En cours de vérification par KF IA le '+info.full+'</p><p>⚠️ Cette appli n est pas la police. Ce reçu sert juste à montrer que tu as signalé.</p><button class="btn-blue" onclick="copierRapport()">📋 Copier Reçu</button>'; parler("Reçu de signalement généré. Ce n est pas un papier de police. Tu peux le montrer à la vraie police."); }
+function sosPolice(){ if(!rapportText){ parler("Signale d abord, ensuite appelle la vraie police."); alert('Signale d abord !'); return; } parler("Préparation de ton reçu pour appeler la vraie police."); let txt='🚨 APPEL VRAIE POLICE - URGENT - Ce n est pas un papier de police, c est un reçu de signalement anonyme\n'+rapportText; window.open("https://wa.me/?text="+encodeURIComponent(txt),'_blank'); }
+function genererCertificat(){ if(!rapportText){ parler("Signale d abord pour générer le reçu."); alert('Signale d abord !'); return; } let info=getDateHeureJour(); let typeA=document.getElementById('typeArnaque')?document.getElementById('typeArnaque').value:'Non précisé'; let box=document.getElementById('certificatBox'); box.style.display='block'; box.innerHTML='<h3>📜 REÇU DE SIGNALEMENT ANONYME - CE N EST PAS UN PAPIER DE POLICE</h3><p><b>KOUAME FELIX - IA Anti-Arnaque PRO</b></p><p><b>Type : '+typeA+'</b></p><p>'+rapportText.replace(/\n/g,'<br>')+'</p><p>✅ Signalement anonyme enregistré - En cours de vérification par KF IA le '+info.full+'</p><p>⚠️ Cette appli n est pas la police. Ce reçu sert juste à montrer que tu as signalé. Nom et numéro de la victime ne sont pas affichés pour protéger la victime.</p><button class="btn-blue" onclick="copierRapport()">📋 Copier Reçu</button>'; parler("Reçu de signalement anonyme généré. Ce n est pas un papier de police. Tu peux le montrer à la vraie police."); }
 function verifierNumero(){
   let num=document.getElementById('numAVerifier').value.trim(); let box=document.getElementById('compteurResult');
   if(!num){ parler("Mets le numéro à vérifier."); alert('Mets le numéro !'); return; }
@@ -468,8 +465,8 @@ function parlerDanger(){ parler("Danger ! Ne pas répondre ! Ne pas envoyer d ar
 function parlerAvantAppelExplication(){ parler("Vérifier avant d appeler, c est important. Un numéro inconnu t a appelé, ne rappelle pas tout de suite. Vérifie d abord."); }
 function parlerDetecteurExplication(){ parler("Le détecteur IA, c est le cerveau de l appli. IA dedans. Tu colles un message, un lien ou un numéro. Il cherche les mots d arnaque. Si c est rouge, c est arnaque. Si c est orange, c est suspect. Si c est vert, c est propre. Et le clignotant te montre tout."); }
 function parlerCompteurExplication(){ parler("Le compteur, c est le nombre de fois qu un numéro a été signalé. Plus il est signalé, plus il apparaît dans le Top 10."); }
-function parlerSignalerExplication(){ parler("Pour signaler, mets le numéro signalé, ton numéro comme preuve, ton nom, la date, l heure, le jour, son message, le montant et ton pays. Ensuite clique signaler. Le clignotant va montrer tout ton rapport."); }
-function parlerCertificatExplication(){ parler("Le reçu de signalement, c est ta preuve que tu as signalé. Il y a le numéro signalé, ton numéro, la date, l heure, le jour, le montant. Attention, ce n est pas un papier de police."); }
+function parlerSignalerExplication(){ parler("Pour signaler, c est anonyme. Tu mets seulement le numéro signalé, la date, l heure, le jour, son message, le montant et ton pays. On ne demande plus ton nom ni ton numéro. Ensuite clique signaler. Le clignotant va montrer tout ton rapport anonyme."); }
+function parlerCertificatExplication(){ parler("Le reçu de signalement anonyme, c est ta preuve que tu as signalé. Il y a le numéro signalé, la date, l heure, le jour, le montant. Attention, ce n est pas un papier de police. Ton nom et ton numéro ne sont pas dessus pour te protéger."); }
 function parlerScanExplication(){ parler("Le scan, c est pour vérifier ton téléphone. IA dedans. Je vérifie de zéro à cent pour cent s il y a un virus."); }
 function parlerPoliceExplication(){ parler("Les numéros utiles, c est pour savoir qui appeler. Chaque pays a son indicatif et son numéro de police et d urgence."); }
 function parlerIndicatif(){ let v=document.getElementById('pays').value; if(!v){ parler("Choisis d abord un pays."); return; } parler(v); }
@@ -541,22 +538,21 @@ function startScan(){ let p=document.getElementById('progress'); let bar=documen
 function clearHistory(){ document.getElementById('history').innerHTML='<p class="small">Historique effacé.</p>'; parler("Historique effacé."); }
 function buyPremium(type){ let info=getDateHeureJour(); document.getElementById('premiumStatus').innerText='Statut : 👑 PREMIUM ACTIVÉ - '+type+' - '+info.full; parler("Merci ! Premium activé. Formule "+type+". Tu es maintenant super protégé, sans limite."); alert('PREMIUM '+type+' - Merci !'); }
 function signalerArnaqueur(){
-  let num=document.getElementById('numArnaqueur').value.trim(); let numV=document.getElementById('numVictime').value.trim(); let nomV=document.getElementById('nomVictime').value.trim(); let msgA=document.getElementById('msgArnaqueur').value.trim(); let montant=document.getElementById('montantArnaque').value.trim(); let paysS=document.getElementById('paysSignal').value; let dateChoisie=document.getElementById('dateArnaque').value; let heureChoisie=document.getElementById('heureArnaque').value; let jourChoisi=document.getElementById('jourArnaque').value; let info=getDateHeureJour();
+  let num=document.getElementById('numArnaqueur').value.trim(); let msgA=document.getElementById('msgArnaqueur').value.trim(); let montant=document.getElementById('montantArnaque').value.trim(); let paysS=document.getElementById('paysSignal').value; let dateChoisie=document.getElementById('dateArnaque').value; let heureChoisie=document.getElementById('heureArnaque').value; let jourChoisi=document.getElementById('jourArnaque').value; let info=getDateHeureJour();
   let typeA=document.getElementById('typeArnaque')?document.getElementById('typeArnaque').value:'Autre arnaque';
   if(!num){ parler("Écris d abord le numéro signalé"); alert('Écris le numéro !'); return; }
-  if(!numV){ parler("Écris aussi ton numéro de victime comme preuve"); alert('Écris ton numéro victime !'); return; }
   baseNumeros[num]=(baseNumeros[num]||0)+1; let liens=extraireLiens(msgA.toLowerCase()); liens.forEach(l=>{ baseLiens[l]=(baseLiens[l]||0)+1; }); sauverBase(); afficherTop10(); majCommunaute();
   let dateFinale=dateChoisie||info.dateISO; let heureFinale=heureChoisie||info.timeISO; let jourFinal=jourChoisi==='auto'?info.jour:jourChoisi;
-  rapportText="🚨 SIGNALEMENT - KOUAME FELIX\n\n📅 DATE : "+dateFinale+"\n📆 JOUR : "+jourFinal+"\n🕐 HEURE : "+heureFinale+"\n📅 Signalement : "+info.full+"\n\n🎭 Type d arnaque : "+typeA+"\n📱 Numéro signalé : "+num+"\n⚠️ Ce numéro a été signalé "+baseNumeros[num]+" fois !\n👤 Victime (Preuve) : "+numV+"\n👤 Nom : "+(nomV||"Non donné")+"\n🌍 Pays : "+paysS+"\n💬 Message / Lien : "+(msgA||"Pas de message")+"\n💰 Montant : "+(montant||"0F");
-  let box=document.getElementById('rapport'); box.style.display='block'; box.innerHTML="✅ SIGNALEMENT PRÊT !<br><br>🎭 "+typeA+"<br>📅 "+dateFinale+"<br>📆 "+jourFinal+"<br>🕐 "+heureFinale+"<br>📱 "+num+"<br>🔴 Ce numéro a été signalé <b>"+baseNumeros[num]+" fois</b> !<br>👤 "+numV+"<br>🌍 "+paysS+"<br>💰 "+(montant||"0F"); document.getElementById('btnRapport').style.display='flex'; total++; arnaques++; updateStats(); addHistory('🚨 SIGNALÉ : '+num+' - '+baseNumeros[num]+' fois - '+typeA);
-  afficherClignotantComplet('SIGNALEMENT ENREGISTRÉ ! IA DEDANS', '🎭 Type : '+typeA+'<br>📱 Numéro signalé : '+num+'<br>🔴 Ce numéro a été signalé <b>'+baseNumeros[num]+' fois</b> !<br>👤 Victime Preuve : '+numV+'<br>👤 Nom : '+(nomV||'Non donné')+'<br>🌍 Pays : '+paysS+'<br>💬 Message : '+(msgA||'Pas de message')+'<br>💰 Montant : '+(montant||'0F')+'<br>📅 Date : '+dateFinale+'<br>📆 Jour : '+jourFinal+'<br>🕐 Heure : '+heureFinale+'<br><br>✅ Rapport prêt ! Clique Appeler la vraie police ou Reçu en bas !');
-  parler('Signalement enregistré. IA dedans. Type : '+typeA+'. Ce numéro a été signalé '+baseNumeros[num]+' fois. Ton rapport est prêt. Le clignotant montre tout.');
+  rapportText="🚨 SIGNALEMENT ANONYME - KOUAME FELIX\n\n📅 DATE : "+dateFinale+"\n📆 JOUR : "+jourFinal+"\n🕐 HEURE : "+heureFinale+"\n📅 Signalement : "+info.full+"\n\n🎭 Type d arnaque : "+typeA+"\n📱 Numéro signalé - Arnaqueur : "+num+"\n⚠️ Ce numéro a été signalé "+baseNumeros[num]+" fois !\n🌍 Pays : "+paysS+"\n💬 Message / Lien : "+(msgA||"Pas de message")+"\n💰 Montant : "+(montant||"0F")+"\n🔒 Signalement anonyme - Nom et numéro de la victime NON affichés pour protéger la victime";
+  let box=document.getElementById('rapport'); box.style.display='block'; box.innerHTML="✅ SIGNALEMENT ANONYME PRÊT !<br><br>🎭 "+typeA+"<br>📅 "+dateFinale+"<br>📆 "+jourFinal+"<br>🕐 "+heureFinale+"<br>📱 Arnaqueur : "+num+"<br>🔴 Ce numéro a été signalé <b>"+baseNumeros[num]+" fois</b> !<br>🌍 "+paysS+"<br>💰 "+(montant||"0F")+"<br>🔒 Anonyme - Ton nom et ton numéro ne sont pas affichés"; document.getElementById('btnRapport').style.display='flex'; total++; arnaques++; updateStats(); addHistory('🚨 SIGNALÉ ANONYME : '+num+' - '+baseNumeros[num]+' fois - '+typeA);
+  afficherClignotantComplet('SIGNALEMENT ANONYME ENREGISTRÉ ! IA DEDANS', '🎭 Type : '+typeA+'<br>📱 Numéro signalé - Arnaqueur : '+num+'<br>🔴 Ce numéro a été signalé <b>'+baseNumeros[num]+' fois</b> !<br>🌍 Pays : '+paysS+'<br>💬 Message : '+(msgA||'Pas de message')+'<br>💰 Montant : '+(montant||'0F')+'<br>📅 Date : '+dateFinale+'<br>📆 Jour : '+jourFinal+'<br>🕐 Heure : '+heureFinale+'<br>🔒 ANONYME - Ton nom et ton numéro ne sont PAS affichés pour te protéger !<br><br>✅ Rapport prêt ! Clique Appeler la vraie police ou Reçu en bas !');
+  parler('Signalement anonyme enregistré. IA dedans. Type : '+typeA+'. Ce numéro a été signalé '+baseNumeros[num]+' fois. Ton rapport anonyme est prêt. Le clignotant montre tout.');
 }
-function copierRapport(){ if(!rapportText){parler("Signale d abord un numéro.");alert('Signale d abord');return;} navigator.clipboard.writeText(rapportText); parler("Rapport copié. Reçu copié."); alert('Rapport copié !'); }
-function partagerRapport(){ if(!rapportText){parler("Signale d abord un numéro.");alert('Signale d abord');return;} parler("Je partage le rapport sur WhatsApp."); window.open("https://wa.me/?text="+encodeURIComponent(rapportText),'_blank'); }
+function copierRapport(){ if(!rapportText){parler("Signale d abord un numéro.");alert('Signale d abord');return;} navigator.clipboard.writeText(rapportText); parler("Rapport anonyme copié. Reçu copié."); alert('Rapport copié !'); }
+function partagerRapport(){ if(!rapportText){parler("Signale d abord un numéro.");alert('Signale d abord');return;} parler("Je partage le rapport anonyme sur WhatsApp."); window.open("https://wa.me/?text="+encodeURIComponent(rapportText),'_blank'); }
 function majCommunaute(){ let totalBloques=0; Object.values(baseNumeros).forEach(v=>{ totalBloques+=v; }); let el=document.getElementById('cCommunaute'); if(el) el.innerText=totalBloques; }
 function parlerCommunaute(){ majCommunaute(); let totalBloques=0; Object.values(baseNumeros).forEach(v=>{ totalBloques+=v; }); parler("Bravo communauté ! Déjà "+totalBloques+" signalements par la communauté ! Continue à signaler !"); }
-function partagerArnaqueurWhatsApp(){ let num=document.getElementById('numPartager').value.trim(); if(!num){ parler("Mets le numéro signalé à partager."); alert('Mets le numéro !'); return; } let c=baseNumeros[num]||0; let txt='🚨 ATTENTION SIGNALEMENT ! Numéro signalé : '+num+' - Il a été signalé '+c+' fois ! Vérifié avec l appli Anti-Arnaque de KOUAME FELIX : '+location.href; parler("Je partage ce signalement sur WhatsApp pour protéger tes amis."); window.open("https://wa.me/?text="+encodeURIComponent(txt),'_blank'); }
+function partagerArnaqueurWhatsApp(){ let num=document.getElementById('numPartager').value.trim(); if(!num){ parler("Mets le numéro signalé à partager."); alert('Mets le numéro !'); return; } let c=baseNumeros[num]||0; let txt='🚨 ATTENTION SIGNALEMENT ANONYME ! Numéro signalé : '+num+' - Il a été signalé '+c+' fois ! Vérifié avec l appli Anti-Arnaque de KOUAME FELIX : '+location.href; parler("Je partage ce signalement anonyme sur WhatsApp pour protéger tes amis."); window.open("https://wa.me/?text="+encodeURIComponent(txt),'_blank'); }
 function alerteVocaleArnaqueur(){ parler("Attention ! Attention ! Ne pas envoyer d argent ! Bloque ce numéro tout de suite !"); if(navigator.vibrate) navigator.vibrate([500,200,500,200,500]); setTimeout(()=>parler("Attention ! Ne pas envoyer d argent !"),2500); }
 setTimeout(majCommunaute,500);
 let deferredPrompt=null;
@@ -572,8 +568,8 @@ function imprimerCertificat(){
   let box=document.getElementById('certificatBox');
   box.style.display='block';
   let photoHTML=document.getElementById('previewImg') && document.getElementById('previewImg').src ? '<br><img src="'+document.getElementById('previewImg').src+'" style="width:100%;max-width:300px;border-radius:12px;">' : '';
-  box.innerHTML='<h3>📜 REÇU DE SIGNALEMENT - CE N EST PAS UN PAPIER DE POLICE</h3><p><b>KOUAME FELIX - IA Anti-Arnaque PRO</b></p><p><b>Type d arnaque : '+typeA+'</b></p><p>'+rapportText.replace(/\n/g,'<br>')+'</p>'+photoHTML+'<p>✅ Signalement enregistré - En cours de vérification - '+info.full+'</p><p>Numéro du reçu : RECU-'+Date.now()+'</p><p>⚠️ Cette appli n est pas la police.</p><p>Signature : ___________________</p>';
-  parler("Reçu prêt. Type : "+typeA+". J ouvre l imprimante.");
+  box.innerHTML='<h3>📜 REÇU DE SIGNALEMENT ANONYME - CE N EST PAS UN PAPIER DE POLICE</h3><p><b>KOUAME FELIX - IA Anti-Arnaque PRO</b></p><p><b>Type d arnaque : '+typeA+'</b></p><p>'+rapportText.replace(/\n/g,'<br>')+'</p>'+photoHTML+'<p>✅ Signalement anonyme enregistré - En cours de vérification - '+info.full+'</p><p>Numéro du reçu : RECU-'+Date.now()+'</p><p>⚠️ Cette appli n est pas la police.</p><p>🔒 Nom et numéro de la victime NON affichés pour protéger la victime.</p><p>Signature : ___________________</p>';
+  parler("Reçu anonyme prêt. Type : "+typeA+". J ouvre l imprimante.");
   setTimeout(function(){ window.print(); },800);
 }
 function enregistrerPDF(){
