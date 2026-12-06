@@ -58,7 +58,7 @@ body.jour .nuitJourBox{background:#dbeafe;color:#0f172a}
 </style>
 </head>
 <body>
-<div class="top"><img src="logo-kf.jpg?v=2" class="logoKF" alt="KF Logo"><br>🛡️ Anti Arnaque Cybercriminalité - IA<br>KOUAME FELIX<br>🤖 IA Anti-Arnaque PRO - MONDE ENTIER 🌍<div class="badge">⭐ VERSION 26.0 - IA DEDANS + CERTIFICAT + PHOTO + SIGNATURE + PDF 🔊 ⭐</div><div class="badge">📴 MARCHE MÊME SANS INTERNET - IA DEDANS</div></div>
+<div class="top"><img src="logo-kf.jpg?v=2" class="logoKF" alt="KF Logo"><br>🛡️ Anti Arnaque Cybercriminalité - IA<br>KOUAME FELIX<br>🤖 IA Anti-Arnaque PRO - MONDE ENTIER 🌍<div class="badge">⭐ VERSION 26.0 - IA DEDANS + REÇU + PHOTO + SIGNATURE + PDF 🔊 ⭐</div><div class="badge">📴 MARCHE MÊME SANS INTERNET - IA DEDANS</div></div>
 <div class="dateBox" id="horloge">🕐 Chargement...</div>
 <div class="nuitJourBox">
 <h2 style="margin:0">🌙☀️ MODE NUIT / JOUR AUTOMATIQUE</h2>
@@ -179,7 +179,7 @@ body.jour .nuitJourBox{background:#dbeafe;color:#0f172a}
 <button class="btn-blue" onclick="parlerTop10()">🔊 ÉCOUTER LE TOP 10</button>
 </div>
 <div class="card signaler">
-<h2>🚨 SIGNALER + CERTIFICAT + SOS POLICE + IA DEDANS + AUDIO</h2>
+<h2>🚨 SIGNALER + REÇU + APPELER LA VRAIE POLICE + IA DEDANS + AUDIO</h2>
 <button class="btn-white" onclick="parlerSignalerExplication()">🔊 ÉCOUTER COMMENT SIGNALER ?</button>
 <label>📱 Numéro SIGNALÉ :</label>
 <input type="tel" id="numArnaqueur" placeholder="Ex: +225 07 07 07 07 07">
@@ -227,17 +227,17 @@ body.jour .nuitJourBox{background:#dbeafe;color:#0f172a}
 <button class="btn-blue" onclick="copierRapport()">📋 Copier Rapport + VOIX</button>
 <button class="btn-green" onclick="partagerRapport()">📤 Partager sur WhatsApp + VOIX</button>
 </div>
-<button class="btn-red" onclick="sosPolice()">🚨 SOS POLICE EN 1 CLIC + VOIX</button>
-<button class="btn-orange" onclick="genererCertificat()">📜 GÉNÉRER CERTIFICAT KF + VOIX</button>
-<button class="btn-green" onclick="imprimerCertificat()">🖨️ IMPRIMER CERTIFICAT + VOIX</button>
+<button class="btn-red" onclick="sosPolice()">📞 APPELER LA VRAIE POLICE DE MON PAYS + VOIX</button>
+<button class="btn-orange" onclick="genererCertificat()">📜 GÉNÉRER REÇU DE SIGNALEMENT + VOIX</button>
+<button class="btn-green" onclick="imprimerCertificat()">🖨️ IMPRIMER REÇU + VOIX</button>
 <button class="btn-blue" onclick="enregistrerPDF()">📄 ENREGISTRER EN PDF + VOIX</button>
-<button class="btn-blue" onclick="parlerCertificatExplication()">🔊 ÉCOUTER C'EST QUOI LE CERTIFICAT ?</button>
+<button class="btn-blue" onclick="parlerCertificatExplication()">🔊 ÉCOUTER C'EST QUOI LE REÇU ?</button>
 <div id="certificatBox" class="certBox" style="display:none"></div>
 <label>✍️ Ta Signature - Signe avec ton doigt :</label>
 <canvas id="signature" width="300" height="100" style="background:white;border:2px solid #facc15;border-radius:12px;width:100%;"></canvas>
 <button class="btn-white" onclick="effacerSignature()">🗑️ Effacer Signature</button>
 </div>
-<div class="groupTitle">🕵️ SCAN + POLICE + SERVICE SECRET + IA DEDANS + AUDIO</div>
+<div class="groupTitle">📞 SCAN + NUMÉROS UTILES + IA DEDANS + AUDIO</div>
 <div class="card">
 <h2>🦠 SCAN TÉLÉPHONE + IA DEDANS + AUDIO</h2>
 <button class="btn-white" onclick="parlerScanExplication()">🔊 ÉCOUTER C'EST QUOI LE SCAN ?</button>
@@ -246,52 +246,52 @@ body.jour .nuitJourBox{background:#dbeafe;color:#0f172a}
 <p id="scanText"></p>
 </div>
 <div class="card spy">
-<h2>🕵️‍♂️ SERVICES SECRETS + INDICATIF + POLICE - 37 PAYS + AUDIO</h2>
+<h2>📞 NUMÉROS UTILES PAR PAYS - POLICE / URGENCE - 37 PAYS + AUDIO</h2>
 <select id="paysSecret" onchange="showSecretService()">
 <option value="">-- Choisis ton pays --</option>
-<option value="🇨🇮 CÔTE D'IVOIRE | Indicatif: +225 | Police: 111 / Gendarmerie: 145 | Service Secret: Direction Générale du Renseignement (DGR)">🇨🇮 Côte d'Ivoire +225 - DGR</option>
-<option value="🇸🇳 SÉNÉGAL | Indicatif: +221 | Police: 17 | Service Secret: Direction Générale du Renseignement Extérieur (DGRE)">🇸🇳 Sénégal +221 - DGRE</option>
-<option value="🇲🇱 MALI | Indicatif: +223 | Police: 17 | Service Secret: Direction Générale de la Sécurité d'État (DGSE Mali)">🇲🇱 Mali +223 - DGSE</option>
-<option value="🇧🇫 BURKINA FASO | Indicatif: +226 | Police: 17 | Service Secret: Agence Nationale de Renseignement (ANR)">🇧🇫 Burkina Faso +226 - ANR</option>
-<option value="🇬🇳 GUINÉE | Indicatif: +224 | Police: 122 | Service Secret: Direction Générale du Renseignement">🇬🇳 Guinée +224 - DGR</option>
-<option value="🇹🇬 TOGO | Indicatif: +228 | Police: 117 | Service Secret: Service de Renseignement du Togo">🇹🇬 Togo +228</option>
-<option value="🇧🇯 BÉNIN | Indicatif: +229 | Police: 166 | Service Secret: Direction du Renseignement - Bénin">🇧🇯 Bénin +229</option>
-<option value="🇨🇲 CAMEROUN | Indicatif: +237 | Police: 117 | Service Secret: Direction Générale de la Recherche Extérieure (DGRE)">🇨🇲 Cameroun +237 - DGRE</option>
-<option value="🇳🇪 NIGER | Indicatif: +227 | Police: 17 | Service Secret: Direction Générale de la Documentation et de la Sécurité Extérieure">🇳🇪 Niger +227</option>
-<option value="🇳🇬 NIGÉRIA | Indicatif: +234 | Police: 199 | Service Secret: State Security Service (SSS / DSS) + NIA">🇳🇬 Nigéria +234 - SSS</option>
-<option value="🇬🇭 GHANA | Indicatif: +233 | Police: 191 | Service Secret: Bureau of National Investigations (BNI)">🇬🇭 Ghana +233 - BNI</option>
-<option value="🇲🇦 MAROC | Indicatif: +212 | Police: 19 | Service Secret: Direction Générale des Études et de la Documentation (DGED) + DGST">🇲🇦 Maroc +212 - DGED</option>
-<option value="🇩🇿 ALGÉRIE | Indicatif: +213 | Police: 17 | Service Secret: Direction Générale de la Documentation et de la Sécurité Extérieure (DGDSE)">🇩🇿 Algérie +213 - DGDSE</option>
-<option value="🇹🇳 TUNISIE | Indicatif: +216 | Police: 197 | Service Secret: Direction Générale de la Sécurité et Renseignement">🇹🇳 Tunisie +216</option>
-<option value="🇪🇬 ÉGYPTE | Indicatif: +20 | Police: 122 | Service Secret: General Intelligence Service (GIS)">🇪🇬 Égypte +20 - GIS</option>
-<option value="🇰🇪 KENYA | Indicatif: +254 | Police: 999 | Service Secret: National Intelligence Service (NIS)">🇰🇪 Kenya +254 - NIS</option>
-<option value="🇿🇦 AFRIQUE DU SUD | Indicatif: +27 | Police: 10111 | Service Secret: State Security Agency (SSA)">🇿🇦 Afrique du Sud +27 - SSA</option>
-<option value="🇫🇷 FRANCE | Indicatif: +33 | Police: 17 | Service Secret: DGSE (Extérieur) + DGSI (Intérieur) + DRM">🇫🇷 France +33 - DGSE + DGSI</option>
-<option value="🇧🇪 BELGIQUE | Indicatif: +32 | Police: 101 | Service Secret: Sûreté de l'État (VSSE) + SGRS">🇧🇪 Belgique +32 - Sûreté</option>
-<option value="🇨🇭 SUISSE | Indicatif: +41 | Police: 117 | Service Secret: Service de Renseignement de la Confédération (SRC)">🇨🇭 Suisse +41 - SRC</option>
-<option value="🇩🇪 ALLEMAGNE | Indicatif: +49 | Police: 110 | Service Secret: BND (Extérieur) + BfV (Intérieur)">🇩🇪 Allemagne +49 - BND</option>
-<option value="🇬🇧 ROYAUME-UNI | Indicatif: +44 | Police: 999 | Service Secret: MI6 (SIS) + MI5 + GCHQ">🇬🇧 Royaume-Uni +44 - MI6 + MI5</option>
-<option value="🇪🇸 ESPAGNE | Indicatif: +34 | Police: 091 | Service Secret: Centro Nacional de Inteligencia (CNI)">🇪🇸 Espagne +34 - CNI</option>
-<option value="🇮🇹 ITALIE | Indicatif: +39 | Police: 113 | Service Secret: AISE (Extérieur) + AISI (Intérieur)">🇮🇹 Italie +39 - AISE</option>
-<option value="🇺🇸 USA | Indicatif: +1 | Police: 911 | Service Secret: CIA (Extérieur) + FBI (Intérieur) + NSA">🇺🇸 USA +1 - CIA + FBI</option>
-<option value="🇨🇦 CANADA | Indicatif: +1 | Police: 911 | Service Secret: CSIS (SCRS) + CSE">🇨🇦 Canada +1 - CSIS</option>
-<option value="🇧🇷 BRÉSIL | Indicatif: +55 | Police: 190 | Service Secret: Agência Brasileira de Inteligência (ABIN)">🇧🇷 Brésil +55 - ABIN</option>
-<option value="🇲🇽 MEXIQUE | Indicatif: +52 | Police: 911 | Service Secret: Centro Nacional de Inteligencia (CNI)">🇲🇽 Mexique +52 - CNI</option>
-<option value="🇨🇳 CHINE | Indicatif: +86 | Police: 110 | Service Secret: Ministère de la Sécurité d'État (MSS)">🇨🇳 Chine +86 - MSS</option>
-<option value="🇯🇵 JAPON | Indicatif: +81 | Police: 110 | Service Secret: Public Security Intelligence Agency (PSIA)">🇯🇵 Japon +81 - PSIA</option>
-<option value="🇮🇳 INDE | Indicatif: +91 | Police: 112 | Service Secret: RAW (Extérieur) + IB (Intérieur)">🇮🇳 Inde +91 - RAW</option>
-<option value="🇸🇦 ARABIE SAOUDITE | Indicatif: +966 | Police: 999 | Service Secret: General Intelligence Presidency (GIP)">🇸🇦 Arabie Saoudite +966 - GIP</option>
-<option value="🇦🇺 AUSTRALIE | Indicatif: +61 | Police: 000 | Service Secret: ASIS (Extérieur) + ASIO (Intérieur)">🇦🇺 Australie +61 - ASIS</option>
-<option value="🇷🇺 RUSSIE | Indicatif: +7 | Police: 102 | Service Secret: FSB + SVR + GRU">🇷🇺 Russie +7 - FSB</option>
-<option value="🇹🇷 TURQUIE | Indicatif: +90 | Police: 155 | Service Secret: MIT">🇹🇷 Turquie +90 - MIT</option>
-<option value="🇮🇱 ISRAËL | Indicatif: +972 | Police: 100 | Service Secret: Mossad + Shin Bet + Aman">🇮🇱 Israël +972 - Mossad</option>
+<option value="🇨🇮 CÔTE D'IVOIRE | Indicatif: +225 | Police: 111 / Gendarmerie: 145">🇨🇮 Côte d'Ivoire +225</option>
+<option value="🇸🇳 SÉNÉGAL | Indicatif: +221 | Police: 17">🇸🇳 Sénégal +221</option>
+<option value="🇲🇱 MALI | Indicatif: +223 | Police: 17">🇲🇱 Mali +223</option>
+<option value="🇧🇫 BURKINA FASO | Indicatif: +226 | Police: 17">🇧🇫 Burkina Faso +226</option>
+<option value="🇬🇳 GUINÉE | Indicatif: +224 | Police: 122">🇬🇳 Guinée +224</option>
+<option value="🇹🇬 TOGO | Indicatif: +228 | Police: 117">🇹🇬 Togo +228</option>
+<option value="🇧🇯 BÉNIN | Indicatif: +229 | Police: 166">🇧🇯 Bénin +229</option>
+<option value="🇨🇲 CAMEROUN | Indicatif: +237 | Police: 117">🇨🇲 Cameroun +237</option>
+<option value="🇳🇪 NIGER | Indicatif: +227 | Police: 17">🇳🇪 Niger +227</option>
+<option value="🇳🇬 NIGÉRIA | Indicatif: +234 | Police: 199">🇳🇬 Nigéria +234</option>
+<option value="🇬🇭 GHANA | Indicatif: +233 | Police: 191">🇬🇭 Ghana +233</option>
+<option value="🇲🇦 MAROC | Indicatif: +212 | Police: 19">🇲🇦 Maroc +212</option>
+<option value="🇩🇿 ALGÉRIE | Indicatif: +213 | Police: 17">🇩🇿 Algérie +213</option>
+<option value="🇹🇳 TUNISIE | Indicatif: +216 | Police: 197">🇹🇳 Tunisie +216</option>
+<option value="🇪🇬 ÉGYPTE | Indicatif: +20 | Police: 122">🇪🇬 Égypte +20</option>
+<option value="🇰🇪 KENYA | Indicatif: +254 | Police: 999">🇰🇪 Kenya +254</option>
+<option value="🇿🇦 AFRIQUE DU SUD | Indicatif: +27 | Police: 10111">🇿🇦 Afrique du Sud +27</option>
+<option value="🇫🇷 FRANCE | Indicatif: +33 | Police: 17">🇫🇷 France +33</option>
+<option value="🇧🇪 BELGIQUE | Indicatif: +32 | Police: 101">🇧🇪 Belgique +32</option>
+<option value="🇨🇭 SUISSE | Indicatif: +41 | Police: 117">🇨🇭 Suisse +41</option>
+<option value="🇩🇪 ALLEMAGNE | Indicatif: +49 | Police: 110">🇩🇪 Allemagne +49</option>
+<option value="🇬🇧 ROYAUME-UNI | Indicatif: +44 | Police: 999">🇬🇧 Royaume-Uni +44</option>
+<option value="🇪🇸 ESPAGNE | Indicatif: +34 | Police: 091">🇪🇸 Espagne +34</option>
+<option value="🇮🇹 ITALIE | Indicatif: +39 | Police: 113">🇮🇹 Italie +39</option>
+<option value="🇺🇸 USA | Indicatif: +1 | Police: 911">🇺🇸 USA +1</option>
+<option value="🇨🇦 CANADA | Indicatif: +1 | Police: 911">🇨🇦 Canada +1</option>
+<option value="🇧🇷 BRÉSIL | Indicatif: +55 | Police: 190">🇧🇷 Brésil +55</option>
+<option value="🇲🇽 MEXIQUE | Indicatif: +52 | Police: 911">🇲🇽 Mexique +52</option>
+<option value="🇨🇳 CHINE | Indicatif: +86 | Police: 110">🇨🇳 Chine +86</option>
+<option value="🇯🇵 JAPON | Indicatif: +81 | Police: 110">🇯🇵 Japon +81</option>
+<option value="🇮🇳 INDE | Indicatif: +91 | Police: 112">🇮🇳 Inde +91</option>
+<option value="🇸🇦 ARABIE SAOUDITE | Indicatif: +966 | Police: 999">🇸🇦 Arabie Saoudite +966</option>
+<option value="🇦🇺 AUSTRALIE | Indicatif: +61 | Police: 000">🇦🇺 Australie +61</option>
+<option value="🇷🇺 RUSSIE | Indicatif: +7 | Police: 102">🇷🇺 Russie +7</option>
+<option value="🇹🇷 TURQUIE | Indicatif: +90 | Police: 155">🇹🇷 Turquie +90</option>
+<option value="🇮🇱 ISRAËL | Indicatif: +972 | Police: 100">🇮🇱 Israël +972</option>
 </select>
 <p id="secretServiceRes" style="font-weight:bold;font-size:16px;background:white;color:black;padding:12px;border-radius:12px"></p>
-<button class="btn-yellow" onclick="parlerSecretService()">🔊 ÉCOUTER SERVICE SECRET EN MA LANGUE</button>
-<button class="btn-blue" onclick="parlerPoliceExplication()">🔊 ÉCOUTER C'EST QUOI POLICE + SERVICE SECRET ?</button>
+<button class="btn-yellow" onclick="parlerSecretService()">🔊 ÉCOUTER NUMÉROS UTILES EN MA LANGUE</button>
+<button class="btn-blue" onclick="parlerPoliceExplication()">🔊 ÉCOUTER C'EST QUOI NUMÉROS UTILES ?</button>
 </div>
 <div class="card secret">
-<h2>🕵️ INDICATIFS + POLICE + AUDIO</h2>
+<h2>📞 INDICATIFS + NUMÉROS D'URGENCE + AUDIO</h2>
 <select id="pays" onchange="showSecret()"><option value="">-- Choisis ton pays --</option><option value="Côte d'Ivoire - Indicatif: +225 - Police: 111 / Gendarmerie: 145">🇨🇮 Côte d'Ivoire +225</option><option value="Sénégal - Indicatif: +221 - Police: 17">🇸🇳 Sénégal +221</option><option value="Mali - Indicatif: +223 - Police: 17">🇲🇱 Mali +223</option><option value="Guinée - Indicatif: +224 - Police: 122">🇬🇳 Guinée +224</option><option value="Burkina Faso - Indicatif: +226 - Police: 17">🇧🇫 Burkina Faso +226</option><option value="Togo - Indicatif: +228 - Police: 117">🇹🇬 Togo +228</option><option value="Bénin - Indicatif: +229 - Police: 166">🇧🇯 Bénin +229</option><option value="Cameroun - Indicatif: +237 - Police: 117">🇨🇲 Cameroun +237</option><option value="Niger - Indicatif: +227 - Police: 17">🇳🇪 Niger +227</option><option value="Nigéria - Indicatif: +234 - Police: 199">🇳🇬 Nigéria +234</option><option value="Ghana - Indicatif: +233 - Police: 191">🇬🇭 Ghana +233</option><option value="Maroc - Indicatif: +212 - Police: 19">🇲🇦 Maroc +212</option><option value="Algérie - Indicatif: +213 - Police: 17">🇩🇿 Algérie +213</option><option value="Tunisie - Indicatif: +216 - Police: 197">🇹🇳 Tunisie +216</option><option value="France - Indicatif: +33 - Police: 17">🇫🇷 France +33</option><option value="Belgique - Indicatif: +32 - Police: 101">🇧🇪 Belgique +32</option><option value="USA - Indicatif: +1 - Police: 911">🇺🇸 USA +1</option></select>
 <p id="secretRes" style="font-weight:bold;font-size:16px"></p>
 <button class="btn-yellow" onclick="parlerIndicatif()">🔊 ÉCOUTER INDICATIF + POLICE</button>
@@ -321,7 +321,7 @@ body.jour .nuitJourBox{background:#dbeafe;color:#0f172a}
 <button class="btn-yellow" onclick="shareApp()">📤 ENVOYER À UN AMI POUR QU'IL TÉLÉCHARGE</button>
 <p class="small" id="installInfo">Sur Android Chrome : Clique INSTALLER, ou 3 points ⋮ > Ajouter à l'écran d'accueil.<br>Sur iPhone : Partager ⬆️ > Sur l'écran d'accueil.</p>
 </div>
-<p class="small">© 2026 KOUAME FELIX - Version PRO 26.0 IA DEDANS + NUIT / JOUR AUTO - KF IA 🔊🌍🇨🇮 - Premium 200F / 1500F / 6000F<br>Anti Arnaque Cybercriminalité - IA KOUAME FELIX</p>
+<p class="small">© 2026 KOUAME FELIX - Version PRO 26.0 IA DEDANS + NUIT / JOUR AUTO - KF IA 🔊🌍🇨🇮 - Premium 200F / 1500F / 6000F<br>Anti Arnaque Cybercriminalité - IA KOUAME FELIX<br>⚠️ Cette appli n'est pas la police. Elle aide à signaler et à appeler la vraie police de ton pays.</p>
 <script>
 let total=0, arnaques=0, propres=0, lastResult="", rapportText="", nuit=true, autoMode=true, langueVoix='fr-FR', parrain=0;
 let baseNumeros = JSON.parse(localStorage.getItem('KF_numeros')||'{}');
@@ -337,7 +337,7 @@ function afficherClignotantComplet(titre, details){
   let info=getDateHeureJour();
   let box=document.getElementById('alertBox');
   box.style.display='block';
-  box.innerHTML='🚨 <b>'+titre+'</b> 🚨<br><br>'+details+'<br><br>📅 DATE : '+info.date+'<br>📆 JOUR : '+info.jour+'<br>🕐 HEURE : '+info.heure+'<br><br>⚠️ NE PAS ENVOYER D ARGENT !<br>⚠️ NE PAS DONNER TON CODE !<br>🚨 SIGNALE + SOS POLICE EN BAS !<br><br><button onclick="document.getElementById(\'alertBox\').style.display=\'none\'" style="background:white;color:black;padding:10px;border-radius:10px;font-weight:bold">❌ FERMER LE CLIGNOTANT</button>';
+  box.innerHTML='🚨 <b>'+titre+'</b> 🚨<br><br>'+details+'<br><br>📅 DATE : '+info.date+'<br>📆 JOUR : '+info.jour+'<br>🕐 HEURE : '+info.heure+'<br><br>⚠️ NE PAS ENVOYER D ARGENT !<br>⚠️ NE PAS DONNER TON CODE !<br>🚨 SIGNALE + APPELLE LA VRAIE POLICE EN BAS !<br><br><button onclick="document.getElementById(\'alertBox\').style.display=\'none\'" style="background:white;color:black;padding:10px;border-radius:10px;font-weight:bold">❌ FERMER LE CLIGNOTANT</button>';
   box.scrollIntoView({behavior:'smooth', block:'center'});
 }
 function testerClignotant(){
@@ -377,8 +377,8 @@ function verifierAvantAppel(){
 }
 function afficherTop10(){ let entries=Object.entries(baseNumeros).sort((a,b)=>b[1]-a[1]).slice(0,10); let html='<b>🏆 TOP 10 MONDIAL :</b><br><br>'; if(entries.length===0) html+='Aucun signalement.'; entries.forEach((e,i)=>{ html+='🔴 N°'+(i+1)+' : '+e[0]+' - '+e[1]+' fois<br>'; }); document.getElementById('top10').innerHTML=html; parler("Top 10 actualisé."); }
 function parlerTop10(){ let entries=Object.entries(baseNumeros).sort((a,b)=>b[1]-a[1]).slice(0,3); let txt="Voici le top 3 des numéros signalés. "; entries.forEach((e,i)=>{ txt+="Numéro "+(i+1)+" : "+e[0]+" a été signalé "+e[1]+" fois. "; }); parler(txt); }
-function sosPolice(){ if(!rapportText){ parler("Signale d abord, ensuite clique SOS Police."); alert('Signale d abord !'); return; } parler("Envoi SOS Police en cours. J envoie ton rapport à la police tout de suite."); let txt='🚨 SOS POLICE - URGENT\n'+rapportText; window.open("https://wa.me/?text="+encodeURIComponent(txt),'_blank'); }
-function genererCertificat(){ if(!rapportText){ parler("Signale d abord pour générer le certificat."); alert('Signale d abord !'); return; } let info=getDateHeureJour(); let typeA=document.getElementById('typeArnaque')?document.getElementById('typeArnaque').value:'Non précisé'; let box=document.getElementById('certificatBox'); box.style.display='block'; box.innerHTML='<h3>📜 CERTIFICAT KF - PREUVE DE SIGNALEMENT</h3><p><b>KOUAME FELIX - IA Anti-Arnaque PRO</b></p><p><b>Type : '+typeA+'</b></p><p>'+rapportText.replace(/\n/g,'<br>')+'</p><p>✅ Signalement enregistré - En cours de vérification par KF IA le '+info.full+'</p><button class="btn-blue" onclick="copierRapport()">📋 Copier Certificat</button>'; parler("Certificat KF généré. Tu peux le présenter à la police."); }
+function sosPolice(){ if(!rapportText){ parler("Signale d abord, ensuite appelle la vraie police."); alert('Signale d abord !'); return; } parler("Préparation de ton reçu pour appeler la vraie police."); let txt='🚨 APPEL VRAIE POLICE - URGENT - Ce n est pas un papier de police, c est un reçu de signalement\n'+rapportText; window.open("https://wa.me/?text="+encodeURIComponent(txt),'_blank'); }
+function genererCertificat(){ if(!rapportText){ parler("Signale d abord pour générer le reçu."); alert('Signale d abord !'); return; } let info=getDateHeureJour(); let typeA=document.getElementById('typeArnaque')?document.getElementById('typeArnaque').value:'Non précisé'; let box=document.getElementById('certificatBox'); box.style.display='block'; box.innerHTML='<h3>📜 REÇU DE SIGNALEMENT - CE N EST PAS UN PAPIER DE POLICE</h3><p><b>KOUAME FELIX - IA Anti-Arnaque PRO</b></p><p><b>Type : '+typeA+'</b></p><p>'+rapportText.replace(/\n/g,'<br>')+'</p><p>✅ Signalement enregistré - En cours de vérification par KF IA le '+info.full+'</p><p>⚠️ Cette appli n est pas la police. Ce reçu sert juste à montrer que tu as signalé.</p><button class="btn-blue" onclick="copierRapport()">📋 Copier Reçu</button>'; parler("Reçu de signalement généré. Ce n est pas un papier de police. Tu peux le montrer à la vraie police."); }
 function verifierNumero(){
   let num=document.getElementById('numAVerifier').value.trim(); let box=document.getElementById('compteurResult');
   if(!num){ parler("Mets le numéro à vérifier."); alert('Mets le numéro !'); return; }
@@ -390,8 +390,8 @@ function verifierNumero(){
   } else { box.style.background='#22c55e'; box.innerHTML='✅ '+num+' n a pas encore été signalé.'; parler('Ce numéro n a pas encore été signalé.'); }
 }
 function parlerBienvenue(){ let info=getDateHeureJour(); parler("Bienvenue dans l application Anti-Arnaque de Kouame Felix. IA dedans. Je suis ton gardien. Je protège ton argent. Aujourd hui nous sommes "+info.jour+" "+info.date+", il est "+info.heureVoix+"."); }
-function parlerExplicationComplete(){ parler("Voici ce que l IA fait, IA dedans. Un, elle vérifie les messages et les liens. Deux, elle compte combien de fois un numéro a été signalé. Trois, elle t arrête avant d envoyer l argent avec le mode Gardien. Quatre, elle vérifie avant que tu rappelles un inconnu. Cinq, elle signale avec preuve, certificat et SOS Police. Six, elle te donne le Top 10. Sept, elle te donne un conseil chaque jour. Huit, elle parle dans plus de quarante langues. Neuf, elle scanne ton téléphone. Dix, elle te donne la police et le service secret de tous les pays. Onze, elle te fait gagner avec le Premium deux cents francs par jour, mille cinq cents par semaine, six mille par mois. Et le clignotant contient tout. Et le mode nuit jour est automatique."); }
-function parlerModeEmploi(){ parler("Voici comment utiliser. Colle le message suspect dans le détecteur. Vérifie le numéro. Si c est rouge et que ça clignote, n envoie pas d argent. Si tu veux envoyer de l argent, utilise le mode Gardien. Si tu as été arnaqué, signale et clique SOS Police. IA dedans. Mode nuit jour automatique."); }
+function parlerExplicationComplete(){ parler("Voici ce que l IA fait, IA dedans. Un, elle vérifie les messages et les liens. Deux, elle compte combien de fois un numéro a été signalé. Trois, elle t arrête avant d envoyer l argent avec le mode Gardien. Quatre, elle vérifie avant que tu rappelles un inconnu. Cinq, elle signale avec preuve, reçu et aide pour appeler la vraie police. Six, elle te donne le Top 10. Sept, elle te donne un conseil chaque jour. Huit, elle parle dans plus de quarante langues. Neuf, elle scanne ton téléphone. Dix, elle te donne les numéros utiles de police de tous les pays. Onze, elle te fait gagner avec le Premium deux cents francs par jour, mille cinq cents par semaine, six mille par mois. Et le clignotant contient tout. Et le mode nuit jour est automatique."); }
+function parlerModeEmploi(){ parler("Voici comment utiliser. Colle le message suspect dans le détecteur. Vérifie le numéro. Si c est rouge et que ça clignote, n envoie pas d argent. Si tu veux envoyer de l argent, utilise le mode Gardien. Si tu as été arnaqué, signale et appelle la vraie police. IA dedans. Mode nuit jour automatique."); }
 function parlerNuitJour(){ parler("Le mode nuit jour automatique, c est simple. Le matin de six heures à dix huit heures, l application met le mode jour, fond blanc, pour bien voir au soleil. Le soir de dix huit heures à six heures du matin, elle met le mode nuit, fond noir, pour ne pas fatiguer les yeux. Tu n as rien à faire, l IA regarde l heure toute seule et elle change toute seule. Tu peux aussi changer à la main si tu veux, et remettre en automatique."); }
 function parlerGardienExplication(){ parler("Le mode Gardien, c est ton protecteur avant d envoyer l argent. IA dedans. Tu mets combien, le numéro, et le nom. Si le numéro a été signalé, je te dis stop avec le clignotant complet."); }
 function parlerStats(){ parler("Voici tes statistiques. Tu as fait "+total+" scans. Tu as détecté "+arnaques+" arnaques. Tu as "+propres+" messages propres."); }
@@ -406,9 +406,9 @@ function parlerAvantAppelExplication(){ parler("Vérifier avant d appeler, c est
 function parlerDetecteurExplication(){ parler("Le détecteur IA, c est le cerveau de l appli. IA dedans. Tu colles un message, un lien ou un numéro. Il cherche les mots d arnaque. Si c est rouge, c est arnaque. Si c est orange, c est suspect. Si c est vert, c est propre. Et le clignotant te montre tout."); }
 function parlerCompteurExplication(){ parler("Le compteur, c est le nombre de fois qu un numéro a été signalé. Plus il est signalé, plus il apparaît dans le Top 10."); }
 function parlerSignalerExplication(){ parler("Pour signaler, mets le numéro signalé, ton numéro comme preuve, ton nom, la date, l heure, le jour, son message, le montant et ton pays. Ensuite clique signaler. Le clignotant va montrer tout ton rapport."); }
-function parlerCertificatExplication(){ parler("Le certificat KF, c est ta preuve de signalement. Il y a le numéro signalé, ton numéro, la date, l heure, le jour, le montant."); }
+function parlerCertificatExplication(){ parler("Le reçu de signalement, c est ta preuve que tu as signalé. Il y a le numéro signalé, ton numéro, la date, l heure, le jour, le montant. Attention, ce n est pas un papier de police."); }
 function parlerScanExplication(){ parler("Le scan, c est pour vérifier ton téléphone. IA dedans. Je vérifie de zéro à cent pour cent s il y a un virus."); }
-function parlerPoliceExplication(){ parler("La police et le service secret, c est pour savoir qui appeler. Chaque pays a son indicatif, son numéro de police, et son service secret."); }
+function parlerPoliceExplication(){ parler("Les numéros utiles, c est pour savoir qui appeler. Chaque pays a son indicatif et son numéro de police et d urgence."); }
 function parlerIndicatif(){ let v=document.getElementById('pays').value; if(!v){ parler("Choisis d abord un pays."); return; } parler(v); }
 function parlerArgentExplication(){ parler("Pour protéger ton argent, vérifie toujours le nom avant d envoyer. Ne donne jamais ton code secret, ton OTP, ton PIN."); }
 function parlerHistorique(){ parler("Voici ton historique. "+document.getElementById('history').innerText); }
@@ -441,7 +441,7 @@ function checkScam(){
   box.style.display='block'; document.getElementById('actionBtns').style.display='flex'; total++;
   if(trouves.length>=2){
     arnaques++; box.style.background='#ef4444'; box.style.color='white'; box.innerHTML='🚨 IA DEDANS : ATTENTION ARNAQUE !<br>Mots : '+trouves.slice(0,6).join(', ')+infoCompteur+'<br><br>📅 '+info.jour+' '+info.date+'<br>🕐 '+info.heure;
-    afficherClignotantComplet('ATTENTION ARNAQUE ! IA DEDANS A DÉTECTÉ FAUX !', '💬 Message vérifié : '+orig.substring(0,120)+'<br>🔍 Mots détectés par IA : '+trouves.slice(0,6).join(', ')+infoCompteur+'<br>📱 Numéro à vérifier : '+(document.getElementById('numAVerifier').value||'Pas mis')+'<br>💰 Ne pas envoyer d argent !<br>🔒 Ne pas donner ton code OTP / PIN !<br>🚨 Signale en bas + SOS Police !');
+    afficherClignotantComplet('ATTENTION ARNAQUE ! IA DEDANS A DÉTECTÉ FAUX !', '💬 Message vérifié : '+orig.substring(0,120)+'<br>🔍 Mots détectés par IA : '+trouves.slice(0,6).join(', ')+infoCompteur+'<br>📱 Numéro à vérifier : '+(document.getElementById('numAVerifier').value||'Pas mis')+'<br>💰 Ne pas envoyer d argent !<br>🔒 Ne pas donner ton code OTP / PIN !<br>🚨 Signale en bas + Appelle la vraie police !');
     lastResult='🚨 ARNAQUE IA FAUX - '+info.full+' : '+orig; parlerArnaque(); addHistory('🚨 IA FAUX - '+orig.substring(0,60));
   } else if(trouves.length==1){
     arnaques++; box.style.background='#f59e0b'; box.style.color='white'; box.innerHTML='⚠️ SUSPECT ! '+trad.suspect+'<br>📅 '+info.jour+' '+info.date+'<br>🕐 '+info.heure;
@@ -457,7 +457,7 @@ function copyResult(){ if(!lastResult){parler("Vérifie d abord un message.");al
 function shareResult(){ if(!lastResult){parler("Vérifie d abord un message.");alert('Vérifie d abord');return;} parler("Je partage le résultat."); if(navigator.share){ navigator.share({text:lastResult+' - Vérifié avec l appli KOUAME FELIX'}); } else { alert(lastResult); } }
 function shareApp(){ parler("Je partage l application Anti-Arnaque de Kouame Felix."); if(navigator.share){ navigator.share({title:'KOUAME FELIX Anti-Arnaque', text:'Télécharge l appli Anti-Arnaque de KOUAME FELIX !', url:location.href}); } else { alert('Partage ce lien : '+location.href); } }
 function showSecret(){ let v=document.getElementById('pays').value; document.getElementById('secretRes').innerText=v?'📞 '+v:''; if(v) parler("Voici l indicatif et le numéro de police pour ce pays. "+v); }
-function showSecretService(){ let v=document.getElementById('paysSecret').value; document.getElementById('secretServiceRes').innerText=v?v:'Choisis un pays'; if(v) parler("Voici le service secret de ce pays. "+v); }
+function showSecretService(){ let v=document.getElementById('paysSecret').value; document.getElementById('secretServiceRes').innerText=v?v:'Choisis un pays'; if(v) parler("Voici les numéros utiles de ce pays. "+v); }
 function parlerSecretService(){ let v=document.getElementById('paysSecret').value; if(!v){ parler("Choisis d abord un pays"); return; } parler(v); }
 function startScan(){ let p=document.getElementById('progress'); let bar=document.getElementById('bar'); let txt=document.getElementById('scanText'); p.style.display='block'; parler(getTrad().scan); let i=0; let inter=setInterval(()=>{ i+=10; bar.style.width=i+'%'; bar.innerText=i+'%'; txt.innerText='Scan en cours... '+i+'%'; if(i>=100){clearInterval(inter); let info=getDateHeureJour(); txt.innerText='✅ SCAN TERMINÉ - '+info.full; parler(getTrad().scanOk+" Scan terminé, ton téléphone est propre."); total++; updateStats(); addHistory('🦠 SCAN - Propre ✅'); } },300); }
 function clearHistory(){ document.getElementById('history').innerHTML='<p class="small">Historique effacé.</p>'; parler("Historique effacé."); }
@@ -471,10 +471,10 @@ function signalerArnaqueur(){
   let dateFinale=dateChoisie||info.dateISO; let heureFinale=heureChoisie||info.timeISO; let jourFinal=jourChoisi==='auto'?info.jour:jourChoisi;
   rapportText="🚨 SIGNALEMENT - KOUAME FELIX\n\n📅 DATE : "+dateFinale+"\n📆 JOUR : "+jourFinal+"\n🕐 HEURE : "+heureFinale+"\n📅 Signalement : "+info.full+"\n\n🎭 Type d arnaque : "+typeA+"\n📱 Numéro signalé : "+num+"\n⚠️ Ce numéro a été signalé "+baseNumeros[num]+" fois !\n👤 Victime (Preuve) : "+numV+"\n👤 Nom : "+(nomV||"Non donné")+"\n🌍 Pays : "+paysS+"\n💬 Message / Lien : "+(msgA||"Pas de message")+"\n💰 Montant : "+(montant||"0F");
   let box=document.getElementById('rapport'); box.style.display='block'; box.innerHTML="✅ SIGNALEMENT PRÊT !<br><br>🎭 "+typeA+"<br>📅 "+dateFinale+"<br>📆 "+jourFinal+"<br>🕐 "+heureFinale+"<br>📱 "+num+"<br>🔴 Ce numéro a été signalé <b>"+baseNumeros[num]+" fois</b> !<br>👤 "+numV+"<br>🌍 "+paysS+"<br>💰 "+(montant||"0F"); document.getElementById('btnRapport').style.display='flex'; total++; arnaques++; updateStats(); addHistory('🚨 SIGNALÉ : '+num+' - '+baseNumeros[num]+' fois - '+typeA);
-  afficherClignotantComplet('SIGNALEMENT ENREGISTRÉ ! IA DEDANS', '🎭 Type : '+typeA+'<br>📱 Numéro signalé : '+num+'<br>🔴 Ce numéro a été signalé <b>'+baseNumeros[num]+' fois</b> !<br>👤 Victime Preuve : '+numV+'<br>👤 Nom : '+(nomV||'Non donné')+'<br>🌍 Pays : '+paysS+'<br>💬 Message : '+(msgA||'Pas de message')+'<br>💰 Montant : '+(montant||'0F')+'<br>📅 Date : '+dateFinale+'<br>📆 Jour : '+jourFinal+'<br>🕐 Heure : '+heureFinale+'<br><br>✅ Rapport prêt ! Clique SOS Police ou Certificat en bas !');
+  afficherClignotantComplet('SIGNALEMENT ENREGISTRÉ ! IA DEDANS', '🎭 Type : '+typeA+'<br>📱 Numéro signalé : '+num+'<br>🔴 Ce numéro a été signalé <b>'+baseNumeros[num]+' fois</b> !<br>👤 Victime Preuve : '+numV+'<br>👤 Nom : '+(nomV||'Non donné')+'<br>🌍 Pays : '+paysS+'<br>💬 Message : '+(msgA||'Pas de message')+'<br>💰 Montant : '+(montant||'0F')+'<br>📅 Date : '+dateFinale+'<br>📆 Jour : '+jourFinal+'<br>🕐 Heure : '+heureFinale+'<br><br>✅ Rapport prêt ! Clique Appeler la vraie police ou Reçu en bas !');
   parler('Signalement enregistré. IA dedans. Type : '+typeA+'. Ce numéro a été signalé '+baseNumeros[num]+' fois. Ton rapport est prêt. Le clignotant montre tout.');
 }
-function copierRapport(){ if(!rapportText){parler("Signale d abord un numéro.");alert('Signale d abord');return;} navigator.clipboard.writeText(rapportText); parler("Rapport copié. Certificat copié."); alert('Rapport copié !'); }
+function copierRapport(){ if(!rapportText){parler("Signale d abord un numéro.");alert('Signale d abord');return;} navigator.clipboard.writeText(rapportText); parler("Rapport copié. Reçu copié."); alert('Rapport copié !'); }
 function partagerRapport(){ if(!rapportText){parler("Signale d abord un numéro.");alert('Signale d abord');return;} parler("Je partage le rapport sur WhatsApp."); window.open("https://wa.me/?text="+encodeURIComponent(rapportText),'_blank'); }
 function majCommunaute(){ let totalBloques=0; Object.values(baseNumeros).forEach(v=>{ totalBloques+=v; }); let el=document.getElementById('cCommunaute'); if(el) el.innerText=totalBloques; }
 function parlerCommunaute(){ majCommunaute(); let totalBloques=0; Object.values(baseNumeros).forEach(v=>{ totalBloques+=v; }); parler("Bravo communauté ! Déjà "+totalBloques+" signalements par la communauté ! Continue à signaler !"); }
@@ -494,8 +494,8 @@ function imprimerCertificat(){
   let box=document.getElementById('certificatBox');
   box.style.display='block';
   let photoHTML=document.getElementById('previewImg') && document.getElementById('previewImg').src ? '<br><img src="'+document.getElementById('previewImg').src+'" style="width:100%;max-width:300px;border-radius:12px;">' : '';
-  box.innerHTML='<h3>📜 CERTIFICAT DE SIGNALEMENT - KF</h3><p><b>KOUAME FELIX - IA Anti-Arnaque PRO</b></p><p><b>Type d arnaque : '+typeA+'</b></p><p>'+rapportText.replace(/\n/g,'<br>')+'</p>'+photoHTML+'<p>✅ Signalement enregistré - En cours de vérification - '+info.full+'</p><p>Numéro du certificat : CERT-'+Date.now()+'</p><p>Signature : ___________________</p>';
-  parler("Certificat prêt. Type : "+typeA+". J ouvre l imprimante.");
+  box.innerHTML='<h3>📜 REÇU DE SIGNALEMENT - CE N EST PAS UN PAPIER DE POLICE</h3><p><b>KOUAME FELIX - IA Anti-Arnaque PRO</b></p><p><b>Type d arnaque : '+typeA+'</b></p><p>'+rapportText.replace(/\n/g,'<br>')+'</p>'+photoHTML+'<p>✅ Signalement enregistré - En cours de vérification - '+info.full+'</p><p>Numéro du reçu : RECU-'+Date.now()+'</p><p>⚠️ Cette appli n est pas la police.</p><p>Signature : ___________________</p>';
+  parler("Reçu prêt. Type : "+typeA+". J ouvre l imprimante.");
   setTimeout(function(){ window.print(); },800);
 }
 function enregistrerPDF(){
