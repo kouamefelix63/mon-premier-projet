@@ -729,56 +729,71 @@ document.getElementById('typeArnaque').addEventListener('change', function(){ pa
 </script>
 
 
-<!-- ===== SECTION PREMIUM - CODE D'ABORD CHEZ FELIX ===== -->
-<div id="premium" style="padding:20px; background:#fff3cd; border-radius:15px; text-align:center;">
-  <h2>⭐ PASSER PREMIUM ⭐</h2>
-  <p>1. Paie d'abord sur Wave / Orange Money<br>2. Demande ton code, Félix va vérifier et te l'envoyer</p>
-  <h3>1. Demander mon code</h3>
-  <form onsubmit="demanderCode(event)">
-    <input id="nomClient" placeholder="Ton nom" required style="padding:10px; width:80%; margin:5px;"><br>
-    <select id="duree" style="padding:10px; width:85%; margin:5px;">
-      <option value="1 semaine - 200F">1 semaine - 200F</option>
-      <option value="1 mois - 1500F">1 mois - 1500F</option>
-      <option value="6 mois - 6000F">6 mois - 6000F</option>
-    </select><br>
-    <button type="submit" style="padding:12px 20px; background:#007bff; color:white; border:none; border-radius:10px;">Demander mon code</button>
-  </form>
-  <p id="messageDemande" style="font-weight:bold;"></p>
-  <hr>
-  <h3>2. J'ai reçu mon code de Félix</h3>
-  <input id="codeClient" placeholder="Mets ton code ici Ex: ANTI-XXXX" style="padding:10px; width:80%;">
-  <br><br>
-  <button onclick="verifierCode()" style="padding:12px 20px; background:#000; color:white; border:none; border-radius:10px;">Débloquer Premium</button>
-  <p id="resultatCode"></p>
-</div>
+
+
+<!-- ===== SECTION PREMIUM - CODE D'ABORD CHEZ FELIX - MAIL ===== -->
 <script>
-let codesValides = JSON.parse(localStorage.getItem("mesCodes") || "[]");
-function demanderCode(e){
-  e.preventDefault();
-  let nom = document.getElementById("nomClient").value;
-  let duree = document.getElementById("duree").value;
-  let lettres = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-  let nouveau = "ANTI-";
-  for(let i=0; i<4; i++){ nouveau += lettres[Math.floor(Math.random()*lettres.length)]; }
-  codesValides.push(nouveau);
-  localStorage.setItem("mesCodes", JSON.stringify(codesValides));
-  let monEmail = "kouamefelixkonan63@gmail.com";
-  let sujet = "Nouvelle demande Premium - " + nom;
-  let message = "Bonjour Felix,\n\nNouvelle demande Premium !\n\nNom du client : " + nom + "\nIl veut : " + duree + "\n\nSON CODE EST : " + nouveau + "\n\nVerifie son paiement Wave / Orange Money, puis envoie-lui ce code pour debloquer.\n\nMerci !";
-  window.location.href = "mailto:" + monEmail + "?subject=" + encodeURIComponent(sujet) + "&body=" + encodeURIComponent(message);
-  document.getElementById("messageDemande").innerHTML = "✅ Demande envoyée à Félix !<br>Paie maintenant sur Wave / Orange Money, puis attends que Félix t'envoie ton code par email.<br>Ne ferme pas cette page.";
+let MAIL_FELIX = "kouamefelixkonan63@gmail.com";
+let paramsPremium = new URLSearchParams(window.location.search);
+if(paramsPremium.get("felix")=="1"){
+  let b=document.getElementById("blocPremium"); if(b) b.style.display="none";
+  let f=document.getElementById("felixPage"); if(f){f.style.display="block"; f.scrollIntoView();}
 }
-function verifierCode(){
-  let code = document.getElementById("codeClient").value.trim().toUpperCase();
-  if(codesValides.includes(code)){
-    codesValides = codesValides.filter(c => c !== code);
-    localStorage.setItem("mesCodes", JSON.stringify(codesValides));
-    document.getElementById("resultatCode").innerHTML = "✅ PREMIUM DÉBLOQUÉ ! Bienvenue !";
-    alert("Premium débloqué !");
-  } else {
-    document.getElementById("resultatCode").innerHTML = "❌ Code invalide. Attends le code que Félix va t'envoyer.";
+if(paramsPremium.get("unlock")){
+  let codeUnlock = paramsPremium.get("unlock");
+  if(codeUnlock.endsWith("-OK")){
+    document.getElementById("formDemandePremium").style.display="none";
+    document.getElementById("attentePremium").style.display="none";
+    document.getElementById("debloquePremium").style.display="block";
+    document.getElementById("premiumStatus").innerText="Statut : ✅ Premium Débloqué";
   }
 }
+function demanderPremium(){
+  let nom = document.getElementById("nomPremium").value;
+  let email = document.getElementById("emailPremium").value;
+  let choix = document.getElementById("choixPremium").value;
+  if(!nom){alert("Mets ton nom d'abord");return;}
+  if(!email){alert("Mets ton mail d'abord");return;}
+  let id = Math.floor(1000 + Math.random()*9000).toString();
+  document.getElementById("formDemandePremium").style.display="none";
+  document.getElementById("attentePremium").style.display="block";
+  document.getElementById("idDemandePremium").innerText = id;
+  document.getElementById("infoDemandePremium").innerText = nom + " - Demande de " + choix;
+  localStorage.setItem("aidys_id", id);
+  localStorage.setItem("aidys_nom", nom);
+  localStorage.setItem("aidys_email", email);
+}
+function envoyerMailPremium(){
+  let nom = localStorage.getItem("aidys_nom")||"";
+  let email = localStorage.getItem("aidys_email")||"";
+  let id = localStorage.getItem("aidys_id")||"";
+  let choix = document.getElementById("choixPremium").value;
+  let sujet = "Demande Premium - " + nom + " - N° " + id;
+  let corps = "Bonjour Félix, J'ai fait une demande Premium. Nom: " + nom + " Mon mail: " + email + " Choix: " + choix + " Mon N°: " + id + " J'ai payé. Merci de valider.";
+  window.location.href = "mailto:" + MAIL_FELIX + "?subject=" + encodeURIComponent(sujet) + "&body=" + corps;
+}
+function validerFelix(){
+  let id = document.getElementById("idFelix").value;
+  if(!id){alert("Mets le N° de demande");return;}
+  let lien = window.location.origin + window.location.pathname + "?unlock=" + id + "-OK";
+  document.getElementById("lienFelix").style.display="block";
+  document.getElementById("lienGenere").value = lien;
+}
+function copierLienFelix(){
+  let l = document.getElementById("lienGenere");
+  l.select(); document.execCommand("copy");
+  alert("Lien copié !");
+}
+function envoyerLienParMail(){
+  let emailClient = document.getElementById("emailFelixClient").value;
+  let lien = document.getElementById("lienGenere").value;
+  if(!emailClient){alert("Mets le mail du client");return;}
+  let sujet = "Ton Premium est validé - Clique pour débloquer";
+  let corps = "Bonjour, J'ai dit OK VALIDÉ. Ton paiement est confirmé. Clique sur ce lien pour débloquer : " + lien;
+  window.location.href = "mailto:" + emailClient + "?subject=" + encodeURIComponent(sujet) + "&body=" + corps;
+}
+function entrerPremium(){ alert("Bienvenue en Premium !"); }
+function buyPremium(type){ demanderPremium(); }
 </script>
 
 
