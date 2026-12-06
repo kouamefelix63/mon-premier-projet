@@ -729,49 +729,44 @@ document.getElementById('typeArnaque').addEventListener('change', function(){ pa
 </script>
 
 
-
-
-<!-- ===== SECTION PREMIUM - SANS WHATSAPP ===== -->
+<!-- ===== SECTION PREMIUM - CODE D'ABORD CHEZ FELIX ===== -->
 <div id="premium" style="padding:20px; background:#fff3cd; border-radius:15px; text-align:center;">
   <h2>⭐ PASSER PREMIUM ⭐</h2>
-  <p>Choisis comment payer :</p>
-  <h3>1. Payer par Email</h3>
-  <form onsubmit="envoyerEmail(event)">
+  <p>1. Paie d'abord sur Wave / Orange Money<br>2. Demande ton code, Félix va vérifier et te l'envoyer</p>
+  <h3>1. Demander mon code</h3>
+  <form onsubmit="demanderCode(event)">
     <input id="nomClient" placeholder="Ton nom" required style="padding:10px; width:80%; margin:5px;"><br>
     <select id="duree" style="padding:10px; width:85%; margin:5px;">
       <option value="1 semaine - 200F">1 semaine - 200F</option>
       <option value="1 mois - 1500F">1 mois - 1500F</option>
       <option value="6 mois - 6000F">6 mois - 6000F</option>
     </select><br>
-    <button type="submit" style="padding:12px 20px; background:#007bff; color:white; border:none; border-radius:10px;">Envoyer ma demande</button>
+    <button type="submit" style="padding:12px 20px; background:#007bff; color:white; border:none; border-radius:10px;">Demander mon code</button>
   </form>
-  <p style="font-size:12px;">Je te réponds avec les infos pour payer Wave / Orange Money.</p>
+  <p id="messageDemande" style="font-weight:bold;"></p>
   <hr>
-  <h3>2. J'ai déjà un code</h3>
+  <h3>2. J'ai reçu mon code de Félix</h3>
   <input id="codeClient" placeholder="Mets ton code ici Ex: ANTI-XXXX" style="padding:10px; width:80%;">
   <br><br>
   <button onclick="verifierCode()" style="padding:12px 20px; background:#000; color:white; border:none; border-radius:10px;">Débloquer Premium</button>
   <p id="resultatCode"></p>
 </div>
-<div style="margin-top:30px; padding:20px; background:#eee; border-radius:15px; text-align:center;">
-  <h3>🔒 ADMIN - Juste pour Félix</h3>
-  <input id="mdpAdmin" type="password" placeholder="Mot de passe secret" style="padding:10px; width:80%;"><br><br>
-  <button onclick="genererCode()" style="padding:12px 20px; background:#ff0000; color:white; border:none; border-radius:10px;">+ GÉNÉRER UN NOUVEAU CODE</button>
-  <p id="nouveauCode" style="font-weight:bold; font-size:20px;"></p>
-  <p id="listeCodes" style="font-size:13px;"></p>
-</div>
 <script>
-let MOT_DE_PASSE = "felix2026";
 let codesValides = JSON.parse(localStorage.getItem("mesCodes") || "[]");
-function envoyerEmail(e){
+function demanderCode(e){
   e.preventDefault();
   let nom = document.getElementById("nomClient").value;
   let duree = document.getElementById("duree").value;
+  let lettres = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  let nouveau = "ANTI-";
+  for(let i=0; i<4; i++){ nouveau += lettres[Math.floor(Math.random()*lettres.length)]; }
+  codesValides.push(nouveau);
+  localStorage.setItem("mesCodes", JSON.stringify(codesValides));
   let monEmail = "kouamefelixkonan63@gmail.com";
-  let sujet = "Je veux Premium Anti-Arnaque";
-  let message = "Bonjour, je suis " + nom + ", je veux : " + duree;
+  let sujet = "Nouvelle demande Premium - " + nom;
+  let message = "Bonjour Felix,\n\nNouvelle demande Premium !\n\nNom du client : " + nom + "\nIl veut : " + duree + "\n\nSON CODE EST : " + nouveau + "\n\nVerifie son paiement Wave / Orange Money, puis envoie-lui ce code pour debloquer.\n\nMerci !";
   window.location.href = "mailto:" + monEmail + "?subject=" + encodeURIComponent(sujet) + "&body=" + encodeURIComponent(message);
-  alert("Merci " + nom + " ! Envoie l'email, je te réponds vite !");
+  document.getElementById("messageDemande").innerHTML = "✅ Demande envoyée à Félix !<br>Paie maintenant sur Wave / Orange Money, puis attends que Félix t'envoie ton code par email.<br>Ne ferme pas cette page.";
 }
 function verifierCode(){
   let code = document.getElementById("codeClient").value.trim().toUpperCase();
@@ -781,20 +776,11 @@ function verifierCode(){
     document.getElementById("resultatCode").innerHTML = "✅ PREMIUM DÉBLOQUÉ ! Bienvenue !";
     alert("Premium débloqué !");
   } else {
-    document.getElementById("resultatCode").innerHTML = "❌ Code invalide ou déjà utilisé. Paie d'abord pour recevoir un code.";
+    document.getElementById("resultatCode").innerHTML = "❌ Code invalide. Attends le code que Félix va t'envoyer.";
   }
 }
-function genererCode(){
-  let mdp = document.getElementById("mdpAdmin").value;
-  if(mdp !== MOT_DE_PASSE){ alert("Mot de passe faux !"); return; }
-  let lettres = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-  let nouveau = "ANTI-";
-  for(let i=0; i<4; i++){ nouveau += lettres[Math.floor(Math.random()*lettres.length)]; }
-  codesValides.push(nouveau);
-  localStorage.setItem("mesCodes", JSON.stringify(codesValides));
-  document.getElementById("nouveauCode").innerHTML = "Nouveau code : " + nouveau + " <br> Copie et envoie-le au client qui a payé !";
-  document.getElementById("listeCodes").innerHTML = "Codes en attente : " + codesValides.join(", ");
-}
-</script> 
+</script>
+
+
 </body>
 </html>
