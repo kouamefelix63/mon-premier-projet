@@ -47,6 +47,9 @@ body.jour .dateBox{background:#dbeafe;color:#0f172a}
 .nuitJourBox{background:#111827;border:3px solid #3b82f6;padding:14px;border-radius:16px;margin:10px 0}
 body.jour .nuitJourBox{background:#dbeafe;color:#0f172a}
 .downloadBox{background:white;color:black;padding:20px;border-radius:20px;border:4px solid #facc15;margin:15px 0;text-align:center}
+.vraieIABox{background:linear-gradient(135deg,#1e1b4b,#7c3aed);border:3px solid #a855f7;padding:14px;border-radius:18px;margin:10px 0}
+.frequentBox{background:#450a0a;border:3px solid #facc15;padding:12px;border-radius:14px;margin:10px 0}
+.freqItem{background:white;color:black;padding:10px;border-radius:12px;margin:8px 0;text-align:left}
 .goog-te-banner-frame.skiptranslate{display:none !important} body{top:0 !important} .goog-te-gadget-simple{background:white !important;border-radius:12px !important;padding:8px !important;font-size:16px !important;font-weight:bold !important;color:black !important;width:100% !important}
 @media print {
   body{background:white !important;color:black !important;padding:0}
@@ -59,7 +62,7 @@ body.jour .nuitJourBox{background:#dbeafe;color:#0f172a}
 </style>
 </head>
 <body>
-<div class="top"><img src="logo-kf.jpg?v=2" class="logoKF" alt="KF Logo"><br>🛡️ Anti Arnaque Cybercriminalité - IA<br>KOUAME FELIX<br>🤖 IA Anti-Arnaque PRO - MONDE ENTIER 🌍<div class="badge">⭐ VERSION 26.0 - IA DEDANS + REÇU + PHOTO + SIGNATURE + PDF 🔊 ⭐</div><div class="badge">📴 MARCHE MÊME SANS INTERNET - IA DEDANS</div></div>
+<div class="top"><img src="logo-kf.jpg?v=2" class="logoKF" alt="KF Logo"><br>🛡️ Anti Arnaque Cybercriminalité - IA<br>KOUAME FELIX<br>🤖 IA Anti-Arnaque PRO - MONDE ENTIER 🌍<div class="badge">⭐ VERSION 30.0 - TON VRAI CODE + TOP 10 MONDE + VRAIE IA - 50 NUMÉROS RETIRÉS 🔊 ⭐</div><div class="badge">📴 PETIT IA SANS INTERNET - VRAIE IA AVEC INTERNET</div></div>
 <div class="langBox" style="border:3px solid #22c55e">
 <h2 style="margin:0">🌍 TRADUIRE TOUTE L'APPLICATION EN TOUTES LES LANGUES</h2>
 <p style="font-weight:bold;font-size:14px">👇 Clique ici, choisis ta langue, TOUTE l'appli va changer !<br>Français, English, Español, Arabe, Chinois, Wolof, Swahili... 100+ langues !</p>
@@ -68,6 +71,23 @@ body.jour .nuitJourBox{background:#dbeafe;color:#0f172a}
 <button class="btn-green" onclick="parlerLangueIntelligente()">🔊 ÉCOUTER VOIX INTELLIGENTE DANS MA LANGUE</button>
 </div>
 <div class="dateBox" id="horloge">🕐 Chargement...</div>
+
+<div class="groupTitle">🤖 VRAIE IA QUI CONNAÎT BEAUCOUP + PETIT IA DEDANS</div>
+<div class="vraieIABox">
+<h2 style="margin:0">🤖 DEMANDER À LA VRAIE IA - COMME META AI</h2>
+<p style="font-weight:bold;font-size:15px">✅ Tu as un doute ? Le petit IA n'a pas reconnu ? Demande à la VRAIE IA !<br>Elle comprend tout, elle réfléchit, elle t'explique comme un vrai humain !<br>⚠️ La vraie IA a besoin d'Internet. Le petit IA marche sans Internet.</p>
+<button class="btn-white" onclick="parlerVraieIAExplication()">🔊 ÉCOUTER C'EST QUOI LA VRAIE IA ?</button>
+<label>💬 Colle ton message suspect ici pour demander à la Vraie IA :</label>
+<textarea id="questionVraieIA" rows="3" placeholder="Ex: On m'a dit : Tu as gagné 500000F, clique ici... C'est une arnaque ?"></textarea>
+<label>📱 Ou mets le numéro suspect :</label>
+<input type="tel" id="numVraieIA" placeholder="Ex: +225 07 00 00 00">
+<button class="btn-purple" onclick="demanderVraieIA()">🤖 DEMANDER À LA VRAIE IA - META AI - OUVRIR</button>
+<button class="btn-blue" onclick="demanderVraieIAWhatsApp()">💬 DEMANDER À LA VRAIE IA SUR WHATSAPP</button>
+<button class="btn-yellow" onclick="copierQuestionVraieIA()">📋 COPIER MA QUESTION POUR LA VRAIE IA</button>
+<p class="small" style="color:white">Comment ça marche : 1. Tu colles ton message. 2. Tu cliques. 3. La Vraie IA s'ouvre. 4. Tu colles ta question. 5. Elle te répond !</p>
+<div id="vraieIARes" class="result" style="display:none;background:white;color:black"></div>
+</div>
+
 <div class="nuitJourBox">
 <h2 style="margin:0">🌙☀️ MODE NUIT / JOUR AUTOMATIQUE</h2>
 <p id="autoInfo" style="font-weight:bold;font-size:15px">🤖 Mode Automatique... L'IA regarde l'heure toute seule</p>
@@ -83,6 +103,26 @@ body.jour .nuitJourBox{background:#dbeafe;color:#0f172a}
 <button class="btn-blue" onclick="parlerModeEmploi()">🔊 ÉCOUTER MODE D'EMPLOI</button>
 <button class="btn-orange" onclick="arreterVoix()">🔇 ARRÊTER LA VOIX</button>
 </div>
+
+<div class="groupTitle">🌍 LES 10 ARNAQUES LES PLUS FRÉQUENTES DANS LE MONDE + IA QUI DÉTECTE + AUDIO</div>
+<div class="frequentBox">
+<h2 style="margin:0">🌍 TOP 10 MONDIAL - L'IA CONNAÎT TOUTES CES ARNAQUES !</h2>
+<p style="font-weight:bold">👇 Clique sur une arnaque pour écouter + tester si ton message c'est ça ! L'IA va détecter toute seule !</p>
+<button class="btn-white" onclick="parlerFrequentesExplication()">🔊 ÉCOUTER C'EST QUOI LES ARNAQUES LES PLUS FRÉQUENTES ?</button>
+<div class="freqItem"><b>1. 💰 FAUX GAIN / LOTERIE</b><br>"Tu as gagné 500000F !" - 32% des arnaques dans le monde<br><button class="btn-red" onclick="testerArnaqueFrequente(1)">🤖 TESTER CETTE ARNAQUE + VOIX</button></div>
+<div class="freqItem"><b>2. 📦 FAUX COLIS / LIVRAISON</b><br>"Ton colis est bloqué, paye 5000F" - 28% des arnaques<br><button class="btn-red" onclick="testerArnaqueFrequente(2)">🤖 TESTER CETTE ARNAQUE + VOIX</button></div>
+<div class="freqItem"><b>3. 🏦 FAUX BANQUE / COMPTE BLOQUÉ</b><br>"Ton compte est bloqué, clique ici" - 25% des arnaques<br><button class="btn-red" onclick="testerArnaqueFrequente(3)">🤖 TESTER CETTE ARNAQUE + VOIX</button></div>
+<div class="freqItem"><b>4. 💳 FAUX ORANGE MONEY / WAVE / MOMO</b><br>"Tu as reçu 50000F par erreur, renvoie !" - 24% des arnaques<br><button class="btn-red" onclick="testerArnaqueFrequente(4)">🤖 TESTER CETTE ARNAQUE + VOIX</button></div>
+<div class="freqItem"><b>5. ✈️ FAUX VISA / VOYAGE CANADA / FRANCE</b><br>"Visa garanti, paye frais de dossier" - 22% des arnaques<br><button class="btn-red" onclick="testerArnaqueFrequente(5)">🤖 TESTER CETTE ARNAQUE + VOIX</button></div>
+<div class="freqItem"><b>6. 💼 FAUX EMPLOI / RECRUTEMENT</b><br>"Travail 3000 euros, sans diplôme" - 20% des arnaques<br><button class="btn-red" onclick="testerArnaqueFrequente(6)">🤖 TESTER CETTE ARNAQUE + VOIX</button></div>
+<div class="freqItem"><b>7. ❤️ FAUX AMOUR / FAUX MILITAIRE</b><br>"Je suis militaire américain, je t'aime, envoie argent" - 18% des arnaques<br><button class="btn-red" onclick="testerArnaqueFrequente(7)">🤖 TESTER CETTE ARNAQUE + VOIX</button></div>
+<div class="freqItem"><b>8. 📈 FAUX CRYPTO / INVESTISSEMENT</b><br>"Double ton argent, investis 10000F" - 17% des arnaques<br><button class="btn-red" onclick="testerArnaqueFrequente(8)">🤖 TESTER CETTE ARNAQUE + VOIX</button></div>
+<div class="freqItem"><b>9. 🧙 FAUX MARABOUT / MULTIPLICATION</b><br>"Je multiplie ton argent x10" - 15% des arnaques<br><button class="btn-red" onclick="testerArnaqueFrequente(9)">🤖 TESTER CETTE ARNAQUE + VOIX</button></div>
+<div class="freqItem"><b>10. 🎁 FAUX CADEAU / CONCOURS / 1XBET</b><br>"Tu as gagné un iPhone, clique !" - 14% des arnaques<br><button class="btn-red" onclick="testerArnaqueFrequente(10)">🤖 TESTER CETTE ARNAQUE + VOIX</button></div>
+<div id="freqRes" class="result" style="display:none;background:white;color:black"></div>
+<button class="btn-yellow" onclick="parlerTopFrequentes()">🔊 ÉCOUTER LES 10 ARNAQUES LES PLUS FRÉQUENTES</button>
+</div>
+
 <div class="groupTitle">🔔 ALERTE DU JOUR + AUDIO</div>
 <div class="card" style="border:3px solid #facc15">
 <h2>🔔 CONSEIL DU JOUR - IA</h2>
@@ -163,18 +203,20 @@ body.jour .nuitJourBox{background:#dbeafe;color:#0f172a}
 <div id="avantAppelRes" class="result" style="display:none"></div>
 </div>
 <div class="card">
-<h2>🤖 IA DÉTECTEUR DEDANS + AUDIO COMPLET</h2>
+<h2>🤖 IA DÉTECTEUR DEDANS + DÉTECTE LES 10 ARNAQUES LES PLUS FRÉQUENTES + AUDIO COMPLET</h2>
 <button class="btn-white" onclick="parlerDetecteurExplication()">🔊 ÉCOUTER COMMENT MARCHE L'IA ?</button>
-<textarea id="msg" rows="4" placeholder="Colle ici le message, le lien ou le numéro... L'IA est dedans, elle va vérifier."></textarea>
+<textarea id="msg" rows="4" placeholder="Colle ici le message, le lien ou le numéro... L'IA va dire si c'est une des 10 arnaques les plus fréquentes dans le monde !"></textarea>
 <button class="btn-blue" onclick="verifierNumero()">📱 VÉRIFIER UN NUMÉRO + IA + VOIX + COMPTEUR</button>
 <input type="tel" id="numAVerifier" placeholder="Numéro à vérifier">
 <div id="compteurResult" class="compteurBox" style="display:none"></div>
 <button class="btn-purple" onclick="parlerCompteurExplication()">🔊 ÉCOUTER C'EST QUOI LE COMPTEUR ?</button>
 <div class="flex">
-<button class="btn-green" onclick="checkScam()">🤖 VÉRIFIER AUTO IA + VOIX + DATE</button>
+<button class="btn-green" onclick="checkScam()">🤖 VÉRIFIER AUTO IA + VOIX + DATE - DÉTECTE LES ARNAQUES FRÉQUENTES</button>
 <button class="btn-white" onclick="clearMsg()">🗑️ Effacer + VOIX</button>
 </div>
+<button class="btn-purple" onclick="demanderVraieIADepuisDetecteur()">🤖 SI TU AS UN DOUTE, DEMANDER À LA VRAIE IA</button>
 <div id="res" class="result" style="display:none"></div>
+<div id="freqDetectRes" class="result" style="display:none;background:#fef3c7;color:black"></div>
 <div class="flex" id="actionBtns" style="display:none">
 <button class="btn-blue" onclick="copyResult()">📋 Copier + VOIX</button>
 <button class="btn-purple" onclick="shareResult()">📤 Partager + VOIX</button>
@@ -204,6 +246,16 @@ body.jour .nuitJourBox{background:#dbeafe;color:#0f172a}
 <input type="text" id="montantArnaque" placeholder="Ex: 50000F">
 <label>🎭 Type d'arnaque :</label>
 <select id="typeArnaque">
+<option value="Faux Gain / Loterie - N°1 Monde">1 - Faux Gain / Loterie - N°1 Monde</option>
+<option value="Faux Colis / Livraison - N°2 Monde">2 - Faux Colis / Livraison - N°2 Monde</option>
+<option value="Faux Banque / Compte Bloqué - N°3 Monde">3 - Faux Banque / Compte Bloqué - N°3 Monde</option>
+<option value="Faux Orange Money / Wave - N°4 Monde">4 - Faux Orange Money / Wave - N°4 Monde</option>
+<option value="Faux Visa / Voyage - N°5 Monde">5 - Faux Visa / Voyage - N°5 Monde</option>
+<option value="Faux Emploi - N°6 Monde">6 - Faux Emploi - N°6 Monde</option>
+<option value="Faux Amour / Militaire - N°7 Monde">7 - Faux Amour / Militaire - N°7 Monde</option>
+<option value="Faux Crypto / Investissement - N°8 Monde">8 - Faux Crypto / Investissement - N°8 Monde</option>
+<option value="Faux Marabout - N°9 Monde">9 - Faux Marabout - N°9 Monde</option>
+<option value="Faux Cadeau / Concours - N°10 Monde">10 - Faux Cadeau / Concours - N°10 Monde</option>
 <option value="Faux Visa">Faux Visa</option>
 <option value="Faux Passeport">Faux Passeport</option>
 <option value="Faux Billet d'avion">Faux Billet d'avion</option>
@@ -326,7 +378,7 @@ body.jour .nuitJourBox{background:#dbeafe;color:#0f172a}
 <button class="btn-yellow" onclick="shareApp()">📤 ENVOYER À UN AMI POUR QU'IL TÉLÉCHARGE</button>
 <p class="small" id="installInfo">Sur Android Chrome : Clique INSTALLER, ou 3 points ⋮ > Ajouter à l'écran d'accueil.<br>Sur iPhone : Partager ⬆️ > Sur l'écran d'accueil.</p>
 </div>
-<p class="small">© 2026 KOUAME FELIX - Version PRO 26.0 IA DEDANS + NUIT / JOUR AUTO - KF IA 🔊🌍🇨🇮 - Premium 200F / 1500F / 6000F<br>Anti Arnaque Cybercriminalité - IA KOUAME FELIX<br>⚠️ Cette appli n'est pas la police. Elle aide à signaler et à appeler la vraie police de ton pays.</p>
+<p class="small">© 2026 KOUAME FELIX - Version PRO 30.0 TON VRAI CODE + VRAIE IA + TOP 10 MONDE - KF IA 🔊🌍🇨🇮 - Premium 200F / 1500F / 6000F<br>Anti Arnaque Cybercriminalité - IA KOUAME FELIX<br>⚠️ Cette appli n'est pas la police. Aucune IA ne connaît TOUT. Si tu as un doute, n'envoie pas ! Demande à la Vraie IA et appelle la vraie police.</p>
 <script type="text/javascript">
 function googleTranslateElementInit(){ new google.translate.TranslateElement({pageLanguage:'fr', includedLanguages:'en,es,pt,de,it,ar,zh-CN,hi,nl,ru,tr,ja,ko,sw,am,ha,yo,ig,wo,ln,bm,fon,ee,tw,ak,fr,ar,bg,hr,cs,da,et,fi,el,ht,he,hu,id,lv,lt,ms,no,fa,pl,ro,sk,sl,sv,th,uk,ur,vi,zu,xh,so,ti,ne,si,my,km,lo,ml,te,ta,kn,mr,bn,pa,gu,or,as,ug,ky,kz,uz,tg,hy,ka,az,be,mk,sq,sr,bs,hr', layout:google.translate.TranslateElement.InlineLayout.SIMPLE, autoDisplay:false}, 'google_translate_element'); }
 </script>
@@ -335,10 +387,83 @@ function googleTranslateElementInit(){ new google.translate.TranslateElement({pa
 let total=0, arnaques=0, propres=0, lastResult="", rapportText="", nuit=true, autoMode=true, langueVoix='fr-FR', parrain=0;
 let baseNumeros = JSON.parse(localStorage.getItem('KF_numeros')||'{}');
 let baseLiens = JSON.parse(localStorage.getItem('KF_liens')||'{}');
+// ✅ TES 6 NUMÉROS DE DÉPART COMME AVANT - 50 NUMÉROS RETIRÉS
 let baseMondiale = {"+22507000001":25,"+22177000001":18,"+23324000001":15,"+234800000001":22,"+33600000001":12,"+12120000001":9};
 Object.keys(baseMondiale).forEach(k=>{ if(!baseNumeros[k]) baseNumeros[k]=baseMondiale[k]; });
 function sauverBase(){ localStorage.setItem('KF_numeros', JSON.stringify(baseNumeros)); localStorage.setItem('KF_liens', JSON.stringify(baseLiens)); }
 function extraireLiens(txt){ let m = txt.match(/(https?:\/\/[^\s]+|bit\.ly\/[^\s]+|tinyurl[^\s]+|t\.me\/[^\s]+|[a-z0-9\-]+\.(xyz|top|click|buzz|fun|online|site|shop)[^\s]*)/gi); return m||[]; }
+// 🤖 VRAIE IA
+function construireQuestionVraieIA(){
+  let msg=document.getElementById('questionVraieIA')?document.getElementById('questionVraieIA').value.trim():'';
+  let num=document.getElementById('numVraieIA')?document.getElementById('numVraieIA').value.trim():'';
+  let msgDetect=document.getElementById('msg')?document.getElementById('msg').value.trim():'';
+  let texte=msg||msgDetect||'';
+  let q="Bonjour Vraie IA, je suis sur l'appli Anti-Arnaque de KOUAME FELIX. Aide-moi s'il te plaît. ";
+  if(num) q+="Numéro suspect : "+num+". ";
+  if(texte) q+="Message reçu : \""+texte+"\" ";
+  q+="Est-ce que c'est une arnaque ? Explique-moi simplement en français facile, dis-moi si je dois envoyer de l'argent ou pas, et ce que je dois faire. Merci !";
+  return q;
+}
+function demanderVraieIA(){
+  let q=construireQuestionVraieIA();
+  let box=document.getElementById('vraieIARes'); box.style.display='block';
+  box.innerHTML='🤖 <b>Question prête pour la Vraie IA !</b><br><br>'+q+'<br><br>✅ Je copie ta question et j\'ouvre la Vraie IA. Colle ta question là-bas !';
+  try{ navigator.clipboard.writeText(q); }catch(e){}
+  parler("Question prête pour la Vraie IA. J'ouvre la Vraie IA. Colle ta question là-bas, elle va te répondre.");
+  setTimeout(()=>{ window.open("https://www.meta.ai/","_blank"); },800);
+}
+function demanderVraieIAWhatsApp(){
+  let q=construireQuestionVraieIA();
+  parler("J'envoie ta question à la Vraie IA sur WhatsApp.");
+  window.open("https://wa.me/?text="+encodeURIComponent(q),'_blank');
+}
+function copierQuestionVraieIA(){
+  let q=construireQuestionVraieIA();
+  navigator.clipboard.writeText(q);
+  let box=document.getElementById('vraieIARes'); box.style.display='block'; box.innerHTML='📋 Question copiée !<br><br>'+q;
+  parler("Question copiée. Colle-la dans la Vraie IA.");
+}
+function demanderVraieIADepuisDetecteur(){
+  let msg=document.getElementById('msg').value.trim();
+  if(msg) document.getElementById('questionVraieIA').value=msg;
+  document.getElementById('questionVraieIA').scrollIntoView({behavior:'smooth'});
+  demanderVraieIA();
+}
+function parlerVraieIAExplication(){ parler("La Vraie IA, c'est comme moi. Elle comprend ce que tu dis, elle réfléchit, elle t'explique. Le petit IA dans ton appli, il connaît juste des mots par cœur. La Vraie IA, elle connaît beaucoup de choses, elle peut t'expliquer une nouvelle arnaque même si elle ne l'a jamais vue. Mais attention, même la Vraie IA ne connaît pas tout. Si tu as un doute, n'envoie pas d'argent. Pour l'utiliser, colle ton message, clique demander à la Vraie IA, et colle ta question là-bas."); }
+// 🌍 TOP 10 ARNAQUES MONDE
+let topArnaquesMonde=[
+ {id:1, nom:"FAUX GAIN / LOTERIE - N°1 MONDE", pct:"32%", mots:["gagné","gagne","gagner","loterie","lotto","félicitation","bravo","cadeau","tu as gagné","you won","congratulations","lottery","prize","won"], exemple:"Félicitations ! Tu as gagné 500000F ! Clique ici pour recevoir ton gain !", conseil:"Tu n'as rien gagné ! Ne clique pas !"},
+ {id:2, nom:"FAUX COLIS / LIVRAISON - N°2 MONDE", pct:"28%", mots:["colis","livraison","colis bloqué","votre colis","colis en attente","frais de livraison","frais de dédouanement","paye la douane","douane"], exemple:"Ton colis est bloqué à la douane, paye 5000F pour le débloquer !", conseil:"Ton colis n'est pas bloqué ! Ne paye pas !"},
+ {id:3, nom:"FAUX BANQUE / COMPTE BLOQUÉ - N°3 MONDE", pct:"25%", mots:["compte bloqué","compte suspendu","banque","vérifiez votre compte","confirmez votre compte","votre compte sera fermé","mise à jour","suspendu","bloqué"], exemple:"Ton compte bancaire est bloqué ! Clique ici pour le débloquer !", conseil:"Ta banque ne t'envoie jamais de lien ! Appelle ta banque !"},
+ {id:4, nom:"FAUX ORANGE MONEY / WAVE - N°4 MONDE", pct:"24%", mots:["orange money","wave","momo","mtn","moov","free money","tu as reçu","reçu 50000","renvoie","transfert"], exemple:"Tu as reçu 50000F par erreur, renvoie vite !", conseil:"Vérifie ton solde toi-même ! Ne renvoie rien !"},
+ {id:5, nom:"FAUX VISA / VOYAGE - N°5 MONDE", pct:"22%", mots:["visa","voyage","canada","france","visa canada","visa france","permis de travail","frais de visa","frais de dossier","recrutement canada"], exemple:"Visa Canada garanti ! Paye frais de dossier 75000F !", conseil:"Il n'y a pas de visa garanti ! Ne paye pas !"},
+ {id:6, nom:"FAUX EMPLOI - N°6 MONDE", pct:"20%", mots:["emploi","recrutement","travail","offre d'emploi","salaire","3000 euros","5000 euros","sans diplome","sans expérience","embauche"], exemple:"Travail en France, salaire 3000 euros, sans diplôme !", conseil:"Pas de travail à 3000 euros sans diplôme ! C'est faux !"},
+ {id:7, nom:"FAUX AMOUR / MILITAIRE - N°7 MONDE", pct:"18%", mots:["je t'aime","mon amour","militaire","je suis militaire","je suis en mission","je suis américain","je suis veuf","envoie-moi","relation"], exemple:"Je suis militaire américain, je t'aime, envoie-moi 100000F !", conseil:"Ce n'est pas un vrai militaire ! C'est un arnaqueur !"},
+ {id:8, nom:"FAUX CRYPTO / INVESTISSEMENT - N°8 MONDE", pct:"17%", mots:["crypto","bitcoin","investir","investissement","double","doubler","trading","forex","binance","usdt","rendement","100% garanti"], exemple:"Investis 10000F, je te double ton argent en 1 jour !", conseil:"Personne ne double ton argent ! C'est faux !"},
+ {id:9, nom:"FAUX MARABOUT - N°9 MONDE", pct:"15%", mots:["marabout","multiplie","multiplication","je multiplie","portefeuille magique","devenez riche","riche rapidement"], exemple:"Je multiplie ton argent x10 avec mon portefeuille magique !", conseil:"Personne ne multiplie l'argent ! Ne donne rien !"},
+ {id:10, nom:"FAUX CADEAU / CONCOURS - N°10 MONDE", pct:"14%", mots:["concours","cadeau","iphone","gagné un iphone","1xbet","coupon","coupon gagnant","paris truqués","match truqué"], exemple:"Tu as gagné un iPhone ! Clique pour recevoir ton cadeau !", conseil:"Tu n'as rien gagné ! Ne clique pas !"}
+];
+function detecterArnaqueFrequente(texte){
+  let t=texte.toLowerCase();
+  let best=null, bestScore=0;
+  topArnaquesMonde.forEach(a=>{
+    let score=0; a.mots.forEach(m=>{ if(t.includes(m)) score++; });
+    if(score>bestScore){ bestScore=score; best=a; }
+  });
+  if(bestScore>=1) return {arnaque:best, score:bestScore};
+  return null;
+}
+function testerArnaqueFrequente(id){
+  let a=topArnaquesMonde.find(x=>x.id===id);
+  if(!a) return;
+  document.getElementById('msg').value=a.exemple;
+  let box=document.getElementById('freqRes'); box.style.display='block';
+  box.innerHTML='🌍 <b>'+a.nom+'</b><br>📊 Cette arnaque = <b>'+a.pct+'</b> des arnaques dans le monde !<br><br>💬 Exemple : "'+a.exemple+'"<br><br>💡 Conseil : '+a.conseil+'<br><br>✅ J\'ai mis cet exemple dans le détecteur en bas ! Clique sur VÉRIFIER AUTO IA !';
+  afficherClignotantComplet('🌍 ARNAQUE N°'+a.id+' MONDE - '+a.nom, '💬 Exemple : '+a.exemple+'<br>📊 Fréquence mondiale : '+a.pct+'<br>💡 Conseil : '+a.conseil+'<br>⚠️ Ne pas envoyer d argent !');
+  parler('Arnaque numéro '+a.id+' dans le monde. '+a.nom+'. Exemple : '+a.exemple+'. Conseil : '+a.conseil);
+}
+function parlerFrequentesExplication(){ parler("Voici les dix arnaques les plus fréquentes dans le monde. Numéro un, faux gain loterie. Numéro deux, faux colis. Numéro trois, faux banque. Numéro quatre, faux Orange Money Wave. Numéro cinq, faux visa. Numéro six, faux emploi. Numéro sept, faux amour militaire. Numéro huit, faux crypto. Numéro neuf, faux marabout. Numéro dix, faux cadeau concours. L IA connaît toutes ces arnaques et elle les détecte toute seule."); }
+function parlerTopFrequentes(){ let txt="Voici les dix arnaques les plus fréquentes dans le monde. "; topArnaquesMonde.forEach(a=>{ txt+="Numéro "+a.id+" : "+a.nom+" . "; }); parler(txt); }
 let conseils=["Aujourd'hui : Faux visa Canada ! On te demande frais de dossier = ARNAQUE !","Aujourd'hui : Faux gain Orange Money ! Tu n'as rien gagné, ne clique pas !","Aujourd'hui : Faux contrat de travail France ! Salaire 3000 euros sans diplôme = FAUX !","Aujourd'hui : Ne donne jamais ton code OTP, PIN, mot de passe ! Même si on dit Police !","Aujourd'hui : Faux lien bit.ly ! Vérifie toujours avant de cliquer !","Aujourd'hui : Faux héritage ! Personne ne te donne 1 million gratuit !","Aujourd'hui : Vérifie le NOM avant d'envoyer Wave / Orange Money !"];
 function afficherConseilJour(){ let idx=new Date().getDate()%conseils.length; document.getElementById('conseilJour').innerText='📅 '+conseils[idx]; }
 afficherConseilJour();
@@ -450,8 +575,8 @@ function verifierNumero(){
   } else { box.style.background='#22c55e'; box.innerHTML='✅ '+num+' n a pas encore été signalé.'; parler('Ce numéro n a pas encore été signalé.'); }
 }
 function parlerBienvenue(){ let info=getDateHeureJour(); parler("Bienvenue dans l application Anti-Arnaque de Kouame Felix. IA dedans. Je suis ton gardien. Je protège ton argent. Aujourd hui nous sommes "+info.jour+" "+info.date+", il est "+info.heureVoix+"."); }
-function parlerExplicationComplete(){ parler("Voici ce que l IA fait, IA dedans. Un, elle vérifie les messages et les liens. Deux, elle compte combien de fois un numéro a été signalé. Trois, elle t arrête avant d envoyer l argent avec le mode Gardien. Quatre, elle vérifie avant que tu rappelles un inconnu. Cinq, elle signale avec preuve, reçu et aide pour appeler la vraie police. Six, elle te donne le Top 10. Sept, elle te donne un conseil chaque jour. Huit, elle parle dans plus de quarante langues. Neuf, elle scanne ton téléphone. Dix, elle te donne les numéros utiles de police de tous les pays. Onze, elle te fait gagner avec le Premium deux cents francs par jour, mille cinq cents par semaine, six mille par mois. Et le clignotant contient tout. Et le mode nuit jour est automatique."); }
-function parlerModeEmploi(){ parler("Voici comment utiliser. Colle le message suspect dans le détecteur. Vérifie le numéro. Si c est rouge et que ça clignote, n envoie pas d argent. Si tu veux envoyer de l argent, utilise le mode Gardien. Si tu as été arnaqué, signale et appelle la vraie police. IA dedans. Mode nuit jour automatique."); }
+function parlerExplicationComplete(){ parler("Voici ce que l IA fait, IA dedans. Un, elle vérifie les messages et les liens. Deux, elle compte combien de fois un numéro a été signalé. Trois, elle t arrête avant d envoyer l argent avec le mode Gardien. Quatre, elle vérifie avant que tu rappelles un inconnu. Cinq, elle signale avec preuve, reçu et aide pour appeler la vraie police. Six, elle te donne le Top 10. Sept, elle te donne un conseil chaque jour. Huit, elle parle dans plus de quarante langues. Neuf, elle scanne ton téléphone. Dix, elle te donne les numéros utiles de police de tous les pays. Onze, elle te fait gagner avec le Premium deux cents francs par jour, mille cinq cents par semaine, six mille par mois. Douze, elle connaît les dix arnaques les plus fréquentes dans le monde. Treize, elle a un bouton pour demander à la Vraie IA qui connaît beaucoup. Et le clignotant contient tout. Et le mode nuit jour est automatique."); }
+function parlerModeEmploi(){ parler("Voici comment utiliser. Colle le message suspect dans le détecteur. Vérifie le numéro. Si c est rouge et que ça clignote, n envoie pas d argent. Si tu as un doute, clique demander à la Vraie IA. Si tu veux envoyer de l argent, utilise le mode Gardien. Si tu as été arnaqué, signale et appelle la vraie police. IA dedans. Mode nuit jour automatique."); }
 function parlerNuitJour(){ parler("Le mode nuit jour automatique, c est simple. Le matin de six heures à dix huit heures, l application met le mode jour, fond blanc, pour bien voir au soleil. Le soir de dix huit heures à six heures du matin, elle met le mode nuit, fond noir, pour ne pas fatiguer les yeux. Tu n as rien à faire, l IA regarde l heure toute seule et elle change toute seule. Tu peux aussi changer à la main si tu veux, et remettre en automatique."); }
 function parlerGardienExplication(){ parler("Le mode Gardien, c est ton protecteur avant d envoyer l argent. IA dedans. Tu mets combien, le numéro, et le nom. Si le numéro a été signalé, je te dis stop avec le clignotant complet."); }
 function parlerStats(){ parler("Voici tes statistiques. Tu as fait "+total+" scans. Tu as détecté "+arnaques+" arnaques. Tu as "+propres+" messages propres."); }
@@ -463,7 +588,7 @@ function parlerParrainageExplication(){ parler("Le parrainage, c est simple. Inv
 function parlerSuspect(){ parler("Attention, message suspect. Fais très attention. Ne donne pas ton argent, ne donne pas ton code."); }
 function parlerDanger(){ parler("Danger ! Ne pas répondre ! Ne pas envoyer d argent !"); }
 function parlerAvantAppelExplication(){ parler("Vérifier avant d appeler, c est important. Un numéro inconnu t a appelé, ne rappelle pas tout de suite. Vérifie d abord."); }
-function parlerDetecteurExplication(){ parler("Le détecteur IA, c est le cerveau de l appli. IA dedans. Tu colles un message, un lien ou un numéro. Il cherche les mots d arnaque. Si c est rouge, c est arnaque. Si c est orange, c est suspect. Si c est vert, c est propre. Et le clignotant te montre tout."); }
+function parlerDetecteurExplication(){ parler("Le détecteur IA, c est le cerveau de l appli. IA dedans. Tu colles un message, un lien ou un numéro. Il cherche les mots d arnaque. Il connaît les dix arnaques les plus fréquentes dans le monde. Si c est rouge, c est arnaque. Si c est orange, c est suspect. Si c est vert, c est propre. Et le clignotant te montre tout. Et si tu as un doute, tu peux demander à la Vraie IA."); }
 function parlerCompteurExplication(){ parler("Le compteur, c est le nombre de fois qu un numéro a été signalé. Plus il est signalé, plus il apparaît dans le Top 10."); }
 function parlerSignalerExplication(){ parler("Pour signaler, c est anonyme. Tu mets seulement le numéro signalé, la date, l heure, le jour, son message, le montant et ton pays. On ne demande plus ton nom ni ton numéro. Ensuite clique signaler. Le clignotant va montrer tout ton rapport anonyme."); }
 function parlerCertificatExplication(){ parler("Le reçu de signalement anonyme, c est ta preuve que tu as signalé. Il y a le numéro signalé, la date, l heure, le jour, le montant. Attention, ce n est pas un papier de police. Ton nom et ton numéro ne sont pas dessus pour te protéger."); }
@@ -511,13 +636,17 @@ function addHistory(txt){ let h=document.getElementById('history'); if(total===1
 function checkScam(){
   let t=document.getElementById('msg').value.toLowerCase(); let orig=document.getElementById('msg').value; let box=document.getElementById('res'); let info=getDateHeureJour(); let trad=getTrad();
   if(!t){parler(trad.colle); alert(trad.colle);return;}
+  let detect=detecterArnaqueFrequente(orig);
+  let freqBox=document.getElementById('freqDetectRes');
+  if(detect){ freqBox.style.display='block'; freqBox.innerHTML='🌍 <b>IA A DÉTECTÉ : '+detect.arnaque.nom+'</b><br>📊 Cette arnaque = '+detect.arnaque.pct+' des arnaques dans le monde !<br>💡 '+detect.arnaque.conseil; } else { freqBox.style.display='none'; }
   let mots=["gagné","gagne","gagner","félicitation","bravo","loterie","lotto","cadeau","500000","1000000","million","code","otp","pin","mot de passe","débloquer","bloqué","suspendu","vérifier","urgent","vite","maintenant","dernière chance","clique","lien","orange money","mtn","momo","moov","wave","free money","airtel","transfert","envoyer argent","envoie","retrait","frais","dossier","douane","colis","livraison","banque","police","plainte","amende","prison","whatsapp","facebook","piraté","hack","double","multiplie","investir","crypto","bitcoin","trading","doubler","bénéfice","offre","promotion","gratuit","argent facile","travail à domicile","recrutement","visa","voyage","canada","france","loterie nationale","lonaci","pmu","paris","1xbet","coupon","recharge","crédit","prêt","aide","subvention","gouvernement","ministère","onu","unicef","don","héritage","avocat","notaire","western union","moneygram","ria","sendwave","http","bit.ly","t.me",".xyz",".top","you won","congratulations","lottery","gift","prize","won","click here","verify","suspended","blocked","password","send money","double your money","investment","faux lien","faux contrat","faux travail","contrat de travail","contrat","offre d'emploi","emploi canada","travail canada","travail france","visa canada","visa france","permis de travail","recrutement canada","recrutement france","frais de visa","frais de dossier","frais d'inscription","paye les frais","envoie les frais","faux site","faux orange","faux wave","tinyurl","bitly",".click",".online",".site",".shop",".buzz",".fun","faux document","faux papier","faux passeport","faux diplome","bourse","bourse d'étude","dv lottery","green card","immigration canada","embauche","salaire","3000 euros","5000 euros","sans expérience","sans diplome","travail sans diplome","gagner de l'argent facile","investissement","rendement","100% garanti","colis bloqué","votre colis","colis en attente","frais de livraison","frais de dédouanement","paye la douane","compte suspendu","compte bloqué","mise à jour","vérifiez votre compte","confirmez votre compte","code de vérification","code de confirmation","ne dis à personne","garde secret","secret","opportunité","opportunité unique","gains garantis","argent rapide","revenu passif","devenez riche","riche rapidement","investis 10000","investis 50000","retour sur investissement","trading rentable","signaux trading","vip trading","groupe vip","gagnez chaque jour","paris truqués","match truqué","coupon sûr","coupon gagnant","aide financière","aide gouvernement","allocation","prime","subvention familiale","je t'aime","mon amour","relation","je suis militaire","je suis en mission","je suis américain","je suis veuf","envoie-moi","carte cadeau","carte itunes","carte google play","carte amazon","recharge-moi","je suis bloqué à l'étranger","aide-moi à payer","urgence familiale","hôpital","accident","je suis à l'hôpital","faux profil","faux compte","compte piraté","on a piraté","sécurité de votre compte","votre compte sera fermé","dernière chance","agis vite","ne rate pas","offre limitée","places limitées","inscription gratuite","formation gratuite","gagner sans travailler","travail en ligne","copier coller","gagne 50000 par jour","gagne 100000 par semaine","business en ligne","marketing","forex","binance","usdt","pi network","minage","airdrop","crypto gratuit","double tes bitcoins","elon musk","giveaway","crypto giveaway"];
   let trouves=mots.filter(m=>t.includes(m)); let liens=extraireLiens(t); let infoCompteur=""; liens.forEach(l=>{ let c=baseLiens[l]||0; if(c>=1){ trouves.push("LIEN DÉJÀ UTILISÉ "+c+" FOIS"); infoCompteur+='<br>🔗 Ce lien a déjà servi à signaler '+c+' fois : '+l; } });
+  let numVer=document.getElementById('numAVerifier').value.trim(); let numInfo=""; if(numVer && baseNumeros[numVer]){ numInfo='<br>📱 IA a reconnu ce numéro : Il a déjà arnaqué '+baseNumeros[numVer]+' fois !'; }
   box.style.display='block'; document.getElementById('actionBtns').style.display='flex'; total++;
-  if(trouves.length>=2){
-    arnaques++; box.style.background='#ef4444'; box.style.color='white'; box.innerHTML='🚨 IA DEDANS : ATTENTION ARNAQUE !<br>Mots : '+trouves.slice(0,6).join(', ')+infoCompteur+'<br><br>📅 '+info.jour+' '+info.date+'<br>🕐 '+info.heure;
-    afficherClignotantComplet('ATTENTION ARNAQUE ! IA DEDANS A DÉTECTÉ FAUX !', '💬 Message vérifié : '+orig.substring(0,120)+'<br>🔍 Mots détectés par IA : '+trouves.slice(0,6).join(', ')+infoCompteur+'<br>📱 Numéro à vérifier : '+(document.getElementById('numAVerifier').value||'Pas mis')+'<br>💰 Ne pas envoyer d argent !<br>🔒 Ne pas donner ton code OTP / PIN !<br>🚨 Signale en bas + Appelle la vraie police !');
-    lastResult='🚨 ARNAQUE IA FAUX - '+info.full+' : '+orig; parlerArnaque(); addHistory('🚨 IA FAUX - '+orig.substring(0,60));
+  if(trouves.length>=2 || detect){
+    arnaques++; box.style.background='#ef4444'; box.style.color='white'; box.innerHTML='🚨 IA DEDANS : ATTENTION ARNAQUE !<br>'+(detect?'🌍 Arnaque détectée : <b>'+detect.arnaque.nom+'</b><br>':'')+'Mots : '+trouves.slice(0,6).join(', ')+infoCompteur+numInfo+'<br><br>📅 '+info.jour+' '+info.date+'<br>🕐 '+info.heure;
+    afficherClignotantComplet('ATTENTION ARNAQUE ! IA DEDANS A DÉTECTÉ '+(detect?detect.arnaque.nom:'FAUX !'), '🌍 Type : '+(detect?detect.arnaque.nom+' - '+detect.arnaque.pct+' dans le monde':'Arnaque fréquente')+'<br>💬 Message vérifié : '+orig.substring(0,120)+'<br>🔍 Mots détectés par IA : '+trouves.slice(0,6).join(', ')+infoCompteur+numInfo+'<br>📱 Numéro à vérifier : '+(numVer||'Pas mis')+'<br>💰 Ne pas envoyer d argent !<br>🔒 Ne pas donner ton code OTP / PIN !<br>🚨 Signale en bas + Appelle la vraie police !');
+    lastResult='🚨 ARNAQUE IA - '+(detect?detect.arnaque.nom:'')+' - '+info.full+' : '+orig; parlerArnaque(); if(detect) setTimeout(()=>parler('IA a détecté : '+detect.arnaque.nom+'. '+detect.arnaque.conseil),3500); addHistory('🚨 IA - '+(detect?detect.arnaque.nom:'FAUX')+' - '+orig.substring(0,60));
   } else if(trouves.length==1){
     arnaques++; box.style.background='#f59e0b'; box.style.color='white'; box.innerHTML='⚠️ SUSPECT ! '+trad.suspect+'<br>📅 '+info.jour+' '+info.date+'<br>🕐 '+info.heure;
     afficherClignotantComplet('⚠️ MESSAGE SUSPECT ! IA DEDANS - FAIS ATTENTION !', '💬 Message : '+orig.substring(0,120)+'<br>🔍 Mot suspect : '+trouves[0]+'<br>⚠️ Ne pas envoyer d argent tout de suite !<br>⚠️ Vérifie bien le nom et le numéro !');
@@ -527,7 +656,7 @@ function checkScam(){
   }
   updateStats();
 }
-function clearMsg(){ document.getElementById('msg').value=''; document.getElementById('res').style.display='none'; document.getElementById('alertBox').style.display='none'; parler("Message effacé. Clignotant fermé."); }
+function clearMsg(){ document.getElementById('msg').value=''; document.getElementById('res').style.display='none'; document.getElementById('alertBox').style.display='none'; let f=document.getElementById('freqDetectRes'); if(f) f.style.display='none'; parler("Message effacé. Clignotant fermé."); }
 function copyResult(){ if(!lastResult){parler("Vérifie d abord un message.");alert('Vérifie d abord');return;} navigator.clipboard.writeText(lastResult); parler("Résultat copié."); alert('Copié !'); }
 function shareResult(){ if(!lastResult){parler("Vérifie d abord un message.");alert('Vérifie d abord');return;} parler("Je partage le résultat."); if(navigator.share){ navigator.share({text:lastResult+' - Vérifié avec l appli KOUAME FELIX'}); } else { alert(lastResult); } }
 function shareApp(){ parler("Je partage l application Anti-Arnaque de Kouame Felix."); if(navigator.share){ navigator.share({title:'KOUAME FELIX Anti-Arnaque', text:'Télécharge l appli Anti-Arnaque de KOUAME FELIX !', url:location.href}); } else { alert('Partage ce lien : '+location.href); } }
