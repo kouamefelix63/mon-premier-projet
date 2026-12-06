@@ -60,16 +60,13 @@ body.jour .nuitJourBox{background:#dbeafe;color:#0f172a}
 </head>
 <body>
 <div class="top"><img src="logo-kf.jpg?v=2" class="logoKF" alt="KF Logo"><br>🛡️ Anti Arnaque Cybercriminalité - IA<br>KOUAME FELIX<br>🤖 IA Anti-Arnaque PRO - MONDE ENTIER 🌍<div class="badge">⭐ VERSION 26.0 - IA DEDANS + REÇU + PHOTO + SIGNATURE + PDF 🔊 ⭐</div><div class="badge">📴 MARCHE MÊME SANS INTERNET - IA DEDANS</div></div>
-
-<!-- 🌍 NOUVEAU : TRADUIRE TOUTE L'APPLI EN TOUTES LES LANGUES + AUDIO INTELLIGENT -->
 <div class="langBox" style="border:3px solid #22c55e">
 <h2 style="margin:0">🌍 TRADUIRE TOUTE L'APPLICATION EN TOUTES LES LANGUES</h2>
 <p style="font-weight:bold;font-size:14px">👇 Clique ici, choisis ta langue, TOUTE l'appli va changer !<br>Français, English, Español, Arabe, Chinois, Wolof, Swahili... 100+ langues !</p>
 <div id="google_translate_element" style="background:white;border-radius:12px;padding:5px"></div>
-<p style="font-weight:bold;font-size:14px">🔊 VOIX INTELLIGENTE : ✅ ACTIVÉE<br>La voix suit ta langue toute seule !<br>Tu choisis Anglais = Voix en Anglais<br>Tu choisis Arabe = Voix en Arabe</p>
+<p style="font-weight:bold;font-size:14px">🔊 VOIX INTELLIGENTE : ✅ ACTIVÉE<br>La voix suit ta langue Google toute seule !<br>Tu choisis Anglais = Voix en Anglais<br>Tu choisis Arabe = Voix en Arabe</p>
 <button class="btn-green" onclick="parlerLangueIntelligente()">🔊 ÉCOUTER VOIX INTELLIGENTE DANS MA LANGUE</button>
 </div>
-
 <div class="dateBox" id="horloge">🕐 Chargement...</div>
 <div class="nuitJourBox">
 <h2 style="margin:0">🌙☀️ MODE NUIT / JOUR AUTOMATIQUE</h2>
@@ -348,13 +345,58 @@ function extraireLiens(txt){ let m = txt.match(/(https?:\/\/[^\s]+|bit\.ly\/[^\s
 let conseils=["Aujourd'hui : Faux visa Canada ! On te demande frais de dossier = ARNAQUE !","Aujourd'hui : Faux gain Orange Money ! Tu n'as rien gagné, ne clique pas !","Aujourd'hui : Faux contrat de travail France ! Salaire 3000 euros sans diplôme = FAUX !","Aujourd'hui : Ne donne jamais ton code OTP, PIN, mot de passe ! Même si on dit Police !","Aujourd'hui : Faux lien bit.ly ! Vérifie toujours avant de cliquer !","Aujourd'hui : Faux héritage ! Personne ne te donne 1 million gratuit !","Aujourd'hui : Vérifie le NOM avant d'envoyer Wave / Orange Money !"];
 function afficherConseilJour(){ let idx=new Date().getDate()%conseils.length; document.getElementById('conseilJour').innerText='📅 '+conseils[idx]; }
 afficherConseilJour();
-// 🌍 AUDIO INTELLIGENT : la voix suit la langue choisie
-function getVoixIntelligente(){
-  if(langueVoix && langueVoix.indexOf('-')!==-1) return langueVoix;
-  let map={'dioula':'fr-FR','baoule':'fr-FR','nouchi':'fr-FR','bete':'fr-FR','senoufo':'fr-FR','gouro':'fr-FR','yacouba':'fr-FR','agni':'fr-FR','attie':'fr-FR','bambara':'fr-FR','moore':'fr-FR','wolof':'fr-FR','fon':'fr-FR','ewe':'fr-FR','haoussa':'fr-FR','yoruba':'fr-FR','igbo':'fr-FR','twi':'fr-FR','peul':'fr-FR','malinke':'fr-FR','soussou':'fr-FR','lingala':'fr-FR','swahili':'sw-KE','kikongo':'fr-FR','amharique':'am-ET'};
-  return map[langueVoix]||'fr-FR';
+// ✅ CORRECTION VOIX INTELLIGENTE - LA VOIX SUIT GOOGLE
+function getLangueGoogle(){
+  try{
+    let m=document.cookie.match(/googtrans=\/[^\/]+\/([^;]+)/);
+    if(m && m[1] && m[1]!='fr' && m[1]!='auto') return m[1];
+    let sel=document.querySelector('.goog-te-combo');
+    if(sel && sel.value && sel.value!='fr' && sel.value!='') return sel.value;
+    let h=document.documentElement.getAttribute('lang');
+    if(h && h!='fr' && h!='fr-FR') return h;
+  }catch(e){}
+  return null;
 }
-function parlerLangueIntelligente(){ parler("Bonjour, je suis la voix intelligente de Kouame Felix. Je parle dans ta langue. Si tu changes la langue, je change aussi. Attention arnaque, ne pas envoyer d argent !"); }
+function getVoixIntelligente(){
+  let g=getLangueGoogle();
+  if(g){
+    let map={'en':'en-US','es':'es-ES','pt':'pt-PT','de':'de-DE','it':'it-IT','ar':'ar-SA','zh-CN':'zh-CN','zh':'zh-CN','hi':'hi-IN','nl':'nl-NL','ru':'ru-RU','tr':'tr-TR','ja':'ja-JP','ko':'ko-KR','sw':'sw-KE','am':'am-ET','ha':'ha-NG','yo':'yo-NG','ig':'ig-NG','wo':'wo-SN','ln':'ln-CD','fr':'fr-FR'};
+    if(map[g]) return map[g];
+    if(g.indexOf('-')!==-1) return g;
+    return g+'-'+g.toUpperCase();
+  }
+  if(langueVoix && langueVoix.indexOf('-')!==-1) return langueVoix;
+  let map2={'dioula':'fr-FR','baoule':'fr-FR','nouchi':'fr-FR','bete':'fr-FR','senoufo':'fr-FR','gouro':'fr-FR','yacouba':'fr-FR','agni':'fr-FR','attie':'fr-FR','bambara':'fr-FR','moore':'fr-FR','wolof':'fr-FR','fon':'fr-FR','ewe':'fr-FR','haoussa':'fr-FR','yoruba':'fr-FR','igbo':'fr-FR','twi':'fr-FR','peul':'fr-FR','malinke':'fr-FR','soussou':'fr-FR','lingala':'fr-FR','swahili':'sw-KE','kikongo':'fr-FR','amharique':'am-ET'};
+  return map2[langueVoix]||'fr-FR';
+}
+function getCodeLangueGoogle(){
+  let g=getLangueGoogle();
+  if(!g) return 'fr';
+  if(g=='zh-CN') return 'zh-CN';
+  return g.split('-')[0];
+}
+function parlerLangueIntelligente(){
+  let code=getCodeLangueGoogle();
+  let textes={
+    'en':"Hello, I am the intelligent voice of Kouame Felix. I speak in your language. If you change the language, I change too. Warning scam, do not send money!",
+    'es':"Hola, soy la voz inteligente de Kouame Felix. Hablo en tu idioma. Si cambias el idioma, yo cambio tambien. Atencion estafa, no envies dinero!",
+    'pt':"Ola, eu sou a voz inteligente de Kouame Felix. Eu falo no seu idioma. Se voce mudar o idioma, eu mudo tambem. Atencao golpe, nao envie dinheiro!",
+    'ar':"Marhaban, ana sawt Kouame Felix al zaki. Ana atakallam bi lughatik. Iza ghayyarta al lugha, ana aghayyir aidan. Intabah ihtial, la tursil mal!",
+    'de':"Hallo, ich bin die intelligente Stimme von Kouame Felix. Ich spreche in deiner Sprache. Wenn du die Sprache aenderst, aendere ich mich auch. Achtung Betrug, schicke kein Geld!",
+    'it':"Ciao, sono la voce intelligente di Kouame Felix. Parlo nella tua lingua. Se cambi lingua, cambio anch'io. Attenzione truffa, non inviare denaro!",
+    'sw':"Habari, mimi ni sauti ya akili ya Kouame Felix. Nazungumza lugha yako. Ukibadilisha lugha, mimi nabalidika pia. Tahadhari udanganyifu, usitume pesa!",
+    'wo':"Salaam, man ma la voix intelligente bi Kouame Felix. Dama wax ci sa lakk. So soppee lakk bi, man itam soppi. Moytul arnaque, bul yonne xaalis!"
+  };
+  let t=textes[code] || "Bonjour, je suis la voix intelligente de Kouame Felix. Je parle dans ta langue. Si tu changes la langue, je change aussi. Attention arnaque, ne pas envoyer d argent !";
+  parlerDirect(t);
+}
+function parlerDirect(texte){
+  speechSynthesis.cancel();
+  let u=new SpeechSynthesisUtterance(texte);
+  u.lang=getVoixIntelligente();
+  u.rate=1.0; u.volume=1;
+  speechSynthesis.speak(u);
+}
 function afficherClignotantComplet(titre, details){
   let info=getDateHeureJour();
   let box=document.getElementById('alertBox');
@@ -449,7 +491,24 @@ function toggleNuit(){ autoMode=false; nuit=!nuit; document.body.classList.toggl
 function modeAuto(){ autoMode=true; appliquerModeAuto(); parler("Mode automatique activé. L IA va changer toute seule entre nuit et jour."); }
 setInterval(()=>{ if(autoMode) appliquerModeAuto(); },60000);
 appliquerModeAuto(); majHorloge();
-function parler(t){ speechSynthesis.cancel(); let u=new SpeechSynthesisUtterance(t); u.lang=getVoixIntelligente(); u.rate=1.0; u.volume=1; speechSynthesis.speak(u); }
+// ✅ CORRECTION : parler() traduit maintenant le texte avant de parler
+function parler(t){
+  let code=getCodeLangueGoogle();
+  let voix=getVoixIntelligente();
+  if(code=='fr' || !code){
+    parlerDirect(t); return;
+  }
+  // Si la langue Google est différente, on traduit le texte avec internet, puis on parle
+  fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(t)+'&langpair=fr|'+code)
+  .then(r=>r.json())
+  .then(d=>{
+    let trad=d && d.responseData && d.responseData.translatedText ? d.responseData.translatedText : t;
+    speechSynthesis.cancel();
+    let u=new SpeechSynthesisUtterance(trad);
+    u.lang=voix; u.rate=1.0; u.volume=1;
+    speechSynthesis.speak(u);
+  }).catch(()=>{ parlerDirect(t); });
+}
 function parlerArnaque(){ let info=getDateHeureJour(); let t=getTrad(); parler(t.arnaque+' '+t.signalMot+' '+info.jour+' '+info.date+' '+t.aMot+' '+info.heureVoix+'.'); setTimeout(()=>parler(t.arnaque),3500); if(navigator.vibrate) navigator.vibrate([500,200,500,200,500,200,500]); }
 function parlerPropre(){ let info=getDateHeureJour(); let t=getTrad(); parler(t.propre+' '+t.dateMot+' '+info.jour+' '+info.date+' '+t.aMot+' '+info.heureVoix+'.'); }
 function parlerConseil(){ parler(getTrad().conseil); }
