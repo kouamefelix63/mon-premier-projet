@@ -47,17 +47,18 @@ body.jour .dateBox{background:#dbeafe;color:#0f172a}
 .nuitJourBox{background:#111827;border:3px solid #3b82f6;padding:14px;border-radius:16px;margin:10px 0}
 body.jour .nuitJourBox{background:#dbeafe;color:#0f172a}
 .downloadBox{background:white;color:black;padding:20px;border-radius:20px;border:4px solid #facc15;margin:15px 0;text-align:center}
-/* ✅ NOUVEAU - IMPRESSION CERTIFICAT */
 @media print {
   body{background:white !important;color:black !important;padding:0}
   .top,.nuitJourBox,.audioBox,.downloadBox,button,select,input,textarea,label{display:none !important}
   .card{display:none !important}
   #certificatBox{display:block !important;background:white !important;color:black !important;border:3px solid green !important;font-size:18px}
+  #previewImg{display:block !important;max-width:100% !important}
+  #signature{display:block !important;border:2px solid black !important}
 }
 </style>
 </head>
 <body>
-<div class="top"><img src="logo-kf.jpg?v=2" class="logoKF" alt="KF Logo"><br>🛡️ Anti Arnaque Cybercriminalité - IA<br>KOUAME FELIX<br>🤖 IA Anti-Arnaque PRO - MONDE ENTIER 🌍<div class="badge">⭐ VERSION 25.0 - IA DEDANS + CLIGNOTANT COMPLET + NUIT / JOUR AUTO 🔊 ⭐</div><div class="badge">📴 MARCHE MÊME SANS INTERNET - IA DEDANS</div></div>
+<div class="top"><img src="logo-kf.jpg?v=2" class="logoKF" alt="KF Logo"><br>🛡️ Anti Arnaque Cybercriminalité - IA<br>KOUAME FELIX<br>🤖 IA Anti-Arnaque PRO - MONDE ENTIER 🌍<div class="badge">⭐ VERSION 26.0 - IA DEDANS + CERTIFICAT + PHOTO + SIGNATURE + PDF 🔊 ⭐</div><div class="badge">📴 MARCHE MÊME SANS INTERNET - IA DEDANS</div></div>
 <div class="dateBox" id="horloge">🕐 Chargement...</div>
 <div class="nuitJourBox">
 <h2 style="margin:0">🌙☀️ MODE NUIT / JOUR AUTOMATIQUE</h2>
@@ -196,7 +197,6 @@ body.jour .nuitJourBox{background:#dbeafe;color:#0f172a}
 <textarea id="msgArnaqueur" rows="3" placeholder="Ex: Tu as gagné 500000F..."></textarea>
 <label>💰 Montant :</label>
 <input type="text" id="montantArnaque" placeholder="Ex: 50000F">
-<!-- ✅ NOUVEAU - LISTE TYPES ARNAQUE -->
 <label>🎭 Type d'arnaque :</label>
 <select id="typeArnaque">
 <option value="Faux Visa">Faux Visa</option>
@@ -216,6 +216,9 @@ body.jour .nuitJourBox{background:#dbeafe;color:#0f172a}
 <option value="Faux Concours / Faux Loterie">Faux Concours / Faux Loterie</option>
 <option value="Autre arnaque">Autre arnaque</option>
 </select>
+<label>📸 Photo de preuve :</label>
+<input type="file" id="photoPreuve" accept="image/*" onchange="previewPhoto(this)">
+<img id="previewImg" style="width:100%;border-radius:12px;display:none;margin-top:8px;">
 <label>🌍 Ton pays :</label>
 <select id="paysSignal"><option value="Côte d'Ivoire">🇨🇮 Côte d'Ivoire</option><option value="Sénégal">🇸🇳 Sénégal</option><option value="Mali">🇲🇱 Mali</option><option value="Guinée">🇬🇳 Guinée</option><option value="Burkina Faso">🇧🇫 Burkina Faso</option><option value="Togo">🇹🇬 Togo</option><option value="Bénin">🇧🇯 Bénin</option><option value="Cameroun">🇨🇲 Cameroun</option><option value="Niger">🇳🇪 Niger</option><option value="Nigéria">🇳🇬 Nigéria</option><option value="Ghana">🇬🇭 Ghana</option><option value="Maroc">🇲🇦 Maroc</option><option value="Algérie">🇩🇿 Algérie</option><option value="Tunisie">🇹🇳 Tunisie</option><option value="France">🇫🇷 France</option><option value="Belgique">🇧🇪 Belgique</option><option value="USA">🇺🇸 USA</option><option value="Autre pays">🌍 Autre pays</option></select>
 <button class="btn-red" onclick="signalerArnaqueur()">🚨 SIGNALER + IA + COMPTER + VOIX + CLIGNOTANT</button>
@@ -226,10 +229,13 @@ body.jour .nuitJourBox{background:#dbeafe;color:#0f172a}
 </div>
 <button class="btn-red" onclick="sosPolice()">🚨 SOS POLICE EN 1 CLIC + VOIX</button>
 <button class="btn-orange" onclick="genererCertificat()">📜 GÉNÉRER CERTIFICAT KF + VOIX</button>
-<!-- ✅ NOUVEAU - BOUTON IMPRIMER -->
 <button class="btn-green" onclick="imprimerCertificat()">🖨️ IMPRIMER CERTIFICAT + VOIX</button>
+<button class="btn-blue" onclick="enregistrerPDF()">📄 ENREGISTRER EN PDF + VOIX</button>
 <button class="btn-blue" onclick="parlerCertificatExplication()">🔊 ÉCOUTER C'EST QUOI LE CERTIFICAT ?</button>
 <div id="certificatBox" class="certBox" style="display:none"></div>
+<label>✍️ Ta Signature - Signe avec ton doigt :</label>
+<canvas id="signature" width="300" height="100" style="background:white;border:2px solid #facc15;border-radius:12px;width:100%;"></canvas>
+<button class="btn-white" onclick="effacerSignature()">🗑️ Effacer Signature</button>
 </div>
 <div class="groupTitle">🕵️ SCAN + POLICE + SERVICE SECRET + IA DEDANS + AUDIO</div>
 <div class="card">
@@ -315,7 +321,7 @@ body.jour .nuitJourBox{background:#dbeafe;color:#0f172a}
 <button class="btn-yellow" onclick="shareApp()">📤 ENVOYER À UN AMI POUR QU'IL TÉLÉCHARGE</button>
 <p class="small" id="installInfo">Sur Android Chrome : Clique INSTALLER, ou 3 points ⋮ > Ajouter à l'écran d'accueil.<br>Sur iPhone : Partager ⬆️ > Sur l'écran d'accueil.</p>
 </div>
-<p class="small">© 2026 KOUAME FELIX - Version PRO 25.0 IA DEDANS + NUIT / JOUR AUTO - KF IA 🔊🌍🇨🇮 - Premium 200F / 1500F / 6000F<br>Anti Arnaque Cybercriminalité - IA KOUAME FELIX</p>
+<p class="small">© 2026 KOUAME FELIX - Version PRO 26.0 IA DEDANS + NUIT / JOUR AUTO - KF IA 🔊🌍🇨🇮 - Premium 200F / 1500F / 6000F<br>Anti Arnaque Cybercriminalité - IA KOUAME FELIX</p>
 <script>
 let total=0, arnaques=0, propres=0, lastResult="", rapportText="", nuit=true, autoMode=true, langueVoix='fr-FR', parrain=0;
 let baseNumeros = JSON.parse(localStorage.getItem('KF_numeros')||'{}');
@@ -481,17 +487,42 @@ function installerAppli(){
   if(deferredPrompt){ deferredPrompt.prompt(); deferredPrompt.userChoice.then(()=>{ deferredPrompt=null; }); }
   else { document.getElementById('installInfo').innerText='Sur Android : 3 points ⋮ > Ajouter à l\'écran d\'accueil. Sur iPhone : Partager > Sur l\'écran d\'accueil. Ton logo KF + Anti Arnaque Cybercriminalité - IA KOUAME FELIX va apparaître !'; parler("Pour télécharger, clique sur les trois points, puis ajouter à l écran d accueil. Ton logo et ton nouveau nom vont apparaître."); alert('Pour télécharger : Android = 3 points > Ajouter à l\'écran d\'accueil. iPhone = Partager > Sur l\'écran d\'accueil.'); }
 }
-// ✅ NOUVEAU - IMPRIMER CERTIFICAT
 function imprimerCertificat(){
   if(!rapportText){ parler("Signale d abord pour imprimer."); alert('Signale d abord !'); return; }
   let typeA=document.getElementById('typeArnaque')?document.getElementById('typeArnaque').value:'Non précisé';
   let info=getDateHeureJour();
   let box=document.getElementById('certificatBox');
   box.style.display='block';
-  box.innerHTML='<h3>📜 CERTIFICAT DE SIGNALEMENT - KF</h3><p><b>KOUAME FELIX - IA Anti-Arnaque PRO</b></p><p><b>Type d arnaque : '+typeA+'</b></p><p>'+rapportText.replace(/\n/g,'<br>')+'</p><p>✅ Signalement enregistré - En cours de vérification - '+info.full+'</p><p>Numéro du certificat : CERT-'+Date.now()+'</p><p>Signature : ___________________</p>';
+  let photoHTML=document.getElementById('previewImg') && document.getElementById('previewImg').src ? '<br><img src="'+document.getElementById('previewImg').src+'" style="width:100%;max-width:300px;border-radius:12px;">' : '';
+  box.innerHTML='<h3>📜 CERTIFICAT DE SIGNALEMENT - KF</h3><p><b>KOUAME FELIX - IA Anti-Arnaque PRO</b></p><p><b>Type d arnaque : '+typeA+'</b></p><p>'+rapportText.replace(/\n/g,'<br>')+'</p>'+photoHTML+'<p>✅ Signalement enregistré - En cours de vérification - '+info.full+'</p><p>Numéro du certificat : CERT-'+Date.now()+'</p><p>Signature : ___________________</p>';
   parler("Certificat prêt. Type : "+typeA+". J ouvre l imprimante.");
   setTimeout(function(){ window.print(); },800);
 }
+function enregistrerPDF(){
+  if(!rapportText){ parler("Signale d abord pour enregistrer en PDF."); alert('Signale d abord !'); return; }
+  imprimerCertificat();
+  parler("Choisis Enregistrer en PDF dans la fenêtre.");
+}
+function previewPhoto(input){
+  if(input.files && input.files[0]){
+    let r=new FileReader();
+    r.onload=function(e){ let img=document.getElementById('previewImg'); img.src=e.target.result; img.style.display='block'; };
+    r.readAsDataURL(input.files[0]);
+    parler("Photo ajoutée.");
+  }
+}
+function effacerSignature(){ let cv=document.getElementById('signature'); let ctx=cv.getContext('2d'); ctx.clearRect(0,0,cv.width,cv.height); parler("Signature effacée."); }
+(function(){
+  let cv=document.getElementById('signature'); if(!cv) return; let ctx=cv.getContext('2d'); ctx.strokeStyle='black'; ctx.lineWidth=2; let dessine=false; let lastX=0,lastY=0;
+  function getPos(e){ let r=cv.getBoundingClientRect(); let p=e.touches?e.touches[0]:e; return {x:(p.clientX-r.left)*(cv.width/r.width), y:(p.clientY-r.top)*(cv.height/r.height)}; }
+  cv.addEventListener('mousedown',function(e){ dessine=true; let p=getPos(e); lastX=p.x; lastY=p.y; });
+  cv.addEventListener('mousemove',function(e){ if(!dessine) return; let p=getPos(e); ctx.beginPath(); ctx.moveTo(lastX,lastY); ctx.lineTo(p.x,p.y); ctx.stroke(); lastX=p.x; lastY=p.y; });
+  window.addEventListener('mouseup',function(){ dessine=false; });
+  cv.addEventListener('touchstart',function(e){ e.preventDefault(); dessine=true; let p=getPos(e); lastX=p.x; lastY=p.y; },{passive:false});
+  cv.addEventListener('touchmove',function(e){ e.preventDefault(); if(!dessine) return; let p=getPos(e); ctx.beginPath(); ctx.moveTo(lastX,lastY); ctx.lineTo(p.x,p.y); ctx.stroke(); lastX=p.x; lastY=p.y; },{passive:false});
+  cv.addEventListener('touchend',function(){ dessine=false; });
+})();
+document.getElementById('typeArnaque').addEventListener('change', function(){ parler("Tu as choisi : " + this.value); });
 </script>
 </body>
 </html>
