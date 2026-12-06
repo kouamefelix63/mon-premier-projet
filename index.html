@@ -47,10 +47,17 @@ body.jour .dateBox{background:#dbeafe;color:#0f172a}
 .nuitJourBox{background:#111827;border:3px solid #3b82f6;padding:14px;border-radius:16px;margin:10px 0}
 body.jour .nuitJourBox{background:#dbeafe;color:#0f172a}
 .downloadBox{background:white;color:black;padding:20px;border-radius:20px;border:4px solid #facc15;margin:15px 0;text-align:center}
+/* ✅ NOUVEAU - IMPRESSION CERTIFICAT */
+@media print {
+  body{background:white !important;color:black !important;padding:0}
+  .top,.nuitJourBox,.audioBox,.downloadBox,button,select,input,textarea,label{display:none !important}
+  .card{display:none !important}
+  #certificatBox{display:block !important;background:white !important;color:black !important;border:3px solid green !important;font-size:18px}
+}
 </style>
 </head>
 <body>
-<div class="top"><img src="logo-kf.jpg"?v=2 class="logoKF" alt="KF Logo"><br>🛡️ Anti Arnaque Cybercriminalité - IA<br>KOUAME FELIX<br>🤖 IA Anti-Arnaque PRO - MONDE ENTIER 🌍<div class="badge">⭐ VERSION 25.0 - IA DEDANS + CLIGNOTANT COMPLET + NUIT / JOUR AUTO 🔊 ⭐</div><div class="badge">📴 MARCHE MÊME SANS INTERNET - IA DEDANS</div></div>
+<div class="top"><img src="logo-kf.jpg?v=2" class="logoKF" alt="KF Logo"><br>🛡️ Anti Arnaque Cybercriminalité - IA<br>KOUAME FELIX<br>🤖 IA Anti-Arnaque PRO - MONDE ENTIER 🌍<div class="badge">⭐ VERSION 25.0 - IA DEDANS + CLIGNOTANT COMPLET + NUIT / JOUR AUTO 🔊 ⭐</div><div class="badge">📴 MARCHE MÊME SANS INTERNET - IA DEDANS</div></div>
 <div class="dateBox" id="horloge">🕐 Chargement...</div>
 <div class="nuitJourBox">
 <h2 style="margin:0">🌙☀️ MODE NUIT / JOUR AUTOMATIQUE</h2>
@@ -173,7 +180,7 @@ body.jour .nuitJourBox{background:#dbeafe;color:#0f172a}
 <div class="card signaler">
 <h2>🚨 SIGNALER + CERTIFICAT + SOS POLICE + IA DEDANS + AUDIO</h2>
 <button class="btn-white" onclick="parlerSignalerExplication()">🔊 ÉCOUTER COMMENT SIGNALER ?</button>
-<label>📱 Numéro de l'ARNAQUEUR :</label>
+<label>📱 Numéro SIGNALÉ :</label>
 <input type="tel" id="numArnaqueur" placeholder="Ex: +225 07 07 07 07 07">
 <label>👤 TON NUMÉRO - VICTIME (Preuve) :</label>
 <input type="tel" id="numVictime" placeholder="Ex: +225 07 00 00 00 00">
@@ -189,6 +196,26 @@ body.jour .nuitJourBox{background:#dbeafe;color:#0f172a}
 <textarea id="msgArnaqueur" rows="3" placeholder="Ex: Tu as gagné 500000F..."></textarea>
 <label>💰 Montant :</label>
 <input type="text" id="montantArnaque" placeholder="Ex: 50000F">
+<!-- ✅ NOUVEAU - LISTE TYPES ARNAQUE -->
+<label>🎭 Type d'arnaque :</label>
+<select id="typeArnaque">
+<option value="Faux Visa">Faux Visa</option>
+<option value="Faux Passeport">Faux Passeport</option>
+<option value="Faux Billet d'avion">Faux Billet d'avion</option>
+<option value="Arnaque Orange Money">Arnaque Orange Money</option>
+<option value="Arnaque Wave">Arnaque Wave</option>
+<option value="Arnaque MTN MoMo">Arnaque MTN MoMo</option>
+<option value="Faux Recrutement / Faux Emploi">Faux Recrutement / Faux Emploi</option>
+<option value="Faux Marabout">Faux Marabout</option>
+<option value="Faux Prêt d'argent">Faux Prêt d'argent</option>
+<option value="Faux Investissement / Crypto">Faux Investissement / Crypto</option>
+<option value="Faux Colis / Faux Livraison">Faux Colis / Faux Livraison</option>
+<option value="Faux Amour / Faux Profil">Faux Amour / Faux Profil</option>
+<option value="Faux Terrain / Faux Maison">Faux Terrain / Faux Maison</option>
+<option value="Faux Document">Faux Document</option>
+<option value="Faux Concours / Faux Loterie">Faux Concours / Faux Loterie</option>
+<option value="Autre arnaque">Autre arnaque</option>
+</select>
 <label>🌍 Ton pays :</label>
 <select id="paysSignal"><option value="Côte d'Ivoire">🇨🇮 Côte d'Ivoire</option><option value="Sénégal">🇸🇳 Sénégal</option><option value="Mali">🇲🇱 Mali</option><option value="Guinée">🇬🇳 Guinée</option><option value="Burkina Faso">🇧🇫 Burkina Faso</option><option value="Togo">🇹🇬 Togo</option><option value="Bénin">🇧🇯 Bénin</option><option value="Cameroun">🇨🇲 Cameroun</option><option value="Niger">🇳🇪 Niger</option><option value="Nigéria">🇳🇬 Nigéria</option><option value="Ghana">🇬🇭 Ghana</option><option value="Maroc">🇲🇦 Maroc</option><option value="Algérie">🇩🇿 Algérie</option><option value="Tunisie">🇹🇳 Tunisie</option><option value="France">🇫🇷 France</option><option value="Belgique">🇧🇪 Belgique</option><option value="USA">🇺🇸 USA</option><option value="Autre pays">🌍 Autre pays</option></select>
 <button class="btn-red" onclick="signalerArnaqueur()">🚨 SIGNALER + IA + COMPTER + VOIX + CLIGNOTANT</button>
@@ -199,6 +226,8 @@ body.jour .nuitJourBox{background:#dbeafe;color:#0f172a}
 </div>
 <button class="btn-red" onclick="sosPolice()">🚨 SOS POLICE EN 1 CLIC + VOIX</button>
 <button class="btn-orange" onclick="genererCertificat()">📜 GÉNÉRER CERTIFICAT KF + VOIX</button>
+<!-- ✅ NOUVEAU - BOUTON IMPRIMER -->
+<button class="btn-green" onclick="imprimerCertificat()">🖨️ IMPRIMER CERTIFICAT + VOIX</button>
 <button class="btn-blue" onclick="parlerCertificatExplication()">🔊 ÉCOUTER C'EST QUOI LE CERTIFICAT ?</button>
 <div id="certificatBox" class="certBox" style="display:none"></div>
 </div>
@@ -265,23 +294,18 @@ body.jour .nuitJourBox{background:#dbeafe;color:#0f172a}
 <div class="groupTitle">📜 HISTORIQUE + PARTAGE + AUDIO</div>
 <div class="card"><h2>📜 HISTORIQUE + AUDIO</h2><div id="history"><p class="small">Aucun scan pour le moment.</p></div><button class="btn-blue" onclick="parlerHistorique()">🔊 ÉCOUTER MON HISTORIQUE</button><button class="btn-white" onclick="clearHistory()">🗑️ Effacer Historique + VOIX</button></div>
 <div class="card" style="text-align:center"><h2>❤️ PARTAGE + AUDIO</h2><button class="btn-green" onclick="shareApp()">📤 PARTAGER L'APPLI + VOIX</button><button class="btn-yellow" onclick="parlerPartage()">🔊 ÉCOUTER POURQUOI PARTAGER</button></div>
-
-<!-- ✅ NOUVEAU AJOUTÉ PAR KF - SANS TOUCHER LE RESTE -->
 <div class="card" style="border:3px solid #22c55e;text-align:center">
 <h2>📊 COMPTEUR TOTAL COMMUNAUTÉ</h2>
-<p style="font-size:20px;font-weight:bold">Déjà <span id="cCommunaute">0</span> arnaqueurs bloqués par la communauté !</p>
+<p style="font-size:20px;font-weight:bold">Déjà <span id="cCommunaute">0</span> signalements par la communauté !</p>
 <button class="btn-green" onclick="parlerCommunaute()">🔊 ÉCOUTER LE COMPTEUR</button>
 </div>
 <div class="card" style="border:3px solid #facc15;text-align:center">
-<h2>📤 PARTAGER UN ARNAQUEUR SUR WHATSAPP</h2>
-<p>Envoie le numéro d'arnaqueur à tes amis en 1 clic pour les protéger !</p>
-<input type="tel" id="numPartager" placeholder="Numéro de l'arnaqueur à partager">
+<h2>📤 PARTAGER UN SIGNALEMENT SUR WHATSAPP</h2>
+<p>Envoie le signalement à tes amis en 1 clic pour les protéger !</p>
+<input type="tel" id="numPartager" placeholder="Numéro signalé à partager">
 <button class="btn-green" onclick="partagerArnaqueurWhatsApp()">📤 PARTAGER SUR WHATSAPP + VOIX</button>
-<button class="btn-red" onclick="alerteVocaleArnaqueur()">🔊 ALERTE VOCALE - ATTENTION ARNAQUEUR !</button>
+<button class="btn-red" onclick="alerteVocaleArnaqueur()">🔊 ALERTE VOCALE - ATTENTION !</button>
 </div>
-<!-- ✅ FIN NOUVEAU AJOUTÉ -->
-
-<!-- 📲 TÉLÉCHARGER AVEC LOGO + NOUVEAU NOM -->
 <div class="downloadBox">
 <img src="logo-kf.jpg" style="width:110px;height:110px;border-radius:20px;object-fit:cover;border:3px solid #facc15">
 <h2 style="margin:8px 0 0">📲 TÉLÉCHARGER L'APPLICATION</h2>
@@ -311,8 +335,8 @@ function afficherClignotantComplet(titre, details){
   box.scrollIntoView({behavior:'smooth', block:'center'});
 }
 function testerClignotant(){
-  afficherClignotantComplet('ATTENTION ARNAQUE ! TEST - IA DEDANS', '📱 Numéro test : +225 07 00 00 00 00<br>🔴 Ce numéro a déjà arnaqué 5 fois !<br>💬 Message : Tu as gagné 500000F, clique ici<br>💰 Montant demandé : 50000F<br>🌍 Pays : Côte d\'Ivoire<br>✅ Ceci est un test pour te montrer que le clignotant contient TOUT - IA DEDANS');
-  parler("Attention arnaque ! Test du clignotant complet. IA dedans. Ce numéro a déjà arnaqué cinq fois. Ne pas envoyer d argent.");
+  afficherClignotantComplet('ATTENTION ARNAQUE ! TEST - IA DEDANS', '📱 Numéro test : +225 07 00 00 00 00<br>🔴 Ce numéro a été signalé 5 fois !<br>💬 Message : Tu as gagné 500000F, clique ici<br>💰 Montant demandé : 50000F<br>🌍 Pays : Côte d\'Ivoire<br>✅ Ceci est un test pour te montrer que le clignotant contient TOUT - IA DEDANS');
+  parler("Attention arnaque ! Test du clignotant complet. IA dedans. Ce numéro a été signalé cinq fois. Ne pas envoyer d argent.");
 }
 function nouveauConseil(){ let r=conseils[Math.floor(Math.random()*conseils.length)]; document.getElementById('conseilJour').innerText='📅 '+r; parler(r); }
 function activerAlerteQuotidienne(){ document.getElementById('alerteStatus').innerText='Alerte : ✅ Activée'; parler("Alerte quotidienne activée. Tu recevras un conseil chaque matin."); alert('Alerte activée !'); }
@@ -322,9 +346,9 @@ function verifierGardien(){
   if(!num||!nom){ parler("Mets le numéro et le nom."); alert('Mets le numéro et le NOM !'); return; }
   let c=baseNumeros[num]||0; box.style.display='block';
   if(c>=1){
-    box.innerHTML='🔴 STOP ! '+num+' a déjà arnaqué '+c+' fois ! Montant : '+montant+' Nom : '+nom;
-    afficherClignotantComplet('MODE GARDIEN - STOP ! NE PAS ENVOYER ! IA DEDANS', '💰 Tu voulais envoyer : '+montant+'<br>📱 À ce numéro : '+num+'<br>👤 Nom dit : '+nom+'<br>🔴 Ce numéro a déjà arnaqué <b>'+c+' fois</b> !<br>⚠️ Appelle d abord la vraie personne ! Vérifie le nom !');
-    parler('Stop ! Ne pas envoyer ! Ce numéro a déjà arnaqué '+c+' fois. Ne pas envoyer '+montant);
+    box.innerHTML='🔴 STOP ! '+num+' a été signalé '+c+' fois ! Montant : '+montant+' Nom : '+nom;
+    afficherClignotantComplet('MODE GARDIEN - STOP ! NE PAS ENVOYER ! IA DEDANS', '💰 Tu voulais envoyer : '+montant+'<br>📱 À ce numéro : '+num+'<br>👤 Nom dit : '+nom+'<br>🔴 Ce numéro a été signalé <b>'+c+' fois</b> !<br>⚠️ Appelle d abord la vraie personne ! Vérifie le nom !');
+    parler('Stop ! Ne pas envoyer ! Ce numéro a été signalé '+c+' fois. Ne pas envoyer '+montant);
     if(navigator.vibrate) navigator.vibrate([500,200,500,200,500]);
   } else {
     box.innerHTML='🟡 ATTENTION - VÉRIFIE BIEN ! Tu veux envoyer : '+montant+' À : '+num+' Nom : '+nom;
@@ -338,32 +362,32 @@ function verifierAvantAppel(){
   if(!num){ parler("Mets le numéro inconnu."); alert('Mets le numéro !'); return; }
   let c=baseNumeros[num]||0; box.style.display='block';
   if(c>=1){
-    box.style.background='#ef4444'; box.style.color='white'; box.innerHTML='🔴 NE RAPPELLE PAS ! '+num+' a déjà arnaqué '+c+' fois !';
-    afficherClignotantComplet('NE RAPPELLE PAS ! DANGER ! IA DEDANS', '📱 Numéro inconnu : '+num+'<br>🔴 Ce numéro a déjà arnaqué <b>'+c+' fois</b> !<br>⚠️ Ne rappelle pas ! Bloque le !<br>🚨 Si tu as déjà rappelé, signale en bas !');
-    parler('Ne rappelle pas ! Ce numéro a déjà arnaqué '+c+' fois.');
+    box.style.background='#ef4444'; box.style.color='white'; box.innerHTML='🔴 NE RAPPELLE PAS ! '+num+' a été signalé '+c+' fois !';
+    afficherClignotantComplet('NE RAPPELLE PAS ! DANGER ! IA DEDANS', '📱 Numéro inconnu : '+num+'<br>🔴 Ce numéro a été signalé <b>'+c+' fois</b> !<br>⚠️ Ne rappelle pas ! Bloque le !<br>🚨 Si tu as déjà rappelé, signale en bas !');
+    parler('Ne rappelle pas ! Ce numéro a été signalé '+c+' fois.');
   } else {
     box.style.background='#22c55e'; box.style.color='white'; box.innerHTML='🟡 Pas encore signalé. '+num; parler('Ce numéro n est pas encore signalé, mais fais attention.');
   }
 }
 function afficherTop10(){ let entries=Object.entries(baseNumeros).sort((a,b)=>b[1]-a[1]).slice(0,10); let html='<b>🏆 TOP 10 MONDIAL :</b><br><br>'; if(entries.length===0) html+='Aucun signalement.'; entries.forEach((e,i)=>{ html+='🔴 N°'+(i+1)+' : '+e[0]+' - '+e[1]+' fois<br>'; }); document.getElementById('top10').innerHTML=html; parler("Top 10 actualisé."); }
-function parlerTop10(){ let entries=Object.entries(baseNumeros).sort((a,b)=>b[1]-a[1]).slice(0,3); let txt="Voici le top 3 des arnaqueurs. "; entries.forEach((e,i)=>{ txt+="Numéro "+(i+1)+" : "+e[0]+" a déjà arnaqué "+e[1]+" fois. "; }); parler(txt); }
-function sosPolice(){ if(!rapportText){ parler("Signale d abord un arnaqueur, ensuite clique SOS Police."); alert('Signale d abord !'); return; } parler("Envoi SOS Police en cours. J envoie ton rapport à la police tout de suite."); let txt='🚨 SOS POLICE - URGENT\n'+rapportText; window.open("https://wa.me/?text="+encodeURIComponent(txt),'_blank'); }
-function genererCertificat(){ if(!rapportText){ parler("Signale d abord un arnaqueur pour générer le certificat."); alert('Signale d abord !'); return; } let info=getDateHeureJour(); let box=document.getElementById('certificatBox'); box.style.display='block'; box.innerHTML='<h3>📜 CERTIFICAT KF - PREUVE OFFICIELLE</h3><p><b>KOUAME FELIX - IA Anti-Arnaque PRO</b></p><p>'+rapportText.replace(/\n/g,'<br>')+'</p><p>✅ Vérifié par KF IA le '+info.full+'</p><button class="btn-blue" onclick="copierRapport()">📋 Copier Certificat</button>'; parler("Certificat KF généré. Tu peux le présenter à la police."); }
+function parlerTop10(){ let entries=Object.entries(baseNumeros).sort((a,b)=>b[1]-a[1]).slice(0,3); let txt="Voici le top 3 des numéros signalés. "; entries.forEach((e,i)=>{ txt+="Numéro "+(i+1)+" : "+e[0]+" a été signalé "+e[1]+" fois. "; }); parler(txt); }
+function sosPolice(){ if(!rapportText){ parler("Signale d abord, ensuite clique SOS Police."); alert('Signale d abord !'); return; } parler("Envoi SOS Police en cours. J envoie ton rapport à la police tout de suite."); let txt='🚨 SOS POLICE - URGENT\n'+rapportText; window.open("https://wa.me/?text="+encodeURIComponent(txt),'_blank'); }
+function genererCertificat(){ if(!rapportText){ parler("Signale d abord pour générer le certificat."); alert('Signale d abord !'); return; } let info=getDateHeureJour(); let typeA=document.getElementById('typeArnaque')?document.getElementById('typeArnaque').value:'Non précisé'; let box=document.getElementById('certificatBox'); box.style.display='block'; box.innerHTML='<h3>📜 CERTIFICAT KF - PREUVE DE SIGNALEMENT</h3><p><b>KOUAME FELIX - IA Anti-Arnaque PRO</b></p><p><b>Type : '+typeA+'</b></p><p>'+rapportText.replace(/\n/g,'<br>')+'</p><p>✅ Signalement enregistré - En cours de vérification par KF IA le '+info.full+'</p><button class="btn-blue" onclick="copierRapport()">📋 Copier Certificat</button>'; parler("Certificat KF généré. Tu peux le présenter à la police."); }
 function verifierNumero(){
   let num=document.getElementById('numAVerifier').value.trim(); let box=document.getElementById('compteurResult');
   if(!num){ parler("Mets le numéro à vérifier."); alert('Mets le numéro !'); return; }
   let n = baseNumeros[num]||0; box.style.display='block';
   if(n>=1){
-    box.style.background='#ef4444'; box.innerHTML='🔴 DANGER ! '+num+' a déjà arnaqué '+n+' fois !';
-    afficherClignotantComplet('DANGER ! NUMÉRO DÉJÀ SIGNALÉ ! IA DEDANS', '📱 Numéro vérifié : '+num+'<br>🔴 Ce numéro a déjà arnaqué <b>'+n+' fois</b> !<br>⚠️ Ne pas répondre ! Ne pas envoyer d argent !<br>🚨 Bloque ce numéro tout de suite !');
-    parler('Attention danger ! Ce numéro a déjà arnaqué '+n+' fois. Ne pas répondre.');
+    box.style.background='#ef4444'; box.innerHTML='🔴 DANGER ! '+num+' a été signalé '+n+' fois !';
+    afficherClignotantComplet('DANGER ! NUMÉRO DÉJÀ SIGNALÉ ! IA DEDANS', '📱 Numéro vérifié : '+num+'<br>🔴 Ce numéro a été signalé <b>'+n+' fois</b> !<br>⚠️ Ne pas répondre ! Ne pas envoyer d argent !<br>🚨 Bloque ce numéro tout de suite !');
+    parler('Attention danger ! Ce numéro a été signalé '+n+' fois. Ne pas répondre.');
   } else { box.style.background='#22c55e'; box.innerHTML='✅ '+num+' n a pas encore été signalé.'; parler('Ce numéro n a pas encore été signalé.'); }
 }
 function parlerBienvenue(){ let info=getDateHeureJour(); parler("Bienvenue dans l application Anti-Arnaque de Kouame Felix. IA dedans. Je suis ton gardien. Je protège ton argent. Aujourd hui nous sommes "+info.jour+" "+info.date+", il est "+info.heureVoix+"."); }
-function parlerExplicationComplete(){ parler("Voici ce que l IA fait, IA dedans. Un, elle vérifie les messages et les liens. Deux, elle compte combien de fois un numéro a arnaqué. Trois, elle t arrête avant d envoyer l argent avec le mode Gardien. Quatre, elle vérifie avant que tu rappelles un inconnu. Cinq, elle signale l arnaqueur avec preuve, certificat et SOS Police. Six, elle te donne le Top 10. Sept, elle te donne un conseil chaque jour. Huit, elle parle dans plus de quarante langues. Neuf, elle scanne ton téléphone. Dix, elle te donne la police et le service secret de tous les pays. Onze, elle te fait gagner avec le Premium deux cents francs par jour, mille cinq cents par semaine, six mille par mois. Et le clignotant contient tout. Et le mode nuit jour est automatique."); }
+function parlerExplicationComplete(){ parler("Voici ce que l IA fait, IA dedans. Un, elle vérifie les messages et les liens. Deux, elle compte combien de fois un numéro a été signalé. Trois, elle t arrête avant d envoyer l argent avec le mode Gardien. Quatre, elle vérifie avant que tu rappelles un inconnu. Cinq, elle signale avec preuve, certificat et SOS Police. Six, elle te donne le Top 10. Sept, elle te donne un conseil chaque jour. Huit, elle parle dans plus de quarante langues. Neuf, elle scanne ton téléphone. Dix, elle te donne la police et le service secret de tous les pays. Onze, elle te fait gagner avec le Premium deux cents francs par jour, mille cinq cents par semaine, six mille par mois. Et le clignotant contient tout. Et le mode nuit jour est automatique."); }
 function parlerModeEmploi(){ parler("Voici comment utiliser. Colle le message suspect dans le détecteur. Vérifie le numéro. Si c est rouge et que ça clignote, n envoie pas d argent. Si tu veux envoyer de l argent, utilise le mode Gardien. Si tu as été arnaqué, signale et clique SOS Police. IA dedans. Mode nuit jour automatique."); }
 function parlerNuitJour(){ parler("Le mode nuit jour automatique, c est simple. Le matin de six heures à dix huit heures, l application met le mode jour, fond blanc, pour bien voir au soleil. Le soir de dix huit heures à six heures du matin, elle met le mode nuit, fond noir, pour ne pas fatiguer les yeux. Tu n as rien à faire, l IA regarde l heure toute seule et elle change toute seule. Tu peux aussi changer à la main si tu veux, et remettre en automatique."); }
-function parlerGardienExplication(){ parler("Le mode Gardien, c est ton protecteur avant d envoyer l argent. IA dedans. Tu mets combien, le numéro, et le nom. Si le numéro a déjà arnaqué, je te dis stop avec le clignotant complet."); }
+function parlerGardienExplication(){ parler("Le mode Gardien, c est ton protecteur avant d envoyer l argent. IA dedans. Tu mets combien, le numéro, et le nom. Si le numéro a été signalé, je te dis stop avec le clignotant complet."); }
 function parlerStats(){ parler("Voici tes statistiques. Tu as fait "+total+" scans. Tu as détecté "+arnaques+" arnaques. Tu as "+propres+" messages propres."); }
 function parlerPremiumExplication(){ parler("Le Premium, c est pour être protégé sans limite. Jour, deux cents francs pour un jour. Semaine, mille cinq cents francs pour sept jours. Mois, six mille francs pour trente jours."); }
 function parlerPremiumJour(){ parler("Formule jour, deux cents francs pour un jour."); }
@@ -371,12 +395,12 @@ function parlerPremiumSemaine(){ parler("Formule semaine, mille cinq cents franc
 function parlerPremiumMois(){ parler("Formule mois, six mille francs pour trente jours."); }
 function parlerParrainageExplication(){ parler("Le parrainage, c est simple. Invite cinq amis, tu gagnes un jour Premium gratuit."); }
 function parlerSuspect(){ parler("Attention, message suspect. Fais très attention. Ne donne pas ton argent, ne donne pas ton code."); }
-function parlerDanger(){ parler("Danger ! Ne pas répondre ! Ne pas envoyer d argent ! C est un arnaqueur !"); }
+function parlerDanger(){ parler("Danger ! Ne pas répondre ! Ne pas envoyer d argent !"); }
 function parlerAvantAppelExplication(){ parler("Vérifier avant d appeler, c est important. Un numéro inconnu t a appelé, ne rappelle pas tout de suite. Vérifie d abord."); }
 function parlerDetecteurExplication(){ parler("Le détecteur IA, c est le cerveau de l appli. IA dedans. Tu colles un message, un lien ou un numéro. Il cherche les mots d arnaque. Si c est rouge, c est arnaque. Si c est orange, c est suspect. Si c est vert, c est propre. Et le clignotant te montre tout."); }
-function parlerCompteurExplication(){ parler("Le compteur, c est le nombre de fois qu un numéro a arnaqué. Plus il arnaque, plus il apparaît dans le Top 10."); }
-function parlerSignalerExplication(){ parler("Pour signaler, mets le numéro de l arnaqueur, ton numéro comme preuve, ton nom, la date, l heure, le jour, son message, le montant et ton pays. Ensuite clique signaler. Le clignotant va montrer tout ton rapport."); }
-function parlerCertificatExplication(){ parler("Le certificat KF, c est ta preuve officielle. Il y a le numéro de l arnaqueur, ton numéro, la date, l heure, le jour, le montant."); }
+function parlerCompteurExplication(){ parler("Le compteur, c est le nombre de fois qu un numéro a été signalé. Plus il est signalé, plus il apparaît dans le Top 10."); }
+function parlerSignalerExplication(){ parler("Pour signaler, mets le numéro signalé, ton numéro comme preuve, ton nom, la date, l heure, le jour, son message, le montant et ton pays. Ensuite clique signaler. Le clignotant va montrer tout ton rapport."); }
+function parlerCertificatExplication(){ parler("Le certificat KF, c est ta preuve de signalement. Il y a le numéro signalé, ton numéro, la date, l heure, le jour, le montant."); }
 function parlerScanExplication(){ parler("Le scan, c est pour vérifier ton téléphone. IA dedans. Je vérifie de zéro à cent pour cent s il y a un virus."); }
 function parlerPoliceExplication(){ parler("La police et le service secret, c est pour savoir qui appeler. Chaque pays a son indicatif, son numéro de police, et son service secret."); }
 function parlerIndicatif(){ let v=document.getElementById('pays').value; if(!v){ parler("Choisis d abord un pays."); return; } parler(v); }
@@ -407,7 +431,7 @@ function checkScam(){
   let t=document.getElementById('msg').value.toLowerCase(); let orig=document.getElementById('msg').value; let box=document.getElementById('res'); let info=getDateHeureJour(); let trad=getTrad();
   if(!t){parler(trad.colle); alert(trad.colle);return;}
   let mots=["gagné","gagne","gagner","félicitation","bravo","loterie","lotto","cadeau","500000","1000000","million","code","otp","pin","mot de passe","débloquer","bloqué","suspendu","vérifier","urgent","vite","maintenant","dernière chance","clique","lien","orange money","mtn","momo","moov","wave","free money","airtel","transfert","envoyer argent","envoie","retrait","frais","dossier","douane","colis","livraison","banque","police","plainte","amende","prison","whatsapp","facebook","piraté","hack","double","multiplie","investir","crypto","bitcoin","trading","doubler","bénéfice","offre","promotion","gratuit","argent facile","travail à domicile","recrutement","visa","voyage","canada","france","loterie nationale","lonaci","pmu","paris","1xbet","coupon","recharge","crédit","prêt","aide","subvention","gouvernement","ministère","onu","unicef","don","héritage","avocat","notaire","western union","moneygram","ria","sendwave","http","bit.ly","t.me",".xyz",".top","you won","congratulations","lottery","gift","prize","won","click here","verify","suspended","blocked","password","send money","double your money","investment","faux lien","faux contrat","faux travail","contrat de travail","contrat","offre d'emploi","emploi canada","travail canada","travail france","visa canada","visa france","permis de travail","recrutement canada","recrutement france","frais de visa","frais de dossier","frais d'inscription","paye les frais","envoie les frais","faux site","faux orange","faux wave","tinyurl","bitly",".click",".online",".site",".shop",".buzz",".fun","faux document","faux papier","faux passeport","faux diplome","bourse","bourse d'étude","dv lottery","green card","immigration canada","embauche","salaire","3000 euros","5000 euros","sans expérience","sans diplome","travail sans diplome","gagner de l'argent facile","investissement","rendement","100% garanti","colis bloqué","votre colis","colis en attente","frais de livraison","frais de dédouanement","paye la douane","compte suspendu","compte bloqué","mise à jour","vérifiez votre compte","confirmez votre compte","code de vérification","code de confirmation","ne dis à personne","garde secret","secret","opportunité","opportunité unique","gains garantis","argent rapide","revenu passif","devenez riche","riche rapidement","investis 10000","investis 50000","retour sur investissement","trading rentable","signaux trading","vip trading","groupe vip","gagnez chaque jour","paris truqués","match truqué","coupon sûr","coupon gagnant","aide financière","aide gouvernement","allocation","prime","subvention familiale","je t'aime","mon amour","relation","je suis militaire","je suis en mission","je suis américain","je suis veuf","envoie-moi","carte cadeau","carte itunes","carte google play","carte amazon","recharge-moi","je suis bloqué à l'étranger","aide-moi à payer","urgence familiale","hôpital","accident","je suis à l'hôpital","faux profil","faux compte","compte piraté","on a piraté","sécurité de votre compte","votre compte sera fermé","dernière chance","agis vite","ne rate pas","offre limitée","places limitées","inscription gratuite","formation gratuite","gagner sans travailler","travail en ligne","copier coller","gagne 50000 par jour","gagne 100000 par semaine","business en ligne","marketing","forex","binance","usdt","pi network","minage","airdrop","crypto gratuit","double tes bitcoins","elon musk","giveaway","crypto giveaway"];
-  let trouves=mots.filter(m=>t.includes(m)); let liens=extraireLiens(t); let infoCompteur=""; liens.forEach(l=>{ let c=baseLiens[l]||0; if(c>=1){ trouves.push("LIEN DÉJÀ UTILISÉ "+c+" FOIS"); infoCompteur+='<br>🔗 Ce lien a déjà servi à arnaquer '+c+' fois : '+l; } });
+  let trouves=mots.filter(m=>t.includes(m)); let liens=extraireLiens(t); let infoCompteur=""; liens.forEach(l=>{ let c=baseLiens[l]||0; if(c>=1){ trouves.push("LIEN DÉJÀ UTILISÉ "+c+" FOIS"); infoCompteur+='<br>🔗 Ce lien a déjà servi à signaler '+c+' fois : '+l; } });
   box.style.display='block'; document.getElementById('actionBtns').style.display='flex'; total++;
   if(trouves.length>=2){
     arnaques++; box.style.background='#ef4444'; box.style.color='white'; box.innerHTML='🚨 IA DEDANS : ATTENTION ARNAQUE !<br>Mots : '+trouves.slice(0,6).join(', ')+infoCompteur+'<br><br>📅 '+info.jour+' '+info.date+'<br>🕐 '+info.heure;
@@ -434,30 +458,39 @@ function clearHistory(){ document.getElementById('history').innerHTML='<p class=
 function buyPremium(type){ let info=getDateHeureJour(); document.getElementById('premiumStatus').innerText='Statut : 👑 PREMIUM ACTIVÉ - '+type+' - '+info.full; parler("Merci ! Premium activé. Formule "+type+". Tu es maintenant super protégé, sans limite."); alert('PREMIUM '+type+' - Merci !'); }
 function signalerArnaqueur(){
   let num=document.getElementById('numArnaqueur').value.trim(); let numV=document.getElementById('numVictime').value.trim(); let nomV=document.getElementById('nomVictime').value.trim(); let msgA=document.getElementById('msgArnaqueur').value.trim(); let montant=document.getElementById('montantArnaque').value.trim(); let paysS=document.getElementById('paysSignal').value; let dateChoisie=document.getElementById('dateArnaque').value; let heureChoisie=document.getElementById('heureArnaque').value; let jourChoisi=document.getElementById('jourArnaque').value; let info=getDateHeureJour();
-  if(!num){ parler("Écris d abord le numéro de l arnaqueur"); alert('Écris le numéro !'); return; }
+  let typeA=document.getElementById('typeArnaque')?document.getElementById('typeArnaque').value:'Autre arnaque';
+  if(!num){ parler("Écris d abord le numéro signalé"); alert('Écris le numéro !'); return; }
   if(!numV){ parler("Écris aussi ton numéro de victime comme preuve"); alert('Écris ton numéro victime !'); return; }
   baseNumeros[num]=(baseNumeros[num]||0)+1; let liens=extraireLiens(msgA.toLowerCase()); liens.forEach(l=>{ baseLiens[l]=(baseLiens[l]||0)+1; }); sauverBase(); afficherTop10(); majCommunaute();
   let dateFinale=dateChoisie||info.dateISO; let heureFinale=heureChoisie||info.timeISO; let jourFinal=jourChoisi==='auto'?info.jour:jourChoisi;
-  rapportText="🚨 SIGNALEMENT ARNAQUEUR - KOUAME FELIX\n\n📅 DATE : "+dateFinale+"\n📆 JOUR : "+jourFinal+"\n🕐 HEURE : "+heureFinale+"\n📅 Signalement : "+info.full+"\n\n📱 Arnaqueur : "+num+"\n⚠️ Ce numéro a déjà arnaqué "+baseNumeros[num]+" fois !\n👤 Victime (Preuve) : "+numV+"\n👤 Nom : "+(nomV||"Non donné")+"\n🌍 Pays : "+paysS+"\n💬 Message / Lien : "+(msgA||"Pas de message")+"\n💰 Montant : "+(montant||"0F");
-  let box=document.getElementById('rapport'); box.style.display='block'; box.innerHTML="✅ SIGNALEMENT PRÊT !<br><br>📅 "+dateFinale+"<br>📆 "+jourFinal+"<br>🕐 "+heureFinale+"<br>📱 "+num+"<br>🔴 Ce numéro a déjà arnaqué <b>"+baseNumeros[num]+" fois</b> !<br>👤 "+numV+"<br>🌍 "+paysS+"<br>💰 "+(montant||"0F"); document.getElementById('btnRapport').style.display='flex'; total++; arnaques++; updateStats(); addHistory('🚨 SIGNALÉ : '+num+' - '+baseNumeros[num]+' fois');
-  afficherClignotantComplet('SIGNALEMENT ENREGISTRÉ ! IA DEDANS - ARNAQUEUR BLOQUÉ !', '📱 Arnaqueur : '+num+'<br>🔴 Ce numéro a déjà arnaqué <b>'+baseNumeros[num]+' fois</b> !<br>👤 Victime Preuve : '+numV+'<br>👤 Nom : '+(nomV||'Non donné')+'<br>🌍 Pays : '+paysS+'<br>💬 Message : '+(msgA||'Pas de message')+'<br>💰 Montant : '+(montant||'0F')+'<br>📅 Date Arnaque : '+dateFinale+'<br>📆 Jour : '+jourFinal+'<br>🕐 Heure : '+heureFinale+'<br><br>✅ Rapport prêt ! Clique SOS Police ou Certificat en bas !');
-  parler('Signalement enregistré. IA dedans. Ce numéro a déjà arnaqué '+baseNumeros[num]+' fois. Ton rapport est prêt. Le clignotant montre tout.');
+  rapportText="🚨 SIGNALEMENT - KOUAME FELIX\n\n📅 DATE : "+dateFinale+"\n📆 JOUR : "+jourFinal+"\n🕐 HEURE : "+heureFinale+"\n📅 Signalement : "+info.full+"\n\n🎭 Type d arnaque : "+typeA+"\n📱 Numéro signalé : "+num+"\n⚠️ Ce numéro a été signalé "+baseNumeros[num]+" fois !\n👤 Victime (Preuve) : "+numV+"\n👤 Nom : "+(nomV||"Non donné")+"\n🌍 Pays : "+paysS+"\n💬 Message / Lien : "+(msgA||"Pas de message")+"\n💰 Montant : "+(montant||"0F");
+  let box=document.getElementById('rapport'); box.style.display='block'; box.innerHTML="✅ SIGNALEMENT PRÊT !<br><br>🎭 "+typeA+"<br>📅 "+dateFinale+"<br>📆 "+jourFinal+"<br>🕐 "+heureFinale+"<br>📱 "+num+"<br>🔴 Ce numéro a été signalé <b>"+baseNumeros[num]+" fois</b> !<br>👤 "+numV+"<br>🌍 "+paysS+"<br>💰 "+(montant||"0F"); document.getElementById('btnRapport').style.display='flex'; total++; arnaques++; updateStats(); addHistory('🚨 SIGNALÉ : '+num+' - '+baseNumeros[num]+' fois - '+typeA);
+  afficherClignotantComplet('SIGNALEMENT ENREGISTRÉ ! IA DEDANS', '🎭 Type : '+typeA+'<br>📱 Numéro signalé : '+num+'<br>🔴 Ce numéro a été signalé <b>'+baseNumeros[num]+' fois</b> !<br>👤 Victime Preuve : '+numV+'<br>👤 Nom : '+(nomV||'Non donné')+'<br>🌍 Pays : '+paysS+'<br>💬 Message : '+(msgA||'Pas de message')+'<br>💰 Montant : '+(montant||'0F')+'<br>📅 Date : '+dateFinale+'<br>📆 Jour : '+jourFinal+'<br>🕐 Heure : '+heureFinale+'<br><br>✅ Rapport prêt ! Clique SOS Police ou Certificat en bas !');
+  parler('Signalement enregistré. IA dedans. Type : '+typeA+'. Ce numéro a été signalé '+baseNumeros[num]+' fois. Ton rapport est prêt. Le clignotant montre tout.');
 }
 function copierRapport(){ if(!rapportText){parler("Signale d abord un numéro.");alert('Signale d abord');return;} navigator.clipboard.writeText(rapportText); parler("Rapport copié. Certificat copié."); alert('Rapport copié !'); }
 function partagerRapport(){ if(!rapportText){parler("Signale d abord un numéro.");alert('Signale d abord');return;} parler("Je partage le rapport sur WhatsApp."); window.open("https://wa.me/?text="+encodeURIComponent(rapportText),'_blank'); }
-// === ✅ NOUVEAU AJOUTÉ PAR KF - SANS TOUCHER LE RESTE ===
 function majCommunaute(){ let totalBloques=0; Object.values(baseNumeros).forEach(v=>{ totalBloques+=v; }); let el=document.getElementById('cCommunaute'); if(el) el.innerText=totalBloques; }
-function parlerCommunaute(){ majCommunaute(); let totalBloques=0; Object.values(baseNumeros).forEach(v=>{ totalBloques+=v; }); parler("Bravo communauté ! Déjà "+totalBloques+" arnaqueurs bloqués par la communauté ! Continue à signaler !"); }
-function partagerArnaqueurWhatsApp(){ let num=document.getElementById('numPartager').value.trim(); if(!num){ parler("Mets le numéro de l arnaqueur à partager."); alert('Mets le numéro !'); return; } let c=baseNumeros[num]||0; let txt='🚨 ATTENTION ARNAQUEUR ! Ne pas envoyer d argent à ce numéro : '+num+' - Il a déjà arnaqué '+c+' fois ! Vérifié avec l appli Anti-Arnaque de KOUAME FELIX : '+location.href; parler("Je partage ce numéro d arnaqueur sur WhatsApp pour protéger tes amis."); window.open("https://wa.me/?text="+encodeURIComponent(txt),'_blank'); }
-function alerteVocaleArnaqueur(){ parler("Attention arnaqueur ! Attention arnaqueur ! Ne pas envoyer d argent ! Bloque ce numéro tout de suite !"); if(navigator.vibrate) navigator.vibrate([500,200,500,200,500]); setTimeout(()=>parler("Attention arnaqueur ! Ne pas envoyer d argent !"),2500); }
+function parlerCommunaute(){ majCommunaute(); let totalBloques=0; Object.values(baseNumeros).forEach(v=>{ totalBloques+=v; }); parler("Bravo communauté ! Déjà "+totalBloques+" signalements par la communauté ! Continue à signaler !"); }
+function partagerArnaqueurWhatsApp(){ let num=document.getElementById('numPartager').value.trim(); if(!num){ parler("Mets le numéro signalé à partager."); alert('Mets le numéro !'); return; } let c=baseNumeros[num]||0; let txt='🚨 ATTENTION SIGNALEMENT ! Numéro signalé : '+num+' - Il a été signalé '+c+' fois ! Vérifié avec l appli Anti-Arnaque de KOUAME FELIX : '+location.href; parler("Je partage ce signalement sur WhatsApp pour protéger tes amis."); window.open("https://wa.me/?text="+encodeURIComponent(txt),'_blank'); }
+function alerteVocaleArnaqueur(){ parler("Attention ! Attention ! Ne pas envoyer d argent ! Bloque ce numéro tout de suite !"); if(navigator.vibrate) navigator.vibrate([500,200,500,200,500]); setTimeout(()=>parler("Attention ! Ne pas envoyer d argent !"),2500); }
 setTimeout(majCommunaute,500);
-// === ✅ FIN NOUVEAU AJOUTÉ ===
-// === 📲 TÉLÉCHARGER AVEC LOGO ===
 let deferredPrompt=null;
 window.addEventListener('beforeinstallprompt', (e)=>{ e.preventDefault(); deferredPrompt=e; document.getElementById('installInfo').innerText='✅ Prêt à installer ! Clique sur TÉLÉCHARGER en haut !'; });
 function installerAppli(){
   if(deferredPrompt){ deferredPrompt.prompt(); deferredPrompt.userChoice.then(()=>{ deferredPrompt=null; }); }
   else { document.getElementById('installInfo').innerText='Sur Android : 3 points ⋮ > Ajouter à l\'écran d\'accueil. Sur iPhone : Partager > Sur l\'écran d\'accueil. Ton logo KF + Anti Arnaque Cybercriminalité - IA KOUAME FELIX va apparaître !'; parler("Pour télécharger, clique sur les trois points, puis ajouter à l écran d accueil. Ton logo et ton nouveau nom vont apparaître."); alert('Pour télécharger : Android = 3 points > Ajouter à l\'écran d\'accueil. iPhone = Partager > Sur l\'écran d\'accueil.'); }
+}
+// ✅ NOUVEAU - IMPRIMER CERTIFICAT
+function imprimerCertificat(){
+  if(!rapportText){ parler("Signale d abord pour imprimer."); alert('Signale d abord !'); return; }
+  let typeA=document.getElementById('typeArnaque')?document.getElementById('typeArnaque').value:'Non précisé';
+  let info=getDateHeureJour();
+  let box=document.getElementById('certificatBox');
+  box.style.display='block';
+  box.innerHTML='<h3>📜 CERTIFICAT DE SIGNALEMENT - KF</h3><p><b>KOUAME FELIX - IA Anti-Arnaque PRO</b></p><p><b>Type d arnaque : '+typeA+'</b></p><p>'+rapportText.replace(/\n/g,'<br>')+'</p><p>✅ Signalement enregistré - En cours de vérification - '+info.full+'</p><p>Numéro du certificat : CERT-'+Date.now()+'</p><p>Signature : ___________________</p>';
+  parler("Certificat prêt. Type : "+typeA+". J ouvre l imprimante.");
+  setTimeout(function(){ window.print(); },800);
 }
 </script>
 </body>
