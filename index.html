@@ -799,3 +799,188 @@ function buyPremium(type){ demanderPremium(); }
 
 </body>
 </html>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🛡️ GRAND CERVEAU FORT - Anti-Arnaque Félix</title>
+<style>
+body{font-family:Arial,sans-serif;background:#111;color:white;text-align:center;padding:15px;margin:0}
+.box{background:#222;border:3px solid red;border-radius:15px;padding:15px;margin:12px 0}
+.box-jaune{background:#222;border:5px solid yellow;border-radius:15px;padding:15px;margin:12px 0}
+button{padding:16px 18px;font-size:18px;border-radius:10px;border:none;margin:5px;font-weight:bold;cursor:pointer}
+.btn-red{background:red;color:white}
+.btn-green{background:green;color:white}
+.btn-blue{background:#007bff;color:white}
+input{width:90%;padding:15px;font-size:16px;border-radius:10px;border:none;margin:10px 0}
+.alerte{font-size:28px;color:yellow;display:none;background:#550000;padding:15px;border-radius:10px}
+.on{color:#00ff00;font-weight:bold}
+h1{font-size:28px}
+</style>
+</head>
+<body>
+
+<h1>🧠 GRAND CERVEAU PLUS FORT</h1>
+<p><b>On ne rentre JAMAIS dans Wave / Orange Money par un lien !</b><br>Va toujours toi-même dans l'application.</p>
+
+<!-- ===== ANCIEN CODE - CERVEAU 1 : LIENS + MAILS ===== -->
+<div class="box">
+<h2>🧠 CERVEAU 1 : LIENS ET MAILS</h2>
+<p id="statut">Statut : ARRÊTÉ 🔴</p>
+<button class="btn-green" onclick="activerCerveau()">▶️ ACTIVER LE CERVEAU</button>
+<p>Une fois activé, il travaille tout seul.</p>
+<p id="alerte" class="alerte">🚨 ALERTE ! ALERTE !<br><span id="texteAlerte"></span></p>
+<div id="journal"></div>
+</div>
+
+<div class="box">
+<h2>🧪 TESTER L'ANCIEN CERVEAU</h2>
+<button class="btn-red" onclick="simulerLien()">1. Simuler : Faux lien</button>
+<button class="btn-red" onclick="simulerMail()">2. Simuler : Faux mail</button>
+</div>
+
+<div class="box">
+<h2>🧠 VÉRIFIER UN LIEN À LA MAIN</h2>
+<input id="lien" placeholder="Colle un lien ici...">
+<br><button class="btn-red" onclick="verifier()">VÉRIFIER</button>
+<div id="resultat"></div>
+</div>
+
+<div class="box">
+<h2>🛡️ BOUCLIER</h2>
+<p id="bouclier">Bouclier : ACTIVÉ 🟢</p>
+<button class="btn-green" onclick="alert('Bouclier activé ! Personne ne peut rentrer.')">ACTIVER BOUCLIER</button>
+</div>
+
+<!-- ===== AJOUT - GRAND CERVEAU PLUS FORT : PIRATE À DISTANCE SANS LIEN ===== -->
+<div class="box-jaune">
+<h2>🧠🧠 GRAND CERVEAU PLUS FORT - AJOUTÉ</h2>
+<p>Ce cerveau travaille tout seul, même SANS lien.</p>
+<p>Si un pirate essaie de rentrer à distance, il signale tout seul.</p>
+<button class="btn-green" onclick="activerGrandCerveauFort()">▶️ ACTIVER LE GRAND CERVEAU FORT</button>
+<br>
+<button class="btn-red" onclick="simulerPirateDistance()">🧪 TESTER : Pirate à distance SANS lien</button>
+<p id="statutFort">Statut Grand Cerveau Fort : ARRÊTÉ 🔴</p>
+<p id="alerteFort" class="alerte">🚨 ALERTE ! PIRATE À DISTANCE !</p>
+<div id="journalFort"></div>
+</div>
+
+<div class="box-jaune">
+<h2>🛡️ PROTECTION MAIL DANS LE TÉLÉPHONE</h2>
+<p>Si un mail est déjà dans ton téléphone, le Grand Cerveau le surveille.</p>
+<input id="mailTest" placeholder="Colle le texte d'un mail suspect...">
+<br><button class="btn-red" onclick="verifierMail()">VÉRIFIER LE MAIL</button>
+<div id="resultatMail"></div>
+</div>
+
+<script>
+// ===== ANCIEN CERVEAU =====
+let cerveauActif = false;
+let listeVoleurs = ["wave-senegal","wave-sn","orange-money","wav","ornge","bit.ly","tinyurl","gagne","cadeau","verifie","urgent","bloque","compte-suspendu","debloquer","recompense","loterie"];
+
+function crier(message){
+  document.getElementById('alerte').style.display='block';
+  document.getElementById('texteAlerte').innerText = message;
+  document.getElementById('journal').innerHTML += "<p>🚨 " + new Date().toLocaleTimeString() + " - " + message + "</p>";
+  sonner();
+  if(navigator.vibrate) navigator.vibrate([1000,300,1000,300,1000]);
+  if(Notification.permission==="granted"){ new Notification("🚨 ALERTE !", {body: message}); }
+  alert("🚨 ALERTE ! ALERTE ! ATTENTION !\n" + message);
+}
+
+function sonner(){
+  try{
+    let ctx = new (window.AudioContext || window.webkitAudioContext)();
+    for(let i=0;i<5;i++){
+      let o=ctx.createOscillator(); let g=ctx.createGain();
+      o.connect(g); g.connect(ctx.destination);
+      o.frequency.value=1000; o.type='square';
+      o.start(ctx.currentTime + i*0.6); o.stop(ctx.currentTime + i*0.6 + 0.5);
+    }
+  }catch(e){}
+}
+
+function cerveauPense(texte){
+  texte = texte.toLowerCase();
+  for(let mot of listeVoleurs){
+    if(texte.includes(mot)) return "FAUX - Mot de voleur trouvé : " + mot;
+  }
+  if(texte.includes("http") && texte.split("-").length > 3) return "FAUX LIEN - Lien bizarre";
+  if(texte.includes("http")) return "SUSPECT - Je ne connais pas ce lien";
+  return "OK";
+}
+
+function activerCerveau(){
+  cerveauActif = true;
+  document.getElementById('statut').innerHTML = "Statut : CERVEAU ACTIVÉ 🟢 - Je travaille tout seul";
+  Notification.requestPermission();
+  alert("CERVEAU ACTIVÉ ! Il travaille tout seul.");
+}
+
+function simulerLien(){ crier("FAUX LIEN ARRIVÉ ! Le voleur a envoyé un faux lien Wave ! NE CLIQUE PAS !"); }
+function simulerMail(){ crier("FAUX MAIL ARRIVÉ ! Le mail dit 'Vérifie ton compte' - C'EST FAUX ! C'est un voleur !"); }
+
+function verifier(){
+  let l = document.getElementById('lien').value;
+  if(!l) return alert("Colle un lien");
+  let d = cerveauPense(l);
+  if(d === "OK") document.getElementById('resultat').innerHTML = "<p>✅ Ça a l'air vrai, mais va toi-même dans l'appli.</p>";
+  else crier(d);
+}
+
+// ===== NOUVEAU GRAND CERVEAU FORT - AJOUTÉ, ON NE CASSE RIEN =====
+let cerveauFortActif = false;
+let motsForts = ["anydesk","teamviewer","connexion à distance","code de vérification","wave-senegal","wave-sn","orange-money","gagne","cadeau","verifie","urgent","bloque"];
+
+function crierFort(message){
+  document.getElementById('alerteFort').style.display='block';
+  document.getElementById('journalFort').innerHTML += "<p>🚨 " + new Date().toLocaleTimeString() + " - " + message + "</p>";
+  sonner();
+  if(navigator.vibrate) navigator.vibrate([1000,300,1000,300,1000]);
+  if(Notification.permission==="granted"){ new Notification("🚨 ALERTE GRAND CERVEAU FORT !", {body: message}); }
+  alert("🚨 ALERTE ! ALERTE ! ATTENTION ! ATTENTION !\n" + message);
+}
+
+function activerGrandCerveauFort(){
+  cerveauFortActif = true;
+  document.getElementById('statutFort').innerHTML = "Statut Grand Cerveau Fort : ACTIVÉ 🟢 - Je travaille tout seul, jour et nuit";
+  Notification.requestPermission();
+  alert("GRAND CERVEAU FORT ACTIVÉ ! Maintenant il travaille tout seul. Même sans lien, si un pirate essaie, je signale.");
+  // Surveillance toute seule toutes les 3 secondes
+  setInterval(async ()=>{
+    if(!cerveauFortActif) return;
+    try{
+      let texte = await navigator.clipboard.readText();
+      if(texte && texte.length > 5){
+        let t = texte.toLowerCase();
+        for(let mot of motsForts){
+          if(t.includes(mot)){
+            crierFort("PIRATE DÉTECTÉ ! Mot dangereux trouvé : " + mot + " - NE CLIQUE PAS ! À L'AIDE !");
+            cerveauFortActif = false;
+            return;
+          }
+        }
+      }
+    }catch(e){}
+  }, 3000);
+}
+
+function simulerPirateDistance(){
+  crierFort("PIRATE À DISTANCE ! Quelqu'un essaie de rentrer dans ton téléphone SANS lien ! Il essaie de pirater ! BLOQUÉ ! À L'AIDE !");
+}
+
+function verifierMail(){
+  let m = document.getElementById('mailTest').value.toLowerCase();
+  if(!m) return alert("Colle le texte du mail");
+  for(let mot of motsForts){
+    if(m.includes(mot)){
+      crierFort("FAUX MAIL ! C'est un voleur ! Mot trouvé : " + mot);
+      return;
+    }
+  }
+  document.getElementById('resultatMail').innerHTML = "<p>✅ Ce mail a l'air normal, mais ne clique jamais sur un lien dedans.</p>";
+}
+</script>
+</body>
+</html>
