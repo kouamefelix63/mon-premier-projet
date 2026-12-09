@@ -1073,3 +1073,36 @@ document.getElementById('restePremium').innerText='Il te reste : '+(limite-deja)
 afficherReste();
 </script>
 <!-- ===== FIN TOUT LE PREMIUM ===== -->
+<!-- BOUTON IA QUI PARLE POUR FELIX -->
+<button id="btnVoixIA" onclick="activerVoixIA()" style="position:fixed;bottom:10px;right:10px;z-index:9999;background:#000;color:#fff;padding:12px 16px;border-radius:20px;border:2px solid red;font-weight:bold;">IA - PARLE POUR MOI</button>
+<script>
+let voixIAActive = false;
+let codesDejaLus = new Set();
+function parlerIA(texte){
+  try{
+    let v = new SpeechSynthesisUtterance(texte);
+    v.lang = 'fr-FR';
+    speechSynthesis.cancel();
+    speechSynthesis.speak(v);
+  }catch(e){}
+}
+function activerVoixIA(){
+  voixIAActive = true;
+  parlerIA("Voix activee. Felix, je vais te prevenir pour chaque nouvelle commande.");
+  document.getElementById('btnVoixIA').innerText = "IA ACTIVEE";
+  setInterval(verifierNouvellesCommandesIA, 5000);
+}
+function verifierNouvellesCommandesIA(){
+  if(!voixIAActive) return;
+  let lignes = document.body.innerText.split("\n");
+  lignes.forEach(function(l){
+    if((l.includes("JOUR") || l.includes("SEMAINE") || l.includes("MOIS")) && l.includes("@")){
+      if(!codesDejaLus.has(l)){
+        codesDejaLus.add(l);
+        let type = l.includes("SEMAINE") ? "SEMAINE" : (l.includes("MOIS") ? "MOIS" : "JOUR");
+        parlerIA("Felix, nouvelle commande. Premium " + type);
+      }
+    }
+  });
+}
+</script>
