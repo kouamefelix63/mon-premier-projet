@@ -982,4 +982,94 @@ function verifierMail(){
   document.getElementById('resultatMail').innerHTML = "<p>✅ Ce mail a l'air normal, mais ne clique jamais sur un lien dedans.</p>";
 }
 </script>
- 
+ <!-- ===== TOUT LE PREMIUM ANTI-ARNAQUE - FÉLIX - À COLLER AVANT </body> ===== -->
+<div id="premium-box" style="font-family:Arial;background:#0F172A;color:white;padding:20px;border-radius:15px;margin:20px">
+<h2>🛡️ Premium Anti-Arnaque</h2>
+<p>Choisis ta formule :</p>
+<div class="plan" onclick="choisirPremium('JOUR',200,1,this)" style="border:2px solid #334155;padding:12px;border-radius:12px;margin-bottom:10px;cursor:pointer">JOUR - <b>200 F</b> - 24h - 15 vérifications</div>
+<div class="plan" onclick="choisirPremium('SEMAINE',1500,7,this)" style="border:2px solid #334155;padding:12px;border-radius:12px;margin-bottom:10px;cursor:pointer">SEMAINE - <b>1 500 F</b> - 7 jours - 50 vérifications / jour</div>
+<div class="plan" onclick="choisirPremium('MOIS',6000,30,this)" style="border:2px solid #334155;padding:12px;border-radius:12px;margin-bottom:10px;cursor:pointer">MOIS - <b>6 000 F</b> - 30 jours - 100 vérifications / jour</div>
+
+Ton mail : <input id="mailPremium" placeholder="Ton mail" style="width:100%;padding:13px;border-radius:10px;border:none;margin:8px 0">
+<button onclick="envoyerPremium()" style="width:100%;padding:15px;background:#22C55E;color:white;border:none;border-radius:12px;font-size:18px;font-weight:bold">ENVOYER MA DEMANDE</button>
+<p id="code1Premium" style="color:#FDE68A"></p>
+<p>Paye par Wave : <b>0759930222</b> - Puis dis à Félix : "J'ai payé"</p>
+<p id="resPremium"></p>
+<p id="restePremium" style="color:#94A3B8"></p>
+
+<hr>
+<button onclick="ouvrirAdmin()" style="width:100%;padding:12px;background:#334155;color:white;border:none;border-radius:10px">🔐 PANNEAU ADMIN - FÉLIX</button>
+<div id="adminBox" style="display:none;background:white;color:black;padding:15px;border-radius:12px;margin-top:15px">
+<h3>Admin - Demandes</h3>
+<p style="color:#64748B">Les demandes arrivent ici toutes seules :</p>
+<div id="listeAdmin"></div>
+</div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.0.0/firebase-app.js";
+import { getDatabase, ref, push, onValue, onChildAdded, onChildChanged, update } from "https://www.gstatic.com/firebasejs/10.0.0/firebase-database.js";
+
+// *** 1. METS TON firebaseConfig ICI ***
+const firebaseConfig = { apiKey:"METS-ICI", authDomain:"METS-ICI", databaseURL:"METS-ICI", projectId:"METS-ICI" };
+const app = initializeApp(firebaseConfig); const db = getDatabase(app);
+
+let formulePremium='JOUR', prixPremium=200, joursPremium=1;
+window.choisirPremium=(f,p,j,el)=>{formulePremium=f;prixPremium=p;joursPremium=j;
+document.querySelectorAll('.plan').forEach(e=>{e.style.borderColor='#334155';e.style.background='transparent';});
+el.style.borderColor='#22C55E'; el.style.background='#14532D';}
+
+window.envoyerPremium=()=>{
+let mail=document.getElementById('mailPremium').value;
+if(!mail){alert('Mets ton mail');return;}
+let premier=Math.floor(100000+Math.random()*900000);
+let demande=push(ref(db,'demandes'),{mail,formule:formulePremium,prix:prixPremium,jours:joursPremium,premier,statut:'ROUGE'});
+document.getElementById('code1Premium').innerText='Ton 1er code : '+premier+' - Envoyé à Félix automatiquement.';
+onValue(ref(db,'demandes/'+demande.key),(snap)=>{let d=snap.val();
+if(d && d.statut==='VERT'){
+let fin=Date.now()+d.jours*24*60*60*1000;
+localStorage.setItem('premium_jusqua',fin);
+localStorage.setItem('premium_formule',d.formule);
+document.getElementById('resPremium').innerText='✅ PREMIUM ACTIVÉ tout seul ! Jusqu au '+new Date(fin).toLocaleDateString();
+afficherReste();
+}});
+}
+
+window.ouvrirAdmin=()=>{
+let mdp=prompt('Mot de passe admin ?');
+if(mdp!=='felix123'){alert('Mauvais mot de passe');return;}
+document.getElementById('adminBox').style.display='block';
+}
+function afficherAdmin(id,d){
+let el=document.getElementById('admin-'+id);
+if(!el){el=document.createElement('div');el.id='admin-'+id;document.getElementById('listeAdmin').prepend(el);}
+let couleur=d.statut==='ROUGE'?'#FEE2E2':'#DCFCE7';
+el.style='padding:15px;border-radius:12px;margin:10px;background:'+couleur;
+el.innerHTML=`<b>${d.formule} - ${d.prix}F</b><br>Mail : ${d.mail}<br>1er code : ${d.premier}<br>${d.statut==='ROUGE'?'🔴 NOUVEAU - Vérifie Wave 0759930222':'🟢 CONFIRMÉ'}<br><button onclick="confirmerAdmin('${id}')" style="width:100%;padding:12px;background:#22C55E;color:white;border:none;border-radius:10px;margin-top:8px">CONFIRMER ✅</button>`;
+}
+onChildAdded(ref(db,'demandes'),(s)=>afficherAdmin(s.key,s.val()));
+onChildChanged(ref(db,'demandes'),(s)=>afficherAdmin(s.key,s.val()));
+window.confirmerAdmin=(id)=>{ if(confirm('Tu as bien reçu sur Wave 0759930222 ?')) update(ref(db,'demandes/'+id),{statut:'VERT'}); }
+
+// ===== LIMITES =====
+window.peutVerifier=()=>{
+let jusque=parseInt(localStorage.getItem('premium_jusqua')||'0');
+if(Date.now()>jusque){ return {ok:false, msg:'⛔ Ton Premium est fini. Reprends Jour 200F / Semaine 1500F / Mois 6000F'}; }
+let formule=localStorage.getItem('premium_formule')||'JOUR';
+let limite=formule==='JOUR'?15 : formule==='SEMAINE'?50 : 100;
+let aujourdhui=new Date().toLocaleDateString();
+let cle='verif_'+aujourdhui;
+let deja=parseInt(localStorage.getItem(cle)||'0');
+if(deja>=limite){ return {ok:false, msg:'⛔ Tu as fini tes '+limite+' vérifications pour aujourd hui. Reviens demain.'}; }
+localStorage.setItem(cle, deja+1);
+return {ok:true, reste: limite-(deja+1)};
+}
+window.afficherReste=()=>{
+let formule=localStorage.getItem('premium_formule')||'JOUR';
+let limite=formule==='JOUR'?15 : formule==='SEMAINE'?50 : 100;
+let deja=parseInt(localStorage.getItem('verif_'+new Date().toLocaleDateString())||'0');
+document.getElementById('restePremium').innerText='Il te reste : '+(limite-deja)+' vérifications aujourd hui';
+}
+afficherReste();
+</script>
+<!-- ===== FIN TOUT LE PREMIUM ===== -->
