@@ -1088,7 +1088,7 @@ function parlerIA(texte){
 }
 function activerVoixIA(){
   voixIAActive = true;
-  parlerIA("Voix activee. Felix, je vais te prevenir pour chaque nouvelle commande.");
+  parlerIA("Voix activee. Felix, je vais te prevenir pour chaque nouvelle commande, avec le code et le prix.");
   document.getElementById('btnVoixIA').innerText = "IA ACTIVEE";
   setInterval(verifierNouvellesCommandesIA, 5000);
 }
@@ -1100,7 +1100,9 @@ function verifierNouvellesCommandesIA(){
       if(!codesDejaLus.has(l)){
         codesDejaLus.add(l);
         let type = l.includes("SEMAINE") ? "SEMAINE" : (l.includes("MOIS") ? "MOIS" : "JOUR");
-        parlerIA("Felix, nouvelle commande. Premium " + type);
+        let prix = type === "JOUR" ? "1000 francs" : (type === "SEMAINE" ? "2000 francs" : "5000 francs");
+        let code = l.split("@")[1] ? l.split("@")[1].trim().split(" ")[0] : "";
+        parlerIA("Felix, nouvelle commande. Premium " + type + ". Code " + code + ". Prix " + prix);
       }
     }
   });
