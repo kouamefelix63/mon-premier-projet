@@ -1100,7 +1100,7 @@ function verifierNouvellesCommandesIA(){
       if(!codesDejaLus.has(l)){
         codesDejaLus.add(l);
         let type = l.includes("SEMAINE") ? "SEMAINE" : (l.includes("MOIS") ? "MOIS" : "JOUR");
-        let prix = type === "JOUR" ? "1000 francs" : (type === "SEMAINE" ? "2000 francs" : "5000 francs");
+        let prix = type === "JOUR" ? "200 francs" : (type === "SEMAINE" ? "1500 francs" : "6000 francs");
         let code = l.split("@")[1] ? l.split("@")[1].trim().split(" ")[0] : "";
         parlerIA("Felix, nouvelle commande. Premium " + type + ". Code " + code + ". Prix " + prix);
       }
