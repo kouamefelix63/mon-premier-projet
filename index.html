@@ -66,25 +66,28 @@ body.jour .nuitJourBox{background:#dbeafe;color:#0f172a}
 👉 Pour payer le PREMIUM, allez tout en bas de l'application, en dessous. Merci !
 </div>
 <script>
-let essaiFait = localStorage.getItem("essai_felix");
-let aPremium = localStorage.getItem("code_premium_felix");
 document.addEventListener("click", function(e){
-  let b = e.target.closest("button");
-  if(!b) return;
-  if(b.textContent.toLowerCase().includes("vérif")){
-    if(!aPremium && localStorage.getItem("essai_felix")==="oui"){
-      e.preventDefault(); e.stopPropagation();
-      alert("🔒 Tu as déjà fait ton 1 essai gratuit. C'est bloqué. Va tout en bas pour payer le PREMIUM.");
+  let premium = localStorage.getItem("code_premium_felix");
+  let essai = localStorage.getItem("essai_felix");
+  let texte = (e.target.textContent || "").toLowerCase();
+  if(!premium && essai === "oui"){
+    if(texte.includes("vérif") || texte.includes("verif") || texte.includes("analys")){
+      e.preventDefault();
+      e.stopPropagation();
+      e.stopImmediatePropagation();
+      alert("Bloque. Tu as deja fait ton 1 essai gratuit. Va tout en bas pour payer le PREMIUM.");
       window.scrollTo(0, document.body.scrollHeight);
       return false;
     }
-    if(!aPremium && !localStorage.getItem("essai_felix")){
-      localStorage.setItem("essai_felix","oui");
-      setTimeout(function(){ alert("✅ C'était ton 1 seul essai gratuit. C'est bloqué maintenant. Va tout en bas pour payer le PREMIUM."); },500);
+  }
+  if(!premium && !essai){
+    if(texte.includes("vérif") || texte.includes("verif") || texte.includes("analys")){
+      localStorage.setItem("essai_felix", "oui");
+      setTimeout(function(){ alert("C'etait ton 1 seul essai gratuit."); }, 800);
     }
   }
 }, true);
-</script>  
+</script> 
 <div class="top"><img src="logo-kf.jpg?v=2" class="logoKF" alt="KF Logo"><br>🛡️ Anti Arnaque  - IA<br>KOUAME FELIX<br>🤖 IA Anti-Arnaque PRO - MONDE ENTIER 🌍<div class="badge">⭐ VERSION 30.0 - TON VRAI CODE + TOP 10 MONDE + VRAIE IA - 50 NUMÉROS RETIRÉS 🔊 ⭐</div><div class="badge">📴 PETIT IA SANS INTERNET - VRAIE IA AVEC INTERNET</div></div>
 <div class="langBox" style="border:3px solid #22c55e">
 <h2 style="margin:0">🌍 TRADUIRE TOUTE L'APPLICATION EN TOUTES LES LANGUES</h2>
